@@ -8,7 +8,10 @@ from .schema_field import SchemaField
 
 
 class SchemaFieldResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[SchemaField] = None
+    data: typing.Optional[SchemaField] = pydantic.Field(default=None)
+    """
+    The updated schema field
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

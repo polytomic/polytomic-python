@@ -10,7 +10,6 @@ if typing.TYPE_CHECKING:
     from .types_definition import TypesDefinition
     from .action_lookup import ActionLookup
     from .activate_sync_envelope import ActivateSyncEnvelope
-    from .activate_sync_input import ActivateSyncInput
     from .activate_sync_output import ActivateSyncOutput
     from .api_error import ApiError
     from .api_key_response import ApiKeyResponse
@@ -200,6 +199,7 @@ if typing.TYPE_CHECKING:
     from .harbor_activity_list_envelope import HarborActivityListEnvelope
     from .harbor_activity_session_envelope import HarborActivitySessionEnvelope
     from .harbor_api_key_created_response import HarborApiKeyCreatedResponse
+    from .harbor_connection_capability import HarborConnectionCapability
     from .harbor_connection_list_envelope import HarborConnectionListEnvelope
     from .harbor_connection_response import HarborConnectionResponse
     from .harbor_connection_schema_envelope import HarborConnectionSchemaEnvelope
@@ -245,6 +245,11 @@ if typing.TYPE_CHECKING:
     from .harbor_user_envelope import HarborUserEnvelope
     from .harbor_user_list_envelope import HarborUserListEnvelope
     from .harbor_user_response import HarborUserResponse
+    from .harboractivity_event_type import HarboractivityEventType
+    from .harboractivity_outcome import HarboractivityOutcome
+    from .harboractivity_provenance import HarboractivityProvenance
+    from .harboractivity_query_phase import HarboractivityQueryPhase
+    from .harboractivity_statement_category import HarboractivityStatementCategory
     from .harboractivityapi_harbor_activity_actor_snapshot import HarboractivityapiHarborActivityActorSnapshot
     from .harboractivityapi_harbor_activity_event import HarboractivityapiHarborActivityEvent
     from .harboractivityapi_harbor_activity_identity_snapshot import HarboractivityapiHarborActivityIdentitySnapshot
@@ -431,7 +436,6 @@ if typing.TYPE_CHECKING:
 _dynamic_imports: typing.Dict[str, str] = {
     "ActionLookup": ".action_lookup",
     "ActivateSyncEnvelope": ".activate_sync_envelope",
-    "ActivateSyncInput": ".activate_sync_input",
     "ActivateSyncOutput": ".activate_sync_output",
     "ApiError": ".api_error",
     "ApiKeyResponse": ".api_key_response",
@@ -621,6 +625,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "HarborActivityListEnvelope": ".harbor_activity_list_envelope",
     "HarborActivitySessionEnvelope": ".harbor_activity_session_envelope",
     "HarborApiKeyCreatedResponse": ".harbor_api_key_created_response",
+    "HarborConnectionCapability": ".harbor_connection_capability",
     "HarborConnectionListEnvelope": ".harbor_connection_list_envelope",
     "HarborConnectionResponse": ".harbor_connection_response",
     "HarborConnectionSchemaEnvelope": ".harbor_connection_schema_envelope",
@@ -666,6 +671,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "HarborUserEnvelope": ".harbor_user_envelope",
     "HarborUserListEnvelope": ".harbor_user_list_envelope",
     "HarborUserResponse": ".harbor_user_response",
+    "HarboractivityEventType": ".harboractivity_event_type",
+    "HarboractivityOutcome": ".harboractivity_outcome",
+    "HarboractivityProvenance": ".harboractivity_provenance",
+    "HarboractivityQueryPhase": ".harboractivity_query_phase",
+    "HarboractivityStatementCategory": ".harboractivity_statement_category",
     "HarboractivityapiHarborActivityActorSnapshot": ".harboractivityapi_harbor_activity_actor_snapshot",
     "HarboractivityapiHarborActivityEvent": ".harboractivityapi_harbor_activity_event",
     "HarboractivityapiHarborActivityIdentitySnapshot": ".harboractivityapi_harbor_activity_identity_snapshot",
@@ -874,7 +884,6 @@ def __dir__():
 __all__ = [
     "ActionLookup",
     "ActivateSyncEnvelope",
-    "ActivateSyncInput",
     "ActivateSyncOutput",
     "ApiError",
     "ApiKeyResponse",
@@ -1064,6 +1073,7 @@ __all__ = [
     "HarborActivityListEnvelope",
     "HarborActivitySessionEnvelope",
     "HarborApiKeyCreatedResponse",
+    "HarborConnectionCapability",
     "HarborConnectionListEnvelope",
     "HarborConnectionResponse",
     "HarborConnectionSchemaEnvelope",
@@ -1109,6 +1119,11 @@ __all__ = [
     "HarborUserEnvelope",
     "HarborUserListEnvelope",
     "HarborUserResponse",
+    "HarboractivityEventType",
+    "HarboractivityOutcome",
+    "HarboractivityProvenance",
+    "HarboractivityQueryPhase",
+    "HarboractivityStatementCategory",
     "HarboractivityapiHarborActivityActorSnapshot",
     "HarboractivityapiHarborActivityEvent",
     "HarboractivityapiHarborActivityIdentitySnapshot",

@@ -8,11 +8,30 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class ExecutionConsoleLogEntry(UniversalBaseModel):
-    id: typing.Optional[str] = None
-    level: typing.Optional[str] = None
-    message: typing.Optional[str] = None
-    payload: typing.Optional[typing.Dict[str, typing.Any]] = None
-    timestamp: typing.Optional[dt.datetime] = None
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Console log entry ID, usable as the after cursor
+    """
+
+    level: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Severity level of the entry
+    """
+
+    message: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Text of the log entry
+    """
+
+    payload: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
+    """
+    Structured data logged with the entry
+    """
+
+    timestamp: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the entry was logged
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

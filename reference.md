@@ -185,7 +185,7 @@ client.bulk_sync.create(
 <dl>
 <dd>
 
-**default_schedule:** `BulkSyncDefaultScheduleRequest` 
+**default_schedule:** `BulkSyncDefaultScheduleRequest` — The default bulk sync schedule. This schedule applies to all fields and schemas. Schedules are interpreted in UTC.
     
 </dd>
 </dl>
@@ -201,7 +201,7 @@ client.bulk_sync.create(
 <dl>
 <dd>
 
-**destination_connection_id:** `str` — Unique identifier of the connection rows are written to.
+**destination_connection_id:** `str` — Unique identifier of the connection rows are written to
     
 </dd>
 </dl>
@@ -209,7 +209,7 @@ client.bulk_sync.create(
 <dl>
 <dd>
 
-**name:** `str` — Human-readable name for the bulk sync.
+**name:** `str` — Human-readable name for the bulk sync
     
 </dd>
 </dl>
@@ -217,7 +217,7 @@ client.bulk_sync.create(
 <dl>
 <dd>
 
-**source_connection_id:** `str` — Unique identifier of the connection rows are read from.
+**source_connection_id:** `str` — Unique identifier of the connection rows are read from
     
 </dd>
 </dl>
@@ -241,7 +241,7 @@ client.bulk_sync.create(
 <dl>
 <dd>
 
-**automatically_add_new_fields:** `typing.Optional[BulkDiscover]` 
+**automatically_add_new_fields:** `typing.Optional[BulkDiscover]` — Controls whether Polytomic automatically enables newly discovered fields on existing objects. Valid values depend on the source backend.
     
 </dd>
 </dl>
@@ -249,7 +249,7 @@ client.bulk_sync.create(
 <dl>
 <dd>
 
-**automatically_add_new_objects:** `typing.Optional[BulkDiscover]` 
+**automatically_add_new_objects:** `typing.Optional[BulkDiscover]` — Controls whether Polytomic automatically enables newly discovered source objects (tables). Valid values depend on the source backend.
     
 </dd>
 </dl>
@@ -281,7 +281,7 @@ client.bulk_sync.create(
 <dl>
 <dd>
 
-**mode:** `typing.Optional[BulkSyncTargetMode]` 
+**mode:** `typing.Optional[BulkSyncTargetMode]` — How source data is written to the destination. replicate keeps the destination in sync with the source; snapshot writes a timestamped copy per execution; append adds every delivered record, including full reads, without updating existing rows.
     
 </dd>
 </dl>
@@ -289,7 +289,7 @@ client.bulk_sync.create(
 <dl>
 <dd>
 
-**normalize_names:** `typing.Optional[BulkNormalizeNames]` 
+**normalize_names:** `typing.Optional[BulkNormalizeNames]` — Controls whether destination object and field names are normalized (e.g. lowercased, special characters replaced). Valid values depend on the destination backend.
     
 </dd>
 </dl>
@@ -297,7 +297,7 @@ client.bulk_sync.create(
 <dl>
 <dd>
 
-**organization_id:** `typing.Optional[str]` — Organization the sync is created in. Only used by partner callers; normal callers always create syncs in their own organization.
+**organization_id:** `typing.Optional[str]` — Ignored for user and organization-scoped API keys, which always act in their own organization
     
 </dd>
 </dl>
@@ -305,7 +305,7 @@ client.bulk_sync.create(
 <dl>
 <dd>
 
-**policies:** `typing.Optional[typing.List[str]]` — Identifiers of permissions policies applied to the bulk sync.
+**policies:** `typing.Optional[typing.List[str]]` — Permissions policy IDs applied to the bulk sync. On update, a non-empty list replaces the bulk sync's policies and an empty or omitted list leaves them unchanged.
     
 </dd>
 </dl>
@@ -411,7 +411,7 @@ client.bulk_sync.get(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Bulk sync ID
     
 </dd>
 </dl>
@@ -419,7 +419,7 @@ client.bulk_sync.get(
 <dl>
 <dd>
 
-**refresh_schemas:** `typing.Optional[bool]` 
+**refresh_schemas:** `typing.Optional[bool]` — Deprecated; has no effect
     
 </dd>
 </dl>
@@ -455,7 +455,8 @@ Updates an existing bulk sync's top-level configuration.
 
 Updating a bulk sync is a **full replacement** of the sync's top-level
 configuration. Every field in the request body is written to the sync; any
-field you omit is cleared or reset to its default value.
+field you omit is cleared or reset to its default value. An empty or omitted
+`policies` list leaves the sync's current policies unchanged.
 
 To make a partial change — for example, toggling `active` or swapping a
 schedule — fetch the current sync with
@@ -537,7 +538,7 @@ client.bulk_sync.update(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the bulk sync to update.
+**id:** `str` — Unique identifier of the bulk sync to update
     
 </dd>
 </dl>
@@ -545,7 +546,7 @@ client.bulk_sync.update(
 <dl>
 <dd>
 
-**default_schedule:** `BulkSyncDefaultScheduleRequest` 
+**default_schedule:** `BulkSyncDefaultScheduleRequest` — The default bulk sync schedule. This schedule applies to all fields and schemas. Schedules are interpreted in UTC.
     
 </dd>
 </dl>
@@ -561,7 +562,7 @@ client.bulk_sync.update(
 <dl>
 <dd>
 
-**destination_connection_id:** `str` — Unique identifier of the connection rows are written to.
+**destination_connection_id:** `str` — Unique identifier of the connection rows are written to
     
 </dd>
 </dl>
@@ -569,7 +570,7 @@ client.bulk_sync.update(
 <dl>
 <dd>
 
-**name:** `str` — Human-readable name for the bulk sync.
+**name:** `str` — Human-readable name for the bulk sync
     
 </dd>
 </dl>
@@ -577,7 +578,7 @@ client.bulk_sync.update(
 <dl>
 <dd>
 
-**source_connection_id:** `str` — Unique identifier of the connection rows are read from.
+**source_connection_id:** `str` — Unique identifier of the connection rows are read from
     
 </dd>
 </dl>
@@ -601,7 +602,7 @@ client.bulk_sync.update(
 <dl>
 <dd>
 
-**automatically_add_new_fields:** `typing.Optional[BulkDiscover]` 
+**automatically_add_new_fields:** `typing.Optional[BulkDiscover]` — Controls whether Polytomic automatically enables newly discovered fields on existing objects. Valid values depend on the source backend.
     
 </dd>
 </dl>
@@ -609,7 +610,7 @@ client.bulk_sync.update(
 <dl>
 <dd>
 
-**automatically_add_new_objects:** `typing.Optional[BulkDiscover]` 
+**automatically_add_new_objects:** `typing.Optional[BulkDiscover]` — Controls whether Polytomic automatically enables newly discovered source objects (tables). Valid values depend on the source backend.
     
 </dd>
 </dl>
@@ -641,7 +642,7 @@ client.bulk_sync.update(
 <dl>
 <dd>
 
-**mode:** `typing.Optional[BulkSyncTargetMode]` 
+**mode:** `typing.Optional[BulkSyncTargetMode]` — How source data is written to the destination. replicate keeps the destination in sync with the source; snapshot writes a timestamped copy per execution; append adds every delivered record, including full reads, without updating existing rows.
     
 </dd>
 </dl>
@@ -649,7 +650,7 @@ client.bulk_sync.update(
 <dl>
 <dd>
 
-**normalize_names:** `typing.Optional[BulkNormalizeNames]` 
+**normalize_names:** `typing.Optional[BulkNormalizeNames]` — Controls whether destination object and field names are normalized (e.g. lowercased, special characters replaced). Valid values depend on the destination backend.
     
 </dd>
 </dl>
@@ -657,7 +658,7 @@ client.bulk_sync.update(
 <dl>
 <dd>
 
-**organization_id:** `typing.Optional[str]` — Organization the sync belongs to. Only used by partner callers; normal callers are always scoped to their own organization.
+**organization_id:** `typing.Optional[str]` — Ignored for user and organization-scoped API keys, which always act in their own organization
     
 </dd>
 </dl>
@@ -665,7 +666,7 @@ client.bulk_sync.update(
 <dl>
 <dd>
 
-**policies:** `typing.Optional[typing.List[str]]` — Identifiers of permissions policies applied to the bulk sync.
+**policies:** `typing.Optional[typing.List[str]]` — Permissions policy IDs applied to the bulk sync. On update, a non-empty list replaces the bulk sync's policies and an empty or omitted list leaves them unchanged.
     
 </dd>
 </dl>
@@ -769,7 +770,7 @@ client.bulk_sync.delete(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Bulk sync ID
     
 </dd>
 </dl>
@@ -777,7 +778,7 @@ client.bulk_sync.delete(
 <dl>
 <dd>
 
-**refresh_schemas:** `typing.Optional[bool]` 
+**refresh_schemas:** `typing.Optional[bool]` — Deprecated; has no effect
     
 </dd>
 </dl>
@@ -860,7 +861,7 @@ client.bulk_sync.activate(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Bulk sync ID
     
 </dd>
 </dl>
@@ -868,7 +869,7 @@ client.bulk_sync.activate(
 <dl>
 <dd>
 
-**request:** `ActivateSyncInput` 
+**active:** `bool` — Whether the bulk sync should be active
     
 </dd>
 </dl>
@@ -1035,7 +1036,7 @@ client.bulk_sync.start(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the bulk sync.
+**id:** `str` — Unique identifier of the bulk sync
     
 </dd>
 </dl>
@@ -1043,7 +1044,7 @@ client.bulk_sync.start(
 <dl>
 <dd>
 
-**fetch_mode:** `typing.Optional[BulkFetchMode]` 
+**fetch_mode:** `typing.Optional[BulkFetchMode]` — Selective fetch mode. Controls whether the execution runs a full fetch, only incremental fields, or only non-incremental fields.
     
 </dd>
 </dl>
@@ -1051,7 +1052,7 @@ client.bulk_sync.start(
 <dl>
 <dd>
 
-**resync_mode:** `typing.Optional[BulkResyncMode]` 
+**resync_mode:** `typing.Optional[BulkResyncMode]` — Controls how the destination is handled during a resync. Valid values: refetch (retain destination data), resync (truncate destination data), rebuild (drop and recreate destination tables).
     
 </dd>
 </dl>
@@ -1150,7 +1151,7 @@ client.bulk_sync.get_status(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the bulk sync.
+**id:** `str` — Unique identifier of the bulk sync
     
 </dd>
 </dl>
@@ -1237,7 +1238,7 @@ client.bulk_sync.get_source(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the connection.
+**id:** `str` — Unique identifier of the connection
     
 </dd>
 </dl>
@@ -1328,7 +1329,7 @@ client.bulk_sync.get_destination(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Connection ID
     
 </dd>
 </dl>
@@ -1479,7 +1480,7 @@ client.connections.get_connection_type_schema(
 <dl>
 <dd>
 
-**id:** `str` — Connection type identifier (e.g. postgresql, salesforce, hubspot).
+**id:** `str` — Connection type identifier (e.g. postgresql, salesforce, hubspot)
     
 </dd>
 </dl>
@@ -1561,7 +1562,7 @@ client.connections.get_type_parameter_values(
 <dl>
 <dd>
 
-**type:** `str` 
+**type:** `str` — Connection type ID
     
 </dd>
 </dl>
@@ -1593,7 +1594,7 @@ client.connections.get_type_parameter_values(
 <dl>
 <dd>
 
-**query:** `typing.Optional[str]` 
+**query:** `typing.Optional[str]` — Has no effect on the values returned.
     
 </dd>
 </dl>
@@ -1801,7 +1802,7 @@ client.connections.create(
 <dl>
 <dd>
 
-**healthcheck_interval:** `typing.Optional[str]` — Override interval for connection health checking.
+**healthcheck_interval:** `typing.Optional[str]` — Override interval for connection health checking
     
 </dd>
 </dl>
@@ -1809,7 +1810,7 @@ client.connections.create(
 <dl>
 <dd>
 
-**organization_id:** `typing.Optional[str]` 
+**organization_id:** `typing.Optional[str]` — Ignored for user and organization-scoped API keys, which always act in their own organization
     
 </dd>
 </dl>
@@ -1817,7 +1818,7 @@ client.connections.create(
 <dl>
 <dd>
 
-**policies:** `typing.Optional[typing.List[str]]` 
+**policies:** `typing.Optional[typing.List[str]]` — Permissions policy IDs applied to the connection
     
 </dd>
 </dl>
@@ -1825,7 +1826,7 @@ client.connections.create(
 <dl>
 <dd>
 
-**redirect_url:** `typing.Optional[str]` — URL to redirect to after completing OAuth flow.
+**redirect_url:** `typing.Optional[str]` — URL to redirect to after completing OAuth flow
     
 </dd>
 </dl>
@@ -1900,7 +1901,6 @@ client = Polytomic(
 
 client.connections.connect(
     name="Salesforce Connection",
-    redirect_url="redirect_url",
 )
 
 ```
@@ -1925,7 +1925,7 @@ client.connections.connect(
 <dl>
 <dd>
 
-**redirect_url:** `str` — URL to redirect to after connection is created.
+**connection:** `typing.Optional[str]` — The id of an existing connection to update
     
 </dd>
 </dl>
@@ -1933,7 +1933,7 @@ client.connections.connect(
 <dl>
 <dd>
 
-**connection:** `typing.Optional[str]` — The id of an existing connection to update.
+**dark:** `typing.Optional[bool]` — Whether to use the dark theme for the Connect modal
     
 </dd>
 </dl>
@@ -1941,7 +1941,7 @@ client.connections.connect(
 <dl>
 <dd>
 
-**dark:** `typing.Optional[bool]` — Whether to use the dark theme for the Connect modal.
+**organization_id:** `typing.Optional[str]` — Ignored for user and organization-scoped API keys, which always act in their own organization
     
 </dd>
 </dl>
@@ -1949,7 +1949,7 @@ client.connections.connect(
 <dl>
 <dd>
 
-**organization_id:** `typing.Optional[str]` 
+**redirect_url:** `typing.Optional[str]` — URL to redirect to after the hosted Connect flow finishes. Required for hosted Connect; omit it to mint a session for the embedded form (@polytomic/connect-react).
     
 </dd>
 </dl>
@@ -1965,7 +1965,7 @@ client.connections.connect(
 <dl>
 <dd>
 
-**type:** `typing.Optional[str]` — Connection type to create.
+**type:** `typing.Optional[str]` — Connection type to create
     
 </dd>
 </dl>
@@ -2139,7 +2139,7 @@ client.connections.test_connection(
 <dl>
 <dd>
 
-**configuration:** `typing.Dict[str, typing.Any]` — Connection configuration to test.
+**configuration:** `typing.Dict[str, typing.Any]` — Connection configuration to test
     
 </dd>
 </dl>
@@ -2147,7 +2147,7 @@ client.connections.test_connection(
 <dl>
 <dd>
 
-**type:** `str` — The type of connection to test.
+**type:** `str` — The type of connection to test
     
 </dd>
 </dl>
@@ -2254,7 +2254,7 @@ client.connections.get(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Connection ID
     
 </dd>
 </dl>
@@ -2352,7 +2352,7 @@ client.connections.update(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Connection ID
     
 </dd>
 </dl>
@@ -2376,7 +2376,7 @@ client.connections.update(
 <dl>
 <dd>
 
-**healthcheck_interval:** `typing.Optional[str]` — Override interval for connection health checking.
+**healthcheck_interval:** `typing.Optional[str]` — Override interval for connection health checking
     
 </dd>
 </dl>
@@ -2384,7 +2384,7 @@ client.connections.update(
 <dl>
 <dd>
 
-**organization_id:** `typing.Optional[str]` 
+**organization_id:** `typing.Optional[str]` — Ignored for user and organization-scoped API keys, which always act in their own organization
     
 </dd>
 </dl>
@@ -2392,7 +2392,7 @@ client.connections.update(
 <dl>
 <dd>
 
-**policies:** `typing.Optional[typing.List[str]]` 
+**policies:** `typing.Optional[typing.List[str]]` — Permissions policy IDs applied to the connection. A non-empty list replaces the connection's policies and an empty or omitted list leaves them unchanged.
     
 </dd>
 </dl>
@@ -2408,7 +2408,7 @@ client.connections.update(
 <dl>
 <dd>
 
-**type:** `typing.Optional[str]` 
+**type:** `typing.Optional[str]` — Ignored. A connection's type is fixed at creation.
     
 </dd>
 </dl>
@@ -2501,7 +2501,7 @@ client.connections.delete(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Connection ID
     
 </dd>
 </dl>
@@ -2509,7 +2509,7 @@ client.connections.delete(
 <dl>
 <dd>
 
-**force:** `typing.Optional[bool]` 
+**force:** `typing.Optional[bool]` — Delete the connection with the models and syncs that depend on it.
     
 </dd>
 </dl>
@@ -2591,7 +2591,7 @@ client.connections.get_parameter_values(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Connection ID
     
 </dd>
 </dl>
@@ -2678,7 +2678,7 @@ client.connections.get_usage(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the connection whose API consumption should be returned.
+**id:** `str` — Unique identifier of the connection whose API consumption should be returned
     
 </dd>
 </dl>
@@ -2763,7 +2763,7 @@ client.query_runner.run_query(
 <dl>
 <dd>
 
-**connection_id:** `str` — Unique identifier of the connection to run the query against.
+**connection_id:** `str` — Unique identifier of the connection to run the query against
     
 </dd>
 </dl>
@@ -2771,7 +2771,7 @@ client.query_runner.run_query(
 <dl>
 <dd>
 
-**query:** `typing.Optional[str]` — The query to execute against the connection.
+**query:** `typing.Optional[str]` — The query to execute against the connection
     
 </dd>
 </dl>
@@ -2779,7 +2779,7 @@ client.query_runner.run_query(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -2787,7 +2787,7 @@ client.query_runner.run_query(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -2877,7 +2877,7 @@ client.query_runner.get_query(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the query task, as returned by POST /api/connections/{connection_id}/query.
+**id:** `str` — Unique identifier of the query task, as returned by POST /api/connections/{connection_id}/query
     
 </dd>
 </dl>
@@ -2885,7 +2885,7 @@ client.query_runner.get_query(
 <dl>
 <dd>
 
-**page:** `typing.Optional[str]` — Opaque pagination token returned in the links.next or links.previous URL of the previous response.
+**page:** `typing.Optional[str]` — Opaque pagination token returned in the links.next or links.previous URL of the previous response
     
 </dd>
 </dl>
@@ -2893,7 +2893,7 @@ client.query_runner.get_query(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -2901,7 +2901,7 @@ client.query_runner.get_query(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -2986,7 +2986,7 @@ client.schemas.upsert_field(
 <dl>
 <dd>
 
-**connection_id:** `str` — Unique identifier of the connection.
+**connection_id:** `str` — Unique identifier of the connection
     
 </dd>
 </dl>
@@ -2994,7 +2994,7 @@ client.schemas.upsert_field(
 <dl>
 <dd>
 
-**schema_id:** `str` — Identifier of the schema the fields belong to.
+**schema_id:** `str` — Identifier of the schema the fields belong to
     
 </dd>
 </dl>
@@ -3086,7 +3086,7 @@ client.schemas.delete_field(
 <dl>
 <dd>
 
-**connection_id:** `str` — Unique identifier of the connection.
+**connection_id:** `str` — Unique identifier of the connection
     
 </dd>
 </dl>
@@ -3094,7 +3094,7 @@ client.schemas.delete_field(
 <dl>
 <dd>
 
-**schema_id:** `str` — Identifier of the schema the field belongs to.
+**schema_id:** `str` — Identifier of the schema the field belongs to
     
 </dd>
 </dl>
@@ -3102,7 +3102,7 @@ client.schemas.delete_field(
 <dl>
 <dd>
 
-**field_id:** `str` — Identifier of the user-defined field to delete.
+**field_id:** `str` — Identifier of the user-defined field to delete
     
 </dd>
 </dl>
@@ -3177,7 +3177,7 @@ client.schemas.patch_field(
 <dl>
 <dd>
 
-**connection_id:** `str` — Connection holding the schema.
+**connection_id:** `str` — Connection holding the schema
     
 </dd>
 </dl>
@@ -3185,7 +3185,7 @@ client.schemas.patch_field(
 <dl>
 <dd>
 
-**schema_id:** `str` — Schema identifier.
+**schema_id:** `str` — Schema identifier
     
 </dd>
 </dl>
@@ -3193,7 +3193,7 @@ client.schemas.patch_field(
 <dl>
 <dd>
 
-**field_id:** `str` — Field identifier within the schema.
+**field_id:** `str` — Field identifier within the schema
     
 </dd>
 </dl>
@@ -3201,7 +3201,7 @@ client.schemas.patch_field(
 <dl>
 <dd>
 
-**definition:** `typing.Optional[TypesDefinition]` 
+**definition:** `typing.Optional[TypesDefinition]` — Detailed type of the field, such as "bigint" or ["decimal", {"precision": 10, "scale": 2}]; it must be consistent with the field's type.
     
 </dd>
 </dl>
@@ -3209,7 +3209,7 @@ client.schemas.patch_field(
 <dl>
 <dd>
 
-**example:** `typing.Optional[typing.Any]` — Sample value surfaced in the UI.
+**example:** `typing.Optional[typing.Any]` — Sample value surfaced in the UI
     
 </dd>
 </dl>
@@ -3217,7 +3217,7 @@ client.schemas.patch_field(
 <dl>
 <dd>
 
-**label:** `typing.Optional[str]` — Human-readable label for the field.
+**label:** `typing.Optional[str]` — Human-readable label for the field
     
 </dd>
 </dl>
@@ -3318,7 +3318,7 @@ client.schemas.set_primary_keys(
 <dl>
 <dd>
 
-**connection_id:** `str` — Unique identifier of the connection.
+**connection_id:** `str` — Unique identifier of the connection
     
 </dd>
 </dl>
@@ -3326,7 +3326,7 @@ client.schemas.set_primary_keys(
 <dl>
 <dd>
 
-**schema_id:** `str` — Identifier of the schema whose primary keys are being overridden.
+**schema_id:** `str` — Identifier of the schema whose primary keys are being overridden
     
 </dd>
 </dl>
@@ -3412,7 +3412,7 @@ client.schemas.reset_primary_keys(
 <dl>
 <dd>
 
-**connection_id:** `str` — Unique identifier of the connection.
+**connection_id:** `str` — Unique identifier of the connection
     
 </dd>
 </dl>
@@ -3420,7 +3420,7 @@ client.schemas.reset_primary_keys(
 <dl>
 <dd>
 
-**schema_id:** `str` — Identifier of the schema whose primary key override should be cleared.
+**schema_id:** `str` — Identifier of the schema whose primary key override should be cleared
     
 </dd>
 </dl>
@@ -3512,7 +3512,7 @@ client.schemas.refresh(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the connection whose schema cache should be refreshed.
+**id:** `str` — Unique identifier of the connection whose schema cache should be refreshed
     
 </dd>
 </dl>
@@ -3601,7 +3601,7 @@ client.schemas.get_status(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the connection whose schema cache status should be returned.
+**id:** `str` — Unique identifier of the connection whose schema cache status should be returned
     
 </dd>
 </dl>
@@ -3683,7 +3683,7 @@ client.schemas.get(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the connection.
+**id:** `str` — Unique identifier of the connection
     
 </dd>
 </dl>
@@ -3776,7 +3776,7 @@ client.schemas.get_records(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the connection.
+**id:** `str` — Unique identifier of the connection
     
 </dd>
 </dl>
@@ -3784,7 +3784,7 @@ client.schemas.get_records(
 <dl>
 <dd>
 
-**schema_id:** `str` — Identifier of the schema within the connection.
+**schema_id:** `str` — Identifier of the schema within the connection
     
 </dd>
 </dl>
@@ -3870,7 +3870,7 @@ client.models.get_enrichment_source(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the connection.
+**id:** `str` — Unique identifier of the connection
     
 </dd>
 </dl>
@@ -3957,7 +3957,7 @@ client.models.post(
 <dl>
 <dd>
 
-**connection_id:** `str` 
+**connection_id:** `str` — Enrichment connection ID
     
 </dd>
 </dl>
@@ -3965,7 +3965,7 @@ client.models.post(
 <dl>
 <dd>
 
-**configuration:** `typing.Optional[EnricherConfiguration]` 
+**configuration:** `typing.Optional[EnricherConfiguration]` — Enricher configuration to list valid input fields for
     
 </dd>
 </dl>
@@ -3997,12 +3997,15 @@ client.models.post(
 <dl>
 <dd>
 
-Submits a job that previews the fields a model would expose without persisting it.
+Previews the fields a model exposes without saving the model.
 
-The response contains a job ID that resolves to the list of fields the model
-would expose. Poll the job until it completes to retrieve the field list. The
-model is not persisted — this endpoint is useful for validating a query or
-configuration before calling [`POST /api/models`](../../api-reference/models/create) to save it.
+The response contains the previewed model, including the fields it exposes.
+With `async=true`, the response contains a job instead; poll the job until it
+completes to retrieve the field list.
+
+The model is not saved, and `policies` and `labels` are ignored. Use this
+endpoint to validate a query or configuration before calling
+[`POST /api/models`](../../api-reference/models/create) to save it.
 </dd>
 </dl>
 </dd>
@@ -4056,7 +4059,7 @@ client.models.preview(
 <dl>
 <dd>
 
-**async:** `typing.Optional[bool]` 
+**async:** `typing.Optional[bool]` — Run in the background and return a job instead of the result.
     
 </dd>
 </dl>
@@ -4222,7 +4225,7 @@ client.models.create(
 <dl>
 <dd>
 
-**async:** `typing.Optional[bool]` 
+**async:** `typing.Optional[bool]` — Run in the background and return a job instead of the result.
     
 </dd>
 </dl>
@@ -4300,7 +4303,7 @@ client.models.get(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Model ID
     
 </dd>
 </dl>
@@ -4308,7 +4311,7 @@ client.models.get(
 <dl>
 <dd>
 
-**async:** `typing.Optional[bool]` 
+**async:** `typing.Optional[bool]` — Deprecated; has no effect
     
 </dd>
 </dl>
@@ -4344,7 +4347,8 @@ Updates a model's configuration.
 
 Updating a model is a **full replacement** of its configuration. Every field in
 the request body is written to the model; any field you omit is cleared or reset
-to its default value.
+to its default value. An empty or omitted `policies` list leaves the model's
+current policies unchanged.
 
 To make a partial change, fetch the current model with
 [`GET /api/models/{id}`](../../../api-reference/models/get), modify the fields you want to change, and send
@@ -4398,7 +4402,7 @@ client.models.update(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Model ID
     
 </dd>
 </dl>
@@ -4406,7 +4410,7 @@ client.models.update(
 <dl>
 <dd>
 
-**configuration:** `typing.Dict[str, typing.Any]` 
+**configuration:** `typing.Dict[str, typing.Any]` — Model configuration for the source connection type
     
 </dd>
 </dl>
@@ -4414,7 +4418,7 @@ client.models.update(
 <dl>
 <dd>
 
-**connection_id:** `str` 
+**connection_id:** `str` — Connection ID of the model's source, which cannot be changed after the model is created
     
 </dd>
 </dl>
@@ -4422,7 +4426,7 @@ client.models.update(
 <dl>
 <dd>
 
-**name:** `str` 
+**name:** `str` — Model name
     
 </dd>
 </dl>
@@ -4430,7 +4434,7 @@ client.models.update(
 <dl>
 <dd>
 
-**async:** `typing.Optional[bool]` 
+**async:** `typing.Optional[bool]` — Run in the background and return a job instead of the result.
     
 </dd>
 </dl>
@@ -4438,7 +4442,7 @@ client.models.update(
 <dl>
 <dd>
 
-**additional_fields:** `typing.Optional[typing.List[ModelModelFieldRequest]]` 
+**additional_fields:** `typing.Optional[typing.List[ModelModelFieldRequest]]` — User-defined fields to add to the model alongside its source fields
     
 </dd>
 </dl>
@@ -4446,7 +4450,7 @@ client.models.update(
 <dl>
 <dd>
 
-**enricher:** `typing.Optional[Enrichment]` 
+**enricher:** `typing.Optional[Enrichment]` — Enrichment to apply to the model
     
 </dd>
 </dl>
@@ -4462,7 +4466,7 @@ client.models.update(
 <dl>
 <dd>
 
-**identifier:** `typing.Optional[str]` 
+**identifier:** `typing.Optional[str]` — Source field name of the model's unique identifier
     
 </dd>
 </dl>
@@ -4470,7 +4474,7 @@ client.models.update(
 <dl>
 <dd>
 
-**labels:** `typing.Optional[typing.List[str]]` 
+**labels:** `typing.Optional[typing.List[str]]` — Deprecated; ignored
     
 </dd>
 </dl>
@@ -4478,7 +4482,7 @@ client.models.update(
 <dl>
 <dd>
 
-**organization_id:** `typing.Optional[str]` 
+**organization_id:** `typing.Optional[str]` — Ignored for user and organization-scoped API keys, which always act in their own organization
     
 </dd>
 </dl>
@@ -4486,7 +4490,7 @@ client.models.update(
 <dl>
 <dd>
 
-**policies:** `typing.Optional[typing.List[str]]` 
+**policies:** `typing.Optional[typing.List[str]]` — Permissions policy IDs applied to the model. On update, a non-empty list replaces the model's policies and an empty or omitted list leaves them unchanged.
     
 </dd>
 </dl>
@@ -4494,7 +4498,7 @@ client.models.update(
 <dl>
 <dd>
 
-**refresh:** `typing.Optional[bool]` 
+**refresh:** `typing.Optional[bool]` — Whether to refresh the enricher's fields and example values
     
 </dd>
 </dl>
@@ -4502,7 +4506,7 @@ client.models.update(
 <dl>
 <dd>
 
-**relations:** `typing.Optional[typing.List[ModelRelation]]` 
+**relations:** `typing.Optional[typing.List[ModelRelation]]` — Joins from this model's fields to fields on other models
     
 </dd>
 </dl>
@@ -4510,7 +4514,7 @@ client.models.update(
 <dl>
 <dd>
 
-**tracking_columns:** `typing.Optional[typing.List[str]]` 
+**tracking_columns:** `typing.Optional[typing.List[str]]` — Source field names used to detect changed records
     
 </dd>
 </dl>
@@ -4587,7 +4591,7 @@ client.models.delete(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Model ID
     
 </dd>
 </dl>
@@ -4595,7 +4599,7 @@ client.models.delete(
 <dl>
 <dd>
 
-**async:** `typing.Optional[bool]` 
+**async:** `typing.Optional[bool]` — Deprecated; has no effect
     
 </dd>
 </dl>
@@ -4673,7 +4677,7 @@ client.models.sample(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Model ID
     
 </dd>
 </dl>
@@ -4681,7 +4685,7 @@ client.models.sample(
 <dl>
 <dd>
 
-**async:** `typing.Optional[bool]` 
+**async:** `typing.Optional[bool]` — Run in the background and return a job instead of the result.
     
 </dd>
 </dl>
@@ -4760,7 +4764,7 @@ client.model_sync.get_source(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the connection.
+**id:** `str` — Unique identifier of the connection
     
 </dd>
 </dl>
@@ -4876,7 +4880,7 @@ client.model_sync.get_source_fields(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the connection.
+**id:** `str` — Unique identifier of the connection
     
 </dd>
 </dl>
@@ -4884,7 +4888,7 @@ client.model_sync.get_source_fields(
 <dl>
 <dd>
 
-**params:** `typing.Optional[typing.Dict[str, typing.Optional[str]]]` — Source configuration, matching the params used with GET /api/connections/{id}/modelsync/source, that selects the specific source to return fields for.
+**params:** `typing.Optional[typing.Dict[str, typing.Optional[str]]]` — Source configuration, matching the params used with GET /api/connections/{id}/modelsync/source, that selects the specific source to return fields for
     
 </dd>
 </dl>
@@ -5146,7 +5150,7 @@ client.model_sync.create(
 <dl>
 <dd>
 
-**fields:** `typing.List[SyncField]` — Fields to sync from source to destination.
+**fields:** `typing.List[SyncField]` — Fields to sync from source to destination
     
 </dd>
 </dl>
@@ -5154,7 +5158,7 @@ client.model_sync.create(
 <dl>
 <dd>
 
-**mode:** `ModelsyncSyncTargetMode` 
+**mode:** `ModelsyncSyncTargetMode` — How source records are written to the target
     
 </dd>
 </dl>
@@ -5162,7 +5166,7 @@ client.model_sync.create(
 <dl>
 <dd>
 
-**name:** `str` 
+**name:** `str` — Name of the model sync
     
 </dd>
 </dl>
@@ -5170,7 +5174,7 @@ client.model_sync.create(
 <dl>
 <dd>
 
-**schedule:** `Schedule` 
+**schedule:** `Schedule` — Sync schedule. Schedule times are interpreted in UTC.
     
 </dd>
 </dl>
@@ -5178,7 +5182,7 @@ client.model_sync.create(
 <dl>
 <dd>
 
-**target:** `ModelSyncV5Target` 
+**target:** `ModelSyncV5Target` — Sync destination configuration
     
 </dd>
 </dl>
@@ -5186,7 +5190,7 @@ client.model_sync.create(
 <dl>
 <dd>
 
-**active:** `typing.Optional[bool]` — Whether the sync is enabled and scheduled.
+**active:** `typing.Optional[bool]` — Whether the sync is enabled and scheduled
     
 </dd>
 </dl>
@@ -5194,7 +5198,7 @@ client.model_sync.create(
 <dl>
 <dd>
 
-**encryption_passphrase:** `typing.Optional[str]` — Passphrase for encrypting the sync data.
+**encryption_passphrase:** `typing.Optional[str]` — Passphrase for encrypting the sync data
     
 </dd>
 </dl>
@@ -5234,7 +5238,7 @@ client.model_sync.create(
 <dl>
 <dd>
 
-**model_filters:** `typing.Optional[ModelFilters]` 
+**model_filters:** `typing.Optional[ModelFilters]` — Filters narrowing the records read from the source. When either filter object is present it governs both kinds, and an absent object means that kind has no filters.
     
 </dd>
 </dl>
@@ -5250,7 +5254,7 @@ client.model_sync.create(
 <dl>
 <dd>
 
-**organization_id:** `typing.Optional[str]` — Organization ID for the sync; read-only with a partner key.
+**organization_id:** `typing.Optional[str]` — Ignored for user and organization-scoped API keys, which always act in their own organization
     
 </dd>
 </dl>
@@ -5258,7 +5262,7 @@ client.model_sync.create(
 <dl>
 <dd>
 
-**override_fields:** `typing.Optional[typing.List[OverrideFieldInput]]` — Target fields which are set to a fixed value for every record, rather than mapped from a model field.
+**override_fields:** `typing.Optional[typing.List[OverrideFieldInput]]` — Target fields which are set to a fixed value for every record, rather than mapped from a model field
     
 </dd>
 </dl>
@@ -5266,7 +5270,7 @@ client.model_sync.create(
 <dl>
 <dd>
 
-**overrides:** `typing.Optional[typing.List[Override]]` — Conditional value replacement for fields.
+**overrides:** `typing.Optional[typing.List[Override]]` — Conditional value replacement for fields
     
 </dd>
 </dl>
@@ -5274,7 +5278,7 @@ client.model_sync.create(
 <dl>
 <dd>
 
-**policies:** `typing.Optional[typing.List[str]]` 
+**policies:** `typing.Optional[typing.List[str]]` — Permissions policy IDs applied to the sync. On update, a non-empty list replaces the sync's policies and an empty or omitted list leaves them unchanged.
     
 </dd>
 </dl>
@@ -5290,7 +5294,7 @@ client.model_sync.create(
 <dl>
 <dd>
 
-**sync_all_records:** `typing.Optional[bool]` — Whether to sync all records from the source, regardless of whether they've changed since the previous execution.
+**sync_all_records:** `typing.Optional[bool]` — Whether to sync all records from the source, regardless of whether they've changed since the previous execution
     
 </dd>
 </dl>
@@ -5298,7 +5302,7 @@ client.model_sync.create(
 <dl>
 <dd>
 
-**target_filters:** `typing.Optional[TargetFilters]` 
+**target_filters:** `typing.Optional[TargetFilters]` — Filters narrowing the records written to the destination. When either filter object is present it governs both kinds, and an absent object means that kind has no filters.
     
 </dd>
 </dl>
@@ -5442,7 +5446,7 @@ client.model_sync.get(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Model sync ID
     
 </dd>
 </dl>
@@ -5478,7 +5482,8 @@ Updates a model sync's configuration.
 
 Updating a model sync is a **full replacement** of the sync's configuration.
 Every field in the request body is written to the sync; any field you omit is
-cleared or reset to its default value.
+cleared or reset to its default value. An empty or omitted `policies` list
+leaves the sync's current policies unchanged.
 
 To make a partial change — for example, toggling `active` or adjusting a
 single field mapping — fetch the current sync with
@@ -5540,7 +5545,7 @@ client.model_sync.update(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Model sync ID
     
 </dd>
 </dl>
@@ -5548,7 +5553,7 @@ client.model_sync.update(
 <dl>
 <dd>
 
-**fields:** `typing.List[SyncField]` — Fields to sync from source to destination.
+**fields:** `typing.List[SyncField]` — Fields to sync from source to destination
     
 </dd>
 </dl>
@@ -5556,7 +5561,7 @@ client.model_sync.update(
 <dl>
 <dd>
 
-**mode:** `ModelsyncSyncTargetMode` 
+**mode:** `ModelsyncSyncTargetMode` — How source records are written to the target
     
 </dd>
 </dl>
@@ -5564,7 +5569,7 @@ client.model_sync.update(
 <dl>
 <dd>
 
-**name:** `str` 
+**name:** `str` — Name of the model sync
     
 </dd>
 </dl>
@@ -5572,7 +5577,7 @@ client.model_sync.update(
 <dl>
 <dd>
 
-**schedule:** `Schedule` 
+**schedule:** `Schedule` — Sync schedule. Schedule times are interpreted in UTC.
     
 </dd>
 </dl>
@@ -5580,7 +5585,7 @@ client.model_sync.update(
 <dl>
 <dd>
 
-**target:** `ModelSyncV5Target` 
+**target:** `ModelSyncV5Target` — Sync destination configuration
     
 </dd>
 </dl>
@@ -5588,7 +5593,7 @@ client.model_sync.update(
 <dl>
 <dd>
 
-**active:** `typing.Optional[bool]` — Whether the sync is enabled and scheduled.
+**active:** `typing.Optional[bool]` — Whether the sync is enabled and scheduled
     
 </dd>
 </dl>
@@ -5596,7 +5601,7 @@ client.model_sync.update(
 <dl>
 <dd>
 
-**encryption_passphrase:** `typing.Optional[str]` — Passphrase for encrypting the sync data.
+**encryption_passphrase:** `typing.Optional[str]` — Passphrase for encrypting the sync data
     
 </dd>
 </dl>
@@ -5636,7 +5641,7 @@ client.model_sync.update(
 <dl>
 <dd>
 
-**model_filters:** `typing.Optional[ModelFilters]` 
+**model_filters:** `typing.Optional[ModelFilters]` — Filters narrowing the records read from the source. When either filter object is present it governs both kinds, and an absent object means that kind has no filters.
     
 </dd>
 </dl>
@@ -5652,7 +5657,7 @@ client.model_sync.update(
 <dl>
 <dd>
 
-**organization_id:** `typing.Optional[str]` — Organization ID for the sync; read-only with a partner key.
+**organization_id:** `typing.Optional[str]` — Ignored for user and organization-scoped API keys, which always act in their own organization
     
 </dd>
 </dl>
@@ -5660,7 +5665,7 @@ client.model_sync.update(
 <dl>
 <dd>
 
-**override_fields:** `typing.Optional[typing.List[OverrideFieldInput]]` — Target fields which are set to a fixed value for every record, rather than mapped from a model field.
+**override_fields:** `typing.Optional[typing.List[OverrideFieldInput]]` — Target fields which are set to a fixed value for every record, rather than mapped from a model field
     
 </dd>
 </dl>
@@ -5668,7 +5673,7 @@ client.model_sync.update(
 <dl>
 <dd>
 
-**overrides:** `typing.Optional[typing.List[Override]]` — Conditional value replacement for fields.
+**overrides:** `typing.Optional[typing.List[Override]]` — Conditional value replacement for fields
     
 </dd>
 </dl>
@@ -5676,7 +5681,7 @@ client.model_sync.update(
 <dl>
 <dd>
 
-**policies:** `typing.Optional[typing.List[str]]` 
+**policies:** `typing.Optional[typing.List[str]]` — Permissions policy IDs applied to the sync. On update, a non-empty list replaces the sync's policies and an empty or omitted list leaves them unchanged.
     
 </dd>
 </dl>
@@ -5692,7 +5697,7 @@ client.model_sync.update(
 <dl>
 <dd>
 
-**sync_all_records:** `typing.Optional[bool]` — Whether to sync all records from the source, regardless of whether they've changed since the previous execution.
+**sync_all_records:** `typing.Optional[bool]` — Whether to sync all records from the source, regardless of whether they've changed since the previous execution
     
 </dd>
 </dl>
@@ -5700,7 +5705,7 @@ client.model_sync.update(
 <dl>
 <dd>
 
-**target_filters:** `typing.Optional[TargetFilters]` 
+**target_filters:** `typing.Optional[TargetFilters]` — Filters narrowing the records written to the destination. When either filter object is present it governs both kinds, and an absent object means that kind has no filters.
     
 </dd>
 </dl>
@@ -5777,7 +5782,7 @@ client.model_sync.delete(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Model sync ID
     
 </dd>
 </dl>
@@ -5858,7 +5863,7 @@ client.model_sync.activate(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Model sync ID
     
 </dd>
 </dl>
@@ -5866,7 +5871,7 @@ client.model_sync.activate(
 <dl>
 <dd>
 
-**request:** `ActivateSyncInput` 
+**active:** `bool` — Whether the model sync should be active
     
 </dd>
 </dl>
@@ -6022,7 +6027,7 @@ client.model_sync.start(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Model sync ID
     
 </dd>
 </dl>
@@ -6030,7 +6035,7 @@ client.model_sync.start(
 <dl>
 <dd>
 
-**identities:** `typing.Optional[typing.List[str]]` — Values of the sync's identity source field naming the records to sync. A sync with more than one identity mapping requires 'source_identities' instead.
+**identities:** `typing.Optional[typing.List[str]]` — Values of the sync's identity source field naming the records to sync. A sync with more than one identity mapping requires 'source_identities' instead. Cannot be combined with 'resync'.
     
 </dd>
 </dl>
@@ -6038,7 +6043,7 @@ client.model_sync.start(
 <dl>
 <dd>
 
-**resync:** `typing.Optional[bool]` 
+**resync:** `typing.Optional[bool]` — Whether the execution ignores change tracking and syncs every record; on a sync that skips the initial backfill, it instead restarts change tracking from the current position without syncing existing records
     
 </dd>
 </dl>
@@ -6046,7 +6051,7 @@ client.model_sync.start(
 <dl>
 <dd>
 
-**source_identities:** `typing.Optional[typing.List[typing.List[ModelSyncSourceIdentity]]]` — Records to sync, each identified by every source and value its entry lists. The sources of an entry are identity mapping sources of one model, and an entry for a sync whose identities strategy is 'and' lists all of them. Cannot be combined with 'identities'; at most 1000 entries.
+**source_identities:** `typing.Optional[typing.List[typing.List[ModelSyncSourceIdentity]]]` — Records to sync, each identified by every source and value its entry lists. The sources of an entry are identity mapping sources of one model, and an entry for a sync whose identities strategy is 'and' lists all of them. Cannot be combined with 'identities' or 'resync'; at most 1000 entries.
     
 </dd>
 </dl>
@@ -6054,7 +6059,7 @@ client.model_sync.start(
 <dl>
 <dd>
 
-**test:** `typing.Optional[bool]` 
+**test:** `typing.Optional[bool]` — Whether the execution is a test that syncs at most 5 records. Cannot be combined with 'resync'.
     
 </dd>
 </dl>
@@ -6131,7 +6136,7 @@ client.model_sync.get_status(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Model sync ID
     
 </dd>
 </dl>
@@ -6254,7 +6259,7 @@ client.entities.search(
 <dl>
 <dd>
 
-**search:** `str` — Search term matched, by word prefix, against models, model fields, model syncs, bulk syncs, and connections in the caller's organization.
+**search:** `str` — Search term matched, by word prefix, against models, model fields, model syncs, bulk syncs, and connections in the caller's organization
     
 </dd>
 </dl>
@@ -6381,7 +6386,7 @@ client.entities.get(
 <dl>
 <dd>
 
-**id:** `str` — UUID of the entity to resolve.
+**id:** `str` — UUID of the entity to resolve
     
 </dd>
 </dl>
@@ -6497,7 +6502,7 @@ client.entities.get_for_partner(
 <dl>
 <dd>
 
-**id:** `str` — UUID of the entity to resolve.
+**id:** `str` — UUID of the entity to resolve
     
 </dd>
 </dl>
@@ -6760,7 +6765,7 @@ client.harbors.list_authorized_connections(
 <dl>
 <dd>
 
-**limit:** `typing.Optional[int]` 
+**limit:** `typing.Optional[int]` — Maximum number of results to return
     
 </dd>
 </dl>
@@ -6768,7 +6773,7 @@ client.harbors.list_authorized_connections(
 <dl>
 <dd>
 
-**page_token:** `typing.Optional[str]` 
+**page_token:** `typing.Optional[str]` — Token from the previous page
     
 </dd>
 </dl>
@@ -6776,7 +6781,7 @@ client.harbors.list_authorized_connections(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -6784,7 +6789,7 @@ client.harbors.list_authorized_connections(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -6859,7 +6864,7 @@ client.harbors.list_authorized_schemas(
 <dl>
 <dd>
 
-**connection_id:** `str` 
+**connection_id:** `str` — Connection ID
     
 </dd>
 </dl>
@@ -6867,7 +6872,7 @@ client.harbors.list_authorized_schemas(
 <dl>
 <dd>
 
-**limit:** `typing.Optional[int]` 
+**limit:** `typing.Optional[int]` — Maximum number of results to return
     
 </dd>
 </dl>
@@ -6875,7 +6880,7 @@ client.harbors.list_authorized_schemas(
 <dl>
 <dd>
 
-**page_token:** `typing.Optional[str]` 
+**page_token:** `typing.Optional[str]` — Token from the previous page
     
 </dd>
 </dl>
@@ -6883,7 +6888,7 @@ client.harbors.list_authorized_schemas(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -6891,7 +6896,7 @@ client.harbors.list_authorized_schemas(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -6965,7 +6970,7 @@ client.harbors.get_authorized_schema(
 <dl>
 <dd>
 
-**connection_id:** `str` 
+**connection_id:** `str` — Connection ID
     
 </dd>
 </dl>
@@ -6973,7 +6978,7 @@ client.harbors.get_authorized_schema(
 <dl>
 <dd>
 
-**schema_id:** `str` 
+**schema_id:** `str` — Schema ID
     
 </dd>
 </dl>
@@ -6981,7 +6986,7 @@ client.harbors.get_authorized_schema(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -6989,7 +6994,7 @@ client.harbors.get_authorized_schema(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -7060,7 +7065,7 @@ client.harbors.register_session()
 <dl>
 <dd>
 
-**polytomic_mcp_key_id:** `typing.Optional[str]` 
+**polytomic_mcp_key_id:** `typing.Optional[str]` — ID of the key that signed the attestation
     
 </dd>
 </dl>
@@ -7068,7 +7073,7 @@ client.harbors.register_session()
 <dl>
 <dd>
 
-**polytomic_mcp_timestamp:** `typing.Optional[int]` 
+**polytomic_mcp_timestamp:** `typing.Optional[int]` — Unix time, in seconds, when the attestation was signed
     
 </dd>
 </dl>
@@ -7076,7 +7081,7 @@ client.harbors.register_session()
 <dl>
 <dd>
 
-**polytomic_mcp_nonce:** `typing.Optional[str]` 
+**polytomic_mcp_nonce:** `typing.Optional[str]` — Single-use value of at least 16 characters included in the signature
     
 </dd>
 </dl>
@@ -7084,7 +7089,7 @@ client.harbors.register_session()
 <dl>
 <dd>
 
-**polytomic_mcp_signature:** `typing.Optional[str]` 
+**polytomic_mcp_signature:** `typing.Optional[str]` — Attestation signature
     
 </dd>
 </dl>
@@ -7092,7 +7097,7 @@ client.harbors.register_session()
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -7100,7 +7105,7 @@ client.harbors.register_session()
 <dl>
 <dd>
 
-**client_name:** `typing.Optional[str]` — MCP-observed client name.
+**client_name:** `typing.Optional[str]` — MCP-observed client name
     
 </dd>
 </dl>
@@ -7108,7 +7113,7 @@ client.harbors.register_session()
 <dl>
 <dd>
 
-**client_version:** `typing.Optional[str]` — MCP-observed client version.
+**client_version:** `typing.Optional[str]` — MCP-observed client version
     
 </dd>
 </dl>
@@ -7116,7 +7121,7 @@ client.harbors.register_session()
 <dl>
 <dd>
 
-**external_run_id:** `typing.Optional[str]` — Optional client-supplied run correlation value.
+**external_run_id:** `typing.Optional[str]` — Optional client-supplied run correlation value
     
 </dd>
 </dl>
@@ -7189,7 +7194,7 @@ client.harbors.close_session(
 <dl>
 <dd>
 
-**session_id:** `str` 
+**session_id:** `str` — Harbor session ID
     
 </dd>
 </dl>
@@ -7197,7 +7202,7 @@ client.harbors.close_session(
 <dl>
 <dd>
 
-**polytomic_mcp_key_id:** `typing.Optional[str]` 
+**polytomic_mcp_key_id:** `typing.Optional[str]` — ID of the key that signed the attestation
     
 </dd>
 </dl>
@@ -7205,7 +7210,7 @@ client.harbors.close_session(
 <dl>
 <dd>
 
-**polytomic_mcp_timestamp:** `typing.Optional[int]` 
+**polytomic_mcp_timestamp:** `typing.Optional[int]` — Unix time, in seconds, when the attestation was signed
     
 </dd>
 </dl>
@@ -7213,7 +7218,7 @@ client.harbors.close_session(
 <dl>
 <dd>
 
-**polytomic_mcp_nonce:** `typing.Optional[str]` 
+**polytomic_mcp_nonce:** `typing.Optional[str]` — Single-use value of at least 16 characters included in the signature
     
 </dd>
 </dl>
@@ -7221,7 +7226,7 @@ client.harbors.close_session(
 <dl>
 <dd>
 
-**polytomic_mcp_signature:** `typing.Optional[str]` 
+**polytomic_mcp_signature:** `typing.Optional[str]` — Attestation signature
     
 </dd>
 </dl>
@@ -7229,7 +7234,7 @@ client.harbors.close_session(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -7237,7 +7242,7 @@ client.harbors.close_session(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Token issued when the session was registered
     
 </dd>
 </dl>
@@ -7321,7 +7326,7 @@ client.harbors.list(
 <dl>
 <dd>
 
-**page_token:** `typing.Optional[str]` — Opaque pagination cursor returned by the previous request.
+**page_token:** `typing.Optional[str]` — Opaque pagination cursor returned by the previous request
     
 </dd>
 </dl>
@@ -7412,7 +7417,7 @@ client.harbors.create(
 <dl>
 <dd>
 
-**name:** `str` — Human-readable Harbor name.
+**name:** `str` — Human-readable Harbor name
     
 </dd>
 </dl>
@@ -7511,7 +7516,7 @@ client.harbors.get(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -7591,7 +7596,7 @@ client.harbors.update(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -7599,7 +7604,7 @@ client.harbors.update(
 <dl>
 <dd>
 
-**name:** `str` — Human-readable Harbor name.
+**name:** `str` — Human-readable Harbor name
     
 </dd>
 </dl>
@@ -7688,7 +7693,7 @@ client.harbors.delete(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -7773,7 +7778,7 @@ client.harbors.get_action_configuration(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -7858,7 +7863,7 @@ client.harbors.disable_action_configuration(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -7943,7 +7948,7 @@ client.harbors.list_action_source_connections(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -8039,7 +8044,7 @@ client.harbors.set_action_configuration(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -8047,7 +8052,7 @@ client.harbors.set_action_configuration(
 <dl>
 <dd>
 
-**connection_id:** `str` — Source Connection whose action grants you want to manage.
+**connection_id:** `str` — Source Connection whose action grants you want to manage
     
 </dd>
 </dl>
@@ -8063,7 +8068,7 @@ client.harbors.set_action_configuration(
 <dl>
 <dd>
 
-**grants:** `typing.Optional[typing.List[HarborActionGrantSchema]]` — Complete replacement of this Connection's action grants.
+**grants:** `typing.Optional[typing.List[HarborActionGrantSchema]]` — Complete replacement of this Connection's action grants
     
 </dd>
 </dl>
@@ -8149,7 +8154,7 @@ client.harbors.remove_action_configuration(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -8157,7 +8162,7 @@ client.harbors.remove_action_configuration(
 <dl>
 <dd>
 
-**connection_id:** `str` — Source Connection whose action grants you want to manage.
+**connection_id:** `str` — Source Connection whose action grants you want to manage
     
 </dd>
 </dl>
@@ -8165,7 +8170,7 @@ client.harbors.remove_action_configuration(
 <dl>
 <dd>
 
-**expected_revision:** `str` — Current revision of the Connection's action grants.
+**expected_revision:** `str` — Current revision of the Connection's action grants
     
 </dd>
 </dl>
@@ -8254,7 +8259,7 @@ client.harbors.list_action_configuration_schemas(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -8262,7 +8267,7 @@ client.harbors.list_action_configuration_schemas(
 <dl>
 <dd>
 
-**connection_id:** `str` — Source Connection whose action grants you want to manage.
+**connection_id:** `str` — Source Connection whose action grants you want to manage
     
 </dd>
 </dl>
@@ -8278,7 +8283,7 @@ client.harbors.list_action_configuration_schemas(
 <dl>
 <dd>
 
-**limit:** `typing.Optional[int]` — Maximum number of schemas to return.
+**limit:** `typing.Optional[int]` — Maximum number of schemas to return
     
 </dd>
 </dl>
@@ -8286,7 +8291,7 @@ client.harbors.list_action_configuration_schemas(
 <dl>
 <dd>
 
-**page_token:** `typing.Optional[str]` — Opaque cursor returned by the previous request.
+**page_token:** `typing.Optional[str]` — Opaque cursor returned by the previous request
     
 </dd>
 </dl>
@@ -8374,7 +8379,7 @@ client.harbors.list_action_configuration_operations(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -8382,7 +8387,7 @@ client.harbors.list_action_configuration_operations(
 <dl>
 <dd>
 
-**connection_id:** `str` — Source Connection whose action grants you want to manage.
+**connection_id:** `str` — Source Connection whose action grants you want to manage
     
 </dd>
 </dl>
@@ -8390,7 +8395,7 @@ client.harbors.list_action_configuration_operations(
 <dl>
 <dd>
 
-**schema_id:** `str` — Exact action schema ID returned by schema discovery.
+**schema_id:** `str` — Exact action schema ID returned by schema discovery
     
 </dd>
 </dl>
@@ -8471,7 +8476,7 @@ client.harbors.list_contexts(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -8487,7 +8492,7 @@ client.harbors.list_contexts(
 <dl>
 <dd>
 
-**page_token:** `typing.Optional[str]` — Opaque pagination cursor returned by the previous request.
+**page_token:** `typing.Optional[str]` — Opaque pagination cursor returned by the previous request
     
 </dd>
 </dl>
@@ -8495,7 +8500,7 @@ client.harbors.list_contexts(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -8503,7 +8508,7 @@ client.harbors.list_contexts(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -8580,7 +8585,7 @@ client.harbors.create_context(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -8687,7 +8692,7 @@ client.harbors.list_context_drafts(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -8703,7 +8708,7 @@ client.harbors.list_context_drafts(
 <dl>
 <dd>
 
-**page_token:** `typing.Optional[str]` — Opaque pagination cursor returned by the previous request.
+**page_token:** `typing.Optional[str]` — Opaque pagination cursor returned by the previous request
     
 </dd>
 </dl>
@@ -8787,7 +8792,7 @@ client.harbors.create_context_draft(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -8811,7 +8816,7 @@ client.harbors.create_context_draft(
 <dl>
 <dd>
 
-**change_note:** `typing.Optional[str]` — Optional note stored with the draft and copied to published version 1 on promotion.
+**change_note:** `typing.Optional[str]` — Optional note stored with the draft and copied to published version 1 on promotion
     
 </dd>
 </dl>
@@ -8899,7 +8904,7 @@ client.harbors.get_context(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -8907,7 +8912,7 @@ client.harbors.get_context(
 <dl>
 <dd>
 
-**context_id:** `str` — Unique identifier of the context document.
+**context_id:** `str` — Unique identifier of the context document
     
 </dd>
 </dl>
@@ -8915,7 +8920,7 @@ client.harbors.get_context(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -8923,7 +8928,7 @@ client.harbors.get_context(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -9004,7 +9009,7 @@ client.harbors.update_context(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -9012,7 +9017,7 @@ client.harbors.update_context(
 <dl>
 <dd>
 
-**context_id:** `str` — Unique identifier of the context document.
+**context_id:** `str` — Unique identifier of the context document
     
 </dd>
 </dl>
@@ -9036,7 +9041,7 @@ client.harbors.update_context(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -9044,7 +9049,7 @@ client.harbors.update_context(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -9052,7 +9057,7 @@ client.harbors.update_context(
 <dl>
 <dd>
 
-**change_note:** `typing.Optional[str]` — Optional note describing this published change.
+**change_note:** `typing.Optional[str]` — Optional note describing this published change
     
 </dd>
 </dl>
@@ -9136,7 +9141,7 @@ client.harbors.delete_context(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -9144,7 +9149,7 @@ client.harbors.delete_context(
 <dl>
 <dd>
 
-**context_id:** `str` — Unique identifier of the context document.
+**context_id:** `str` — Unique identifier of the context document
     
 </dd>
 </dl>
@@ -9152,7 +9157,7 @@ client.harbors.delete_context(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -9160,7 +9165,7 @@ client.harbors.delete_context(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -9239,7 +9244,7 @@ client.harbors.get_context_draft(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -9247,7 +9252,7 @@ client.harbors.get_context_draft(
 <dl>
 <dd>
 
-**context_id:** `str` — Unique identifier of the context document.
+**context_id:** `str` — Unique identifier of the context document
     
 </dd>
 </dl>
@@ -9255,7 +9260,7 @@ client.harbors.get_context_draft(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -9263,7 +9268,7 @@ client.harbors.get_context_draft(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -9349,7 +9354,7 @@ client.harbors.save_context_draft(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -9357,7 +9362,7 @@ client.harbors.save_context_draft(
 <dl>
 <dd>
 
-**context_id:** `str` — Unique identifier of the context document.
+**context_id:** `str` — Unique identifier of the context document
     
 </dd>
 </dl>
@@ -9381,7 +9386,7 @@ client.harbors.save_context_draft(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -9389,7 +9394,7 @@ client.harbors.save_context_draft(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -9397,7 +9402,7 @@ client.harbors.save_context_draft(
 <dl>
 <dd>
 
-**change_note:** `typing.Optional[str]` — Optional note stored with the draft and copied to the published version on promotion.
+**change_note:** `typing.Optional[str]` — Optional note stored with the draft and copied to the published version on promotion
     
 </dd>
 </dl>
@@ -9483,7 +9488,7 @@ client.harbors.delete_context_draft(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -9491,7 +9496,7 @@ client.harbors.delete_context_draft(
 <dl>
 <dd>
 
-**context_id:** `str` — Unique identifier of the context document.
+**context_id:** `str` — Unique identifier of the context document
     
 </dd>
 </dl>
@@ -9499,7 +9504,7 @@ client.harbors.delete_context_draft(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -9507,7 +9512,7 @@ client.harbors.delete_context_draft(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -9589,7 +9594,7 @@ client.harbors.promote_context_draft(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -9597,7 +9602,7 @@ client.harbors.promote_context_draft(
 <dl>
 <dd>
 
-**context_id:** `str` — Unique identifier of the context document.
+**context_id:** `str` — Unique identifier of the context document
     
 </dd>
 </dl>
@@ -9605,7 +9610,7 @@ client.harbors.promote_context_draft(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -9613,7 +9618,7 @@ client.harbors.promote_context_draft(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -9702,7 +9707,7 @@ client.harbors.list_context_versions(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -9710,7 +9715,7 @@ client.harbors.list_context_versions(
 <dl>
 <dd>
 
-**context_id:** `str` — Unique identifier of the context document.
+**context_id:** `str` — Unique identifier of the context document
     
 </dd>
 </dl>
@@ -9726,7 +9731,7 @@ client.harbors.list_context_versions(
 <dl>
 <dd>
 
-**page_token:** `typing.Optional[str]` — Opaque pagination cursor returned by the previous request.
+**page_token:** `typing.Optional[str]` — Opaque pagination cursor returned by the previous request
     
 </dd>
 </dl>
@@ -9734,7 +9739,7 @@ client.harbors.list_context_versions(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -9742,7 +9747,7 @@ client.harbors.list_context_versions(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -9823,7 +9828,7 @@ client.harbors.get_context_version(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -9831,7 +9836,7 @@ client.harbors.get_context_version(
 <dl>
 <dd>
 
-**context_id:** `str` — Unique identifier of the context document.
+**context_id:** `str` — Unique identifier of the context document
     
 </dd>
 </dl>
@@ -9839,7 +9844,7 @@ client.harbors.get_context_version(
 <dl>
 <dd>
 
-**version_id:** `str` — Unique identifier of the published context version.
+**version_id:** `str` — Unique identifier of the published context version
     
 </dd>
 </dl>
@@ -9847,7 +9852,7 @@ client.harbors.get_context_version(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -9855,7 +9860,7 @@ client.harbors.get_context_version(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -9932,7 +9937,7 @@ client.harbors.list_keys(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -9948,7 +9953,7 @@ client.harbors.list_keys(
 <dl>
 <dd>
 
-**page_token:** `typing.Optional[str]` — Opaque pagination cursor returned by the previous request.
+**page_token:** `typing.Optional[str]` — Opaque pagination cursor returned by the previous request
     
 </dd>
 </dl>
@@ -10023,7 +10028,7 @@ client.harbors.create_key(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -10099,7 +10104,7 @@ client.harbors.delete_key(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -10107,7 +10112,7 @@ client.harbors.delete_key(
 <dl>
 <dd>
 
-**key_id:** `str` — Unique identifier of the Harbor credential.
+**key_id:** `str` — Unique identifier of the Harbor credential
     
 </dd>
 </dl>
@@ -10193,7 +10198,7 @@ client.harbors.run_query(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor whose backing connection runs the query.
+**harbor_id:** `str` — Unique identifier of the Harbor whose backing connection runs the query
     
 </dd>
 </dl>
@@ -10201,7 +10206,7 @@ client.harbors.run_query(
 <dl>
 <dd>
 
-**query:** `str` — SQL query to execute against the Harbor backing connection.
+**query:** `str` — SQL query to execute against the Harbor backing connection
     
 </dd>
 </dl>
@@ -10209,7 +10214,7 @@ client.harbors.run_query(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -10217,7 +10222,7 @@ client.harbors.run_query(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -10316,7 +10321,7 @@ client.harbors.list_saved_queries(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -10324,7 +10329,7 @@ client.harbors.list_saved_queries(
 <dl>
 <dd>
 
-**limit:** `typing.Optional[int]` — Maximum number of saved queries to return.
+**limit:** `typing.Optional[int]` — Maximum number of saved queries to return
     
 </dd>
 </dl>
@@ -10332,7 +10337,7 @@ client.harbors.list_saved_queries(
 <dl>
 <dd>
 
-**page_token:** `typing.Optional[str]` — Opaque pagination cursor returned by the previous request.
+**page_token:** `typing.Optional[str]` — Opaque pagination cursor returned by the previous request
     
 </dd>
 </dl>
@@ -10340,7 +10345,7 @@ client.harbors.list_saved_queries(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -10348,7 +10353,7 @@ client.harbors.list_saved_queries(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -10450,7 +10455,7 @@ client.harbors.create_saved_query_draft(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -10466,7 +10471,7 @@ client.harbors.create_saved_query_draft(
 <dl>
 <dd>
 
-**sql_template:** `str` — DuckDB SQL template using {{name}} references for bound parameters.
+**sql_template:** `str` — DuckDB SQL template using {{name}} references for bound parameters
     
 </dd>
 </dl>
@@ -10474,7 +10479,7 @@ client.harbors.create_saved_query_draft(
 <dl>
 <dd>
 
-**change_note:** `typing.Optional[str]` — Optional note copied to the immutable published version.
+**change_note:** `typing.Optional[str]` — Optional note copied to the immutable published version
     
 </dd>
 </dl>
@@ -10498,7 +10503,7 @@ client.harbors.create_saved_query_draft(
 <dl>
 <dd>
 
-**parameters:** `typing.Optional[typing.List[HarborSavedQueryParameter]]` — Typed scalar parameter declarations.
+**parameters:** `typing.Optional[typing.List[HarborSavedQueryParameter]]` — Typed scalar parameter declarations
     
 </dd>
 </dl>
@@ -10506,7 +10511,7 @@ client.harbors.create_saved_query_draft(
 <dl>
 <dd>
 
-**validation_values:** `typing.Optional[typing.Dict[str, typing.Any]]` — Author-supplied JSON scalar values used only to validate this draft.
+**validation_values:** `typing.Optional[typing.Dict[str, typing.Any]]` — Author-supplied JSON scalar values used only to validate this draft
     
 </dd>
 </dl>
@@ -10585,7 +10590,7 @@ client.harbors.list_saved_query_drafts(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -10593,7 +10598,7 @@ client.harbors.list_saved_query_drafts(
 <dl>
 <dd>
 
-**limit:** `typing.Optional[int]` — Maximum number of saved-query drafts to return.
+**limit:** `typing.Optional[int]` — Maximum number of saved-query drafts to return
     
 </dd>
 </dl>
@@ -10601,7 +10606,7 @@ client.harbors.list_saved_query_drafts(
 <dl>
 <dd>
 
-**page_token:** `typing.Optional[str]` — Opaque pagination cursor returned by the previous request.
+**page_token:** `typing.Optional[str]` — Opaque pagination cursor returned by the previous request
     
 </dd>
 </dl>
@@ -10698,7 +10703,7 @@ client.harbors.get_saved_query(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -10706,7 +10711,7 @@ client.harbors.get_saved_query(
 <dl>
 <dd>
 
-**saved_query_id:** `str` — Unique stable identifier of the saved query.
+**saved_query_id:** `str` — Unique stable identifier of the saved query
     
 </dd>
 </dl>
@@ -10714,7 +10719,7 @@ client.harbors.get_saved_query(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -10722,7 +10727,7 @@ client.harbors.get_saved_query(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -10805,7 +10810,7 @@ client.harbors.delete_saved_query(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -10813,7 +10818,7 @@ client.harbors.delete_saved_query(
 <dl>
 <dd>
 
-**saved_query_id:** `str` — Unique stable identifier of the saved query.
+**saved_query_id:** `str` — Unique stable identifier of the saved query
     
 </dd>
 </dl>
@@ -10908,7 +10913,7 @@ client.harbors.save_saved_query_draft(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -10916,7 +10921,7 @@ client.harbors.save_saved_query_draft(
 <dl>
 <dd>
 
-**saved_query_id:** `str` — Unique stable identifier of the saved query.
+**saved_query_id:** `str` — Unique stable identifier of the saved query
     
 </dd>
 </dl>
@@ -10932,7 +10937,7 @@ client.harbors.save_saved_query_draft(
 <dl>
 <dd>
 
-**sql_template:** `str` — DuckDB SQL template using {{name}} references for bound parameters.
+**sql_template:** `str` — DuckDB SQL template using {{name}} references for bound parameters
     
 </dd>
 </dl>
@@ -10940,7 +10945,7 @@ client.harbors.save_saved_query_draft(
 <dl>
 <dd>
 
-**change_note:** `typing.Optional[str]` — Optional note copied to the immutable published version.
+**change_note:** `typing.Optional[str]` — Optional note copied to the immutable published version
     
 </dd>
 </dl>
@@ -10964,7 +10969,7 @@ client.harbors.save_saved_query_draft(
 <dl>
 <dd>
 
-**parameters:** `typing.Optional[typing.List[HarborSavedQueryParameter]]` — Typed scalar parameter declarations.
+**parameters:** `typing.Optional[typing.List[HarborSavedQueryParameter]]` — Typed scalar parameter declarations
     
 </dd>
 </dl>
@@ -10972,7 +10977,7 @@ client.harbors.save_saved_query_draft(
 <dl>
 <dd>
 
-**validation_values:** `typing.Optional[typing.Dict[str, typing.Any]]` — Author-supplied JSON scalar values used only to validate this draft.
+**validation_values:** `typing.Optional[typing.Dict[str, typing.Any]]` — Author-supplied JSON scalar values used only to validate this draft
     
 </dd>
 </dl>
@@ -11050,7 +11055,7 @@ client.harbors.delete_saved_query_draft(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -11058,7 +11063,7 @@ client.harbors.delete_saved_query_draft(
 <dl>
 <dd>
 
-**saved_query_id:** `str` — Unique stable identifier of the saved query.
+**saved_query_id:** `str` — Unique stable identifier of the saved query
     
 </dd>
 </dl>
@@ -11144,7 +11149,7 @@ client.harbors.publish_saved_query_draft(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -11152,7 +11157,7 @@ client.harbors.publish_saved_query_draft(
 <dl>
 <dd>
 
-**saved_query_id:** `str` — Unique stable identifier of the saved query.
+**saved_query_id:** `str` — Unique stable identifier of the saved query
     
 </dd>
 </dl>
@@ -11235,7 +11240,7 @@ client.harbors.validate_saved_query_draft(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -11243,7 +11248,7 @@ client.harbors.validate_saved_query_draft(
 <dl>
 <dd>
 
-**saved_query_id:** `str` — Unique stable identifier of the saved query.
+**saved_query_id:** `str` — Unique stable identifier of the saved query
     
 </dd>
 </dl>
@@ -11383,7 +11388,7 @@ client.harbors.execute_saved_query(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -11391,7 +11396,7 @@ client.harbors.execute_saved_query(
 <dl>
 <dd>
 
-**saved_query_id:** `str` — Unique stable identifier of the saved query.
+**saved_query_id:** `str` — Unique stable identifier of the saved query
     
 </dd>
 </dl>
@@ -11399,7 +11404,7 @@ client.harbors.execute_saved_query(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -11407,7 +11412,7 @@ client.harbors.execute_saved_query(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -11488,7 +11493,7 @@ client.harbors.resolve_source_mappings(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -11601,7 +11606,7 @@ client.harbors.get_status(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -11678,7 +11683,7 @@ client.harbors.list_users(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -11694,7 +11699,7 @@ client.harbors.list_users(
 <dl>
 <dd>
 
-**page_token:** `typing.Optional[str]` — Opaque pagination cursor returned by the previous request.
+**page_token:** `typing.Optional[str]` — Opaque pagination cursor returned by the previous request
     
 </dd>
 </dl>
@@ -11770,7 +11775,7 @@ client.harbors.invite_user(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -11778,7 +11783,7 @@ client.harbors.invite_user(
 <dl>
 <dd>
 
-**email:** `str` — Email address used to invite the Harbor-only user.
+**email:** `str` — Email address used to invite the Harbor-only user
     
 </dd>
 </dl>
@@ -11854,7 +11859,7 @@ client.harbors.assign_user(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -11862,7 +11867,7 @@ client.harbors.assign_user(
 <dl>
 <dd>
 
-**user_id:** `str` — Unique identifier of the Harbor-only user.
+**user_id:** `str` — Unique identifier of the Harbor-only user
     
 </dd>
 </dl>
@@ -11938,7 +11943,7 @@ client.harbors.unassign_user(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -11946,7 +11951,7 @@ client.harbors.unassign_user(
 <dl>
 <dd>
 
-**user_id:** `str` — Unique identifier of the Harbor-only user.
+**user_id:** `str` — Unique identifier of the Harbor-only user
     
 </dd>
 </dl>
@@ -12039,7 +12044,7 @@ client.jobs.get(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the job (usually returned by whichever endpoint started the job).
+**id:** `str` — Unique identifier of the job (usually returned by whichever endpoint started the job)
     
 </dd>
 </dl>
@@ -12370,7 +12375,7 @@ client.operations.search(
 <dl>
 <dd>
 
-**queries:** `typing.List[str]` — One to three plain-language tasks to find API operations for.
+**queries:** `typing.List[str]` — One to three plain-language tasks to find API operations for
     
 </dd>
 </dl>
@@ -12378,7 +12383,7 @@ client.operations.search(
 <dl>
 <dd>
 
-**limit:** `typing.Optional[int]` — Maximum operations per task, from 1 to 10; defaults to 5.
+**limit:** `typing.Optional[int]` — Maximum operations per task, from 1 to 10; defaults to 5
     
 </dd>
 </dl>
@@ -12386,7 +12391,7 @@ client.operations.search(
 <dl>
 <dd>
 
-**operation_ids:** `typing.Optional[typing.List[str]]` — Optional nonempty list of unique stable operation IDs to rank; omitted to rank the full catalog.
+**operation_ids:** `typing.Optional[typing.List[str]]` — Optional nonempty list of unique stable operation IDs to rank; omitted to rank the full catalog
     
 </dd>
 </dl>
@@ -12674,7 +12679,7 @@ client.organization.update_record_logging(
 <dl>
 <dd>
 
-**enabled:** `bool` — Whether record logging is enabled for the organization.
+**enabled:** `bool` — Whether record logging is enabled for the organization
     
 </dd>
 </dl>
@@ -12851,7 +12856,7 @@ client.organization.create(
 <dl>
 <dd>
 
-**client_id:** `typing.Optional[str]` — OIDC client ID issued by the identity provider.
+**client_id:** `typing.Optional[str]` — OIDC client ID issued by the identity provider
     
 </dd>
 </dl>
@@ -12867,7 +12872,7 @@ client.organization.create(
 <dl>
 <dd>
 
-**issuer:** `typing.Optional[str]` — OIDC issuer URL for organizations using OpenID Connect single sign-on.
+**issuer:** `typing.Optional[str]` — OIDC issuer URL for organizations using OpenID Connect single sign-on
     
 </dd>
 </dl>
@@ -12875,7 +12880,7 @@ client.organization.create(
 <dl>
 <dd>
 
-**sso_domain:** `typing.Optional[str]` — Email domain used to match users to this organization during SSO sign-in.
+**sso_domain:** `typing.Optional[str]` — Email domain used to match users to this organization during SSO sign-in
     
 </dd>
 </dl>
@@ -12883,7 +12888,7 @@ client.organization.create(
 <dl>
 <dd>
 
-**sso_org_id:** `typing.Optional[str]` — WorkOS organization identifier linking this organization to its SAML/SSO configuration.
+**sso_org_id:** `typing.Optional[str]` — WorkOS organization identifier linking this organization to its SAML/SSO configuration
     
 </dd>
 </dl>
@@ -12962,7 +12967,7 @@ client.organization.get(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the organization.
+**id:** `str` — Unique identifier of the organization
     
 </dd>
 </dl>
@@ -13043,7 +13048,7 @@ client.organization.update(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the organization to update.
+**id:** `str` — Unique identifier of the organization to update
     
 </dd>
 </dl>
@@ -13059,7 +13064,7 @@ client.organization.update(
 <dl>
 <dd>
 
-**client_id:** `typing.Optional[str]` — OIDC client ID issued by the identity provider.
+**client_id:** `typing.Optional[str]` — OIDC client ID issued by the identity provider
     
 </dd>
 </dl>
@@ -13075,7 +13080,7 @@ client.organization.update(
 <dl>
 <dd>
 
-**issuer:** `typing.Optional[str]` — OIDC issuer URL for organizations using OpenID Connect single sign-on.
+**issuer:** `typing.Optional[str]` — OIDC issuer URL for organizations using OpenID Connect single sign-on
     
 </dd>
 </dl>
@@ -13083,7 +13088,7 @@ client.organization.update(
 <dl>
 <dd>
 
-**sso_domain:** `typing.Optional[str]` — Email domain used to match users to this organization during SSO sign-in.
+**sso_domain:** `typing.Optional[str]` — Email domain used to match users to this organization during SSO sign-in
     
 </dd>
 </dl>
@@ -13091,7 +13096,7 @@ client.organization.update(
 <dl>
 <dd>
 
-**sso_org_id:** `typing.Optional[str]` — WorkOS organization identifier linking this organization to its SAML/SSO configuration.
+**sso_org_id:** `typing.Optional[str]` — WorkOS organization identifier linking this organization to its SAML/SSO configuration
     
 </dd>
 </dl>
@@ -13166,7 +13171,7 @@ client.organization.delete(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the organization.
+**id:** `str` — Unique identifier of the organization
     
 </dd>
 </dl>
@@ -13256,10 +13261,10 @@ client.activity.list(
         "248df4b7-aa70-47b8-a036-33ac447e668d"
     ],
     event_type=[
-        "event_type"
+        "action.looked_up"
     ],
     outcome=[
-        "outcome"
+        "succeeded"
     ],
     operation_id=[
         "248df4b7-aa70-47b8-a036-33ac447e668d"
@@ -13292,7 +13297,7 @@ client.activity.list(
 <dl>
 <dd>
 
-**start_time:** `datetime.datetime` — Inclusive start of the event recorded-time range.
+**start_time:** `datetime.datetime` — Inclusive start of the event recorded-time range
     
 </dd>
 </dl>
@@ -13340,7 +13345,7 @@ client.activity.list(
 <dl>
 <dd>
 
-**event_type:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Return events with these event types. Repeat the parameter to filter by multiple types.
+**event_type:** `typing.Optional[typing.Union[HarboractivityEventType, typing.Sequence[HarboractivityEventType]]]` — Return events with these event types. Repeat the parameter to filter by multiple types.
     
 </dd>
 </dl>
@@ -13348,7 +13353,7 @@ client.activity.list(
 <dl>
 <dd>
 
-**outcome:** `typing.Optional[typing.Union[str, typing.Sequence[str]]]` — Return events with these outcomes. Repeat the parameter to filter by multiple outcomes.
+**outcome:** `typing.Optional[typing.Union[HarboractivityOutcome, typing.Sequence[HarboractivityOutcome]]]` — Return events with these outcomes. Repeat the parameter to filter by multiple outcomes.
     
 </dd>
 </dl>
@@ -13485,7 +13490,7 @@ client.activity.get_session(
 <dl>
 <dd>
 
-**session_id:** `str` — Harbor Activity session ID.
+**session_id:** `str` — Harbor Activity session ID
     
 </dd>
 </dl>
@@ -13594,7 +13599,7 @@ client.activity.get(
 <dl>
 <dd>
 
-**event_id:** `str` — Activity event ID.
+**event_id:** `str` — Activity event ID
     
 </dd>
 </dl>
@@ -13736,7 +13741,7 @@ client.users.create_current_org_user(
 <dl>
 <dd>
 
-**email:** `str` — Email address used to sign the user in and receive notifications.
+**email:** `str` — Email address used to sign the user in and receive notifications
     
 </dd>
 </dl>
@@ -13825,7 +13830,7 @@ client.users.get_current_org_user(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the user.
+**id:** `str` — Unique identifier of the user
     
 </dd>
 </dl>
@@ -13901,7 +13906,7 @@ client.users.update_current_org_user(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the user to update.
+**id:** `str` — Unique identifier of the user to update
     
 </dd>
 </dl>
@@ -13994,7 +13999,7 @@ client.users.delete_current_org_user(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the user.
+**id:** `str` — Unique identifier of the user
     
 </dd>
 </dl>
@@ -14073,7 +14078,7 @@ client.users.list(
 <dl>
 <dd>
 
-**org_id:** `str` — Unique identifier of the organization whose users should be listed.
+**org_id:** `str` — Unique identifier of the organization whose users should be listed
     
 </dd>
 </dl>
@@ -14154,7 +14159,7 @@ client.users.create(
 <dl>
 <dd>
 
-**org_id:** `str` — Unique identifier of the organization the user belongs to.
+**org_id:** `str` — Unique identifier of the organization the user belongs to
     
 </dd>
 </dl>
@@ -14162,7 +14167,7 @@ client.users.create(
 <dl>
 <dd>
 
-**email:** `str` — Email address used to sign the user in and receive notifications.
+**email:** `str` — Email address used to sign the user in and receive notifications
     
 </dd>
 </dl>
@@ -14256,7 +14261,7 @@ client.users.get(
 <dl>
 <dd>
 
-**org_id:** `str` — Unique identifier of the organization the user belongs to.
+**org_id:** `str` — Unique identifier of the organization the user belongs to
     
 </dd>
 </dl>
@@ -14264,7 +14269,7 @@ client.users.get(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the user.
+**id:** `str` — Unique identifier of the user
     
 </dd>
 </dl>
@@ -14346,7 +14351,7 @@ client.users.update(
 <dl>
 <dd>
 
-**org_id:** `str` — Unique identifier of the organization the user belongs to.
+**org_id:** `str` — Unique identifier of the organization the user belongs to
     
 </dd>
 </dl>
@@ -14354,7 +14359,7 @@ client.users.update(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the user to update.
+**id:** `str` — Unique identifier of the user to update
     
 </dd>
 </dl>
@@ -14362,7 +14367,7 @@ client.users.update(
 <dl>
 <dd>
 
-**email:** `str` — Email address used to sign the user in and receive notifications.
+**email:** `str` — Email address used to sign the user in and receive notifications
     
 </dd>
 </dl>
@@ -14460,7 +14465,7 @@ client.users.delete(
 <dl>
 <dd>
 
-**org_id:** `str` — Unique identifier of the organization the user belongs to.
+**org_id:** `str` — Unique identifier of the organization the user belongs to
     
 </dd>
 </dl>
@@ -14468,7 +14473,7 @@ client.users.delete(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the user.
+**id:** `str` — Unique identifier of the user
     
 </dd>
 </dl>
@@ -14546,7 +14551,7 @@ client.users.create_api_key(
 <dl>
 <dd>
 
-**org_id:** `str` — Unique identifier of the organization the user belongs to.
+**org_id:** `str` — Unique identifier of the organization the user belongs to
     
 </dd>
 </dl>
@@ -14554,7 +14559,7 @@ client.users.create_api_key(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the user the key will be issued for.
+**id:** `str` — Unique identifier of the user the key will be issued for
     
 </dd>
 </dl>
@@ -14639,7 +14644,7 @@ client.record_view_links.create(
 <dl>
 <dd>
 
-**connection_id:** `str` — Connection containing the record.
+**connection_id:** `str` — Connection containing the record
     
 </dd>
 </dl>
@@ -14655,7 +14660,7 @@ client.record_view_links.create(
 <dl>
 <dd>
 
-**lookup_key_value:** `str` — The lookup-key value for the record.
+**lookup_key_value:** `str` — The lookup-key value for the record
     
 </dd>
 </dl>
@@ -14663,7 +14668,7 @@ client.record_view_links.create(
 <dl>
 <dd>
 
-**schema_id:** `str` — Schema containing the record.
+**schema_id:** `str` — Schema containing the record
     
 </dd>
 </dl>
@@ -14671,7 +14676,7 @@ client.record_view_links.create(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -14679,7 +14684,7 @@ client.record_view_links.create(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -14703,7 +14708,7 @@ client.record_view_links.create(
 <dl>
 <dd>
 
-**source:** `typing.Optional[str]` — Optional creator/source label.
+**source:** `typing.Optional[str]` — Optional creator/source label
     
 </dd>
 </dl>
@@ -14777,7 +14782,7 @@ client.record_view_links.get_capabilities(
 <dl>
 <dd>
 
-**connection_id:** `str` — Connection to check for record-view link support.
+**connection_id:** `str` — Connection to check for record-view link support
     
 </dd>
 </dl>
@@ -14785,7 +14790,7 @@ client.record_view_links.get_capabilities(
 <dl>
 <dd>
 
-**schema_id:** `str` — Schema to check for record-view link support.
+**schema_id:** `str` — Schema to check for record-view link support
     
 </dd>
 </dl>
@@ -14793,7 +14798,7 @@ client.record_view_links.get_capabilities(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -14801,7 +14806,7 @@ client.record_view_links.get_capabilities(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -14917,7 +14922,7 @@ client.temporary_credentials.create(
 <dl>
 <dd>
 
-**subject:** `TemporaryCredentialSubject` 
+**subject:** `TemporaryCredentialSubject` — User or Harbor authority the temporary credential will assume
     
 </dd>
 </dl>
@@ -15101,7 +15106,7 @@ client.webhooks.create(
 <dl>
 <dd>
 
-**organization_id:** `typing.Optional[str]` 
+**organization_id:** `typing.Optional[str]` — Ignored for user and organization-scoped API keys, which always act in their own organization
     
 </dd>
 </dl>
@@ -15181,7 +15186,7 @@ client.webhooks.get(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Webhook ID
     
 </dd>
 </dl>
@@ -15263,7 +15268,7 @@ client.webhooks.update(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Webhook ID
     
 </dd>
 </dl>
@@ -15287,7 +15292,7 @@ client.webhooks.update(
 <dl>
 <dd>
 
-**organization_id:** `typing.Optional[str]` 
+**organization_id:** `typing.Optional[str]` — Ignored for user and organization-scoped API keys, which always act in their own organization
     
 </dd>
 </dl>
@@ -15371,7 +15376,7 @@ client.webhooks.delete(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Webhook ID
     
 </dd>
 </dl>
@@ -15456,7 +15461,7 @@ client.webhooks.list_deliveries(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Webhook ID
     
 </dd>
 </dl>
@@ -15472,7 +15477,7 @@ client.webhooks.list_deliveries(
 <dl>
 <dd>
 
-**event_id:** `typing.Optional[str]` 
+**event_id:** `typing.Optional[str]` — Return only attempts to deliver this event.
     
 </dd>
 </dl>
@@ -15496,7 +15501,7 @@ client.webhooks.list_deliveries(
 <dl>
 <dd>
 
-**page_token:** `typing.Optional[str]` — Token from the previous page.
+**page_token:** `typing.Optional[str]` — Token from the previous page
     
 </dd>
 </dl>
@@ -15581,7 +15586,7 @@ client.webhooks.disable(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Webhook ID
     
 </dd>
 </dl>
@@ -15664,7 +15669,7 @@ client.webhooks.enable(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Webhook ID
     
 </dd>
 </dl>
@@ -15861,7 +15866,7 @@ client.bulk_sync.executions.list(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the bulk sync.
+**id:** `str` — Unique identifier of the bulk sync
     
 </dd>
 </dl>
@@ -15972,7 +15977,7 @@ client.bulk_sync.executions.get(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the bulk sync.
+**id:** `str` — Unique identifier of the bulk sync
     
 </dd>
 </dl>
@@ -15980,7 +15985,7 @@ client.bulk_sync.executions.get(
 <dl>
 <dd>
 
-**exec_id:** `str` — Unique identifier of the execution.
+**exec_id:** `str` — Unique identifier of the execution
     
 </dd>
 </dl>
@@ -16060,7 +16065,7 @@ client.bulk_sync.executions.cancel(
 <dl>
 <dd>
 
-**id:** `str` — The bulk sync ID.
+**id:** `str` — The bulk sync ID
     
 </dd>
 </dl>
@@ -16068,7 +16073,7 @@ client.bulk_sync.executions.cancel(
 <dl>
 <dd>
 
-**exec_id:** `str` — The execution ID to cancel.
+**exec_id:** `str` — The execution ID to cancel
     
 </dd>
 </dl>
@@ -16144,7 +16149,7 @@ client.bulk_sync.executions.get_console_logs(
 <dl>
 <dd>
 
-**sync_id:** `str` 
+**sync_id:** `str` — Bulk sync ID
     
 </dd>
 </dl>
@@ -16152,7 +16157,7 @@ client.bulk_sync.executions.get_console_logs(
 <dl>
 <dd>
 
-**execution_id:** `str` 
+**execution_id:** `str` — Bulk sync execution ID
     
 </dd>
 </dl>
@@ -16251,7 +16256,7 @@ client.bulk_sync.executions.get_logs(
 <dl>
 <dd>
 
-**sync_id:** `str` — Unique identifier of the bulk sync.
+**sync_id:** `str` — Unique identifier of the bulk sync
     
 </dd>
 </dl>
@@ -16259,7 +16264,7 @@ client.bulk_sync.executions.get_logs(
 <dl>
 <dd>
 
-**execution_id:** `str` — Unique identifier of the execution whose log files should be listed.
+**execution_id:** `str` — Unique identifier of the execution whose log files should be listed
     
 </dd>
 </dl>
@@ -16346,7 +16351,7 @@ client.bulk_sync.executions.export_logs(
 <dl>
 <dd>
 
-**sync_id:** `str` — Unique identifier of the bulk sync.
+**sync_id:** `str` — Unique identifier of the bulk sync
     
 </dd>
 </dl>
@@ -16354,7 +16359,7 @@ client.bulk_sync.executions.export_logs(
 <dl>
 <dd>
 
-**execution_id:** `str` — Unique identifier of the execution whose logs should be exported.
+**execution_id:** `str` — Unique identifier of the execution whose logs should be exported
     
 </dd>
 </dl>
@@ -16439,7 +16444,7 @@ client.bulk_sync.executions.get_schema_console_logs(
 <dl>
 <dd>
 
-**sync_id:** `str` 
+**sync_id:** `str` — Bulk sync ID
     
 </dd>
 </dl>
@@ -16447,7 +16452,7 @@ client.bulk_sync.executions.get_schema_console_logs(
 <dl>
 <dd>
 
-**execution_id:** `str` 
+**execution_id:** `str` — Bulk sync execution ID
     
 </dd>
 </dl>
@@ -16455,7 +16460,7 @@ client.bulk_sync.executions.get_schema_console_logs(
 <dl>
 <dd>
 
-**schema_id:** `str` — Schema identifier for schema-scoped console logs.
+**schema_id:** `str` — Schema identifier for schema-scoped console logs
     
 </dd>
 </dl>
@@ -16547,7 +16552,7 @@ client.bulk_sync.executions.get_ingest_console_logs(
 <dl>
 <dd>
 
-**connection_id:** `str` 
+**connection_id:** `str` — Connection ID
     
 </dd>
 </dl>
@@ -16555,7 +16560,7 @@ client.bulk_sync.executions.get_ingest_console_logs(
 <dl>
 <dd>
 
-**sync_id:** `typing.Optional[str]` — Optional bulk sync ID for sync-scoped ingestion logs.
+**sync_id:** `typing.Optional[str]` — Optional bulk sync ID for sync-scoped ingestion logs
     
 </dd>
 </dl>
@@ -16645,7 +16650,7 @@ client.bulk_sync.error_handling.get(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the bulk sync.
+**id:** `str` — Unique identifier of the bulk sync
     
 </dd>
 </dl>
@@ -16718,7 +16723,7 @@ client.bulk_sync.error_handling.update(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the bulk sync.
+**id:** `str` — Unique identifier of the bulk sync
     
 </dd>
 </dl>
@@ -16819,7 +16824,7 @@ client.bulk_sync.schemas.list(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the bulk sync.
+**id:** `str` — Unique identifier of the bulk sync
     
 </dd>
 </dl>
@@ -16868,7 +16873,16 @@ sync's schema configuration.
 
 Within each provided schema, omitting `fields` enables all available fields on
 that schema. To control which fields are enabled, include the `fields` array
-with explicit `enabled` values for each field.
+with explicit `enabled` values for each field. Primary-key fields stay enabled
+while their schema is enabled, even when the request sets `enabled: false` for
+them.
+
+`output_name` and `destination_history_output_name` on a schema, and
+`output_name` on a field, are computed by Polytomic and ignored on input. Set
+`user_output_name` to rename a destination object or field.
+
+The response contains every schema on the bulk sync after the update, not only
+the schemas included in the request.
 
 > 📘 To replace a single schema's configuration in full (clearing any fields you
 > omit), use
@@ -16914,7 +16928,7 @@ client.bulk_sync.schemas.patch(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the bulk sync.
+**id:** `str` — Unique identifier of the bulk sync
     
 </dd>
 </dl>
@@ -17005,7 +17019,7 @@ client.bulk_sync.schemas.get(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the bulk sync.
+**id:** `str` — Unique identifier of the bulk sync
     
 </dd>
 </dl>
@@ -17013,7 +17027,7 @@ client.bulk_sync.schemas.get(
 <dl>
 <dd>
 
-**schema_id:** `str` — Source-side schema identifier.
+**schema_id:** `str` — Source-side schema identifier
     
 </dd>
 </dl>
@@ -17055,6 +17069,8 @@ first if you want to preserve existing settings while changing only a subset.
 
 Omitting `fields` enables all available fields on the schema. To control which
 fields are enabled, include the `fields` array with explicit `enabled` values.
+Primary-key fields stay enabled while the schema is enabled, even when the
+request sets `enabled: false` for them.
 
 > 📘 To update multiple schemas in a single request without affecting others,
 > use the partial-update endpoint
@@ -17101,7 +17117,7 @@ client.bulk_sync.schemas.update(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the bulk sync.
+**id:** `str` — Unique identifier of the bulk sync
     
 </dd>
 </dl>
@@ -17109,7 +17125,7 @@ client.bulk_sync.schemas.update(
 <dl>
 <dd>
 
-**schema_id:** `str` — Source-side schema identifier.
+**schema_id:** `str` — Source-side schema identifier
     
 </dd>
 </dl>
@@ -17133,7 +17149,7 @@ client.bulk_sync.schemas.update(
 <dl>
 <dd>
 
-**enabled:** `typing.Optional[bool]` — Whether this schema is included in sync runs.
+**enabled:** `typing.Optional[bool]` — Whether this schema is included in sync runs
     
 </dd>
 </dl>
@@ -17149,7 +17165,7 @@ client.bulk_sync.schemas.update(
 <dl>
 <dd>
 
-**filters:** `typing.Optional[typing.List[BulkFilter]]` — Row-level filters applied when reading from the source.
+**filters:** `typing.Optional[typing.List[BulkFilter]]` — Row-level filters applied when reading from the source
     
 </dd>
 </dl>
@@ -17165,7 +17181,7 @@ client.bulk_sync.schemas.update(
 <dl>
 <dd>
 
-**partition_key:** `typing.Optional[str]` — Source field used to partition rows when writing to the destination.
+**partition_key:** `typing.Optional[str]` — Source field used to partition rows when writing to the destination
     
 </dd>
 </dl>
@@ -17173,7 +17189,7 @@ client.bulk_sync.schemas.update(
 <dl>
 <dd>
 
-**tracking_field:** `typing.Optional[str]` — Source field used to detect changes between incremental sync runs.
+**tracking_field:** `typing.Optional[str]` — Source field used to detect changes between incremental sync runs
     
 </dd>
 </dl>
@@ -17181,7 +17197,7 @@ client.bulk_sync.schemas.update(
 <dl>
 <dd>
 
-**user_output_name:** `typing.Optional[str]` 
+**user_output_name:** `typing.Optional[str]` — User-specified override for the destination object name
     
 </dd>
 </dl>
@@ -17262,7 +17278,7 @@ client.bulk_sync.schemas.cancel(
 <dl>
 <dd>
 
-**id:** `str` — The bulk sync ID.
+**id:** `str` — The bulk sync ID
     
 </dd>
 </dl>
@@ -17270,7 +17286,7 @@ client.bulk_sync.schemas.cancel(
 <dl>
 <dd>
 
-**schema_id:** `str` — The schema ID to cancel for the bulk sync.
+**schema_id:** `str` — The schema ID to cancel for the bulk sync
     
 </dd>
 </dl>
@@ -17347,7 +17363,7 @@ client.bulk_sync.schedules.list(
 <dl>
 <dd>
 
-**sync_id:** `str` — Unique identifier of the bulk sync whose schedules should be returned.
+**sync_id:** `str` — Unique identifier of the bulk sync whose schedules should be returned
     
 </dd>
 </dl>
@@ -17430,7 +17446,7 @@ client.bulk_sync.schedules.create(
 <dl>
 <dd>
 
-**sync_id:** `str` — Unique identifier of the bulk sync to add a schedule to.
+**sync_id:** `str` — Unique identifier of the bulk sync to add a schedule to
     
 </dd>
 </dl>
@@ -17438,7 +17454,7 @@ client.bulk_sync.schedules.create(
 <dl>
 <dd>
 
-**schedule:** `BulkSyncScheduleApi` 
+**schedule:** `BulkSyncScheduleApi` — Bulk sync schedule. Schedule times are interpreted in UTC.
     
 </dd>
 </dl>
@@ -17519,7 +17535,7 @@ client.bulk_sync.schedules.get(
 <dl>
 <dd>
 
-**sync_id:** `str` — Unique identifier of the bulk sync.
+**sync_id:** `str` — Unique identifier of the bulk sync
     
 </dd>
 </dl>
@@ -17527,7 +17543,7 @@ client.bulk_sync.schedules.get(
 <dl>
 <dd>
 
-**schedule_id:** `str` — Unique identifier of the schedule.
+**schedule_id:** `str` — Unique identifier of the schedule
     
 </dd>
 </dl>
@@ -17608,7 +17624,7 @@ client.bulk_sync.schedules.update(
 <dl>
 <dd>
 
-**sync_id:** `str` — Unique identifier of the bulk sync.
+**sync_id:** `str` — Unique identifier of the bulk sync
     
 </dd>
 </dl>
@@ -17616,7 +17632,7 @@ client.bulk_sync.schedules.update(
 <dl>
 <dd>
 
-**schedule_id:** `str` — Unique identifier of the schedule to update.
+**schedule_id:** `str` — Unique identifier of the schedule to update
     
 </dd>
 </dl>
@@ -17624,7 +17640,7 @@ client.bulk_sync.schedules.update(
 <dl>
 <dd>
 
-**schedule:** `BulkSyncScheduleApi` 
+**schedule:** `BulkSyncScheduleApi` — Bulk sync schedule. Schedule times are interpreted in UTC.
     
 </dd>
 </dl>
@@ -17701,7 +17717,7 @@ client.bulk_sync.schedules.delete(
 <dl>
 <dd>
 
-**sync_id:** `str` — Unique identifier of the bulk sync.
+**sync_id:** `str` — Unique identifier of the bulk sync
     
 </dd>
 </dl>
@@ -17709,7 +17725,7 @@ client.bulk_sync.schedules.delete(
 <dl>
 <dd>
 
-**schedule_id:** `str` — Unique identifier of the schedule to delete.
+**schedule_id:** `str` — Unique identifier of the schedule to delete
     
 </dd>
 </dl>
@@ -17825,7 +17841,7 @@ client.connections.proxy.execute_proxy(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the connection to proxy the request through.
+**id:** `str` — Unique identifier of the connection to proxy the request through
     
 </dd>
 </dl>
@@ -17833,7 +17849,7 @@ client.connections.proxy.execute_proxy(
 <dl>
 <dd>
 
-**request:** `ConnectionProxyCall` 
+**request:** `ConnectionProxyCall` — Details of the upstream HTTP request to perform
     
 </dd>
 </dl>
@@ -17841,7 +17857,7 @@ client.connections.proxy.execute_proxy(
 <dl>
 <dd>
 
-**async:** `typing.Optional[bool]` — When true, submits a GET request for asynchronous execution and returns a job handle instead of a synchronous upstream response.
+**async:** `typing.Optional[bool]` — When true, submits a GET request for asynchronous execution and returns a job handle instead of a synchronous upstream response
     
 </dd>
 </dl>
@@ -17934,7 +17950,7 @@ client.connections.proxy.get_proxy_info(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the connection whose proxy contract should be returned.
+**id:** `str` — Unique identifier of the connection whose proxy contract should be returned
     
 </dd>
 </dl>
@@ -18012,7 +18028,7 @@ client.connections.proxy.get_proxy_settings(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the connection whose proxy settings should be returned.
+**id:** `str` — Unique identifier of the connection whose proxy settings should be returned
     
 </dd>
 </dl>
@@ -18096,7 +18112,7 @@ client.connections.proxy.update_proxy_settings(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the connection whose proxy settings should be updated.
+**id:** `str` — Unique identifier of the connection whose proxy settings should be updated
     
 </dd>
 </dl>
@@ -18104,7 +18120,7 @@ client.connections.proxy.update_proxy_settings(
 <dl>
 <dd>
 
-**enabled:** `bool` — Whether the connection can be used through the Connection Proxy API.
+**enabled:** `bool` — Whether the connection can be used through the Connection Proxy API
     
 </dd>
 </dl>
@@ -18207,7 +18223,7 @@ client.connections.shared_connections.list_shared_connections(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the parent connection whose shared copies should be listed.
+**id:** `str` — Unique identifier of the parent connection whose shared copies should be listed
     
 </dd>
 </dl>
@@ -18310,7 +18326,7 @@ client.connections.shared_connections.list_shared_connections_for_partner(
 <dl>
 <dd>
 
-**org_id:** `str` — Unique identifier of the organization that owns the parent connection.
+**org_id:** `str` — Unique identifier of the organization that owns the parent connection
     
 </dd>
 </dl>
@@ -18318,7 +18334,7 @@ client.connections.shared_connections.list_shared_connections_for_partner(
 <dl>
 <dd>
 
-**connection_id:** `str` — Unique identifier of the parent connection whose shared copies should be listed.
+**connection_id:** `str` — Unique identifier of the parent connection whose shared copies should be listed
     
 </dd>
 </dl>
@@ -18393,7 +18409,7 @@ client.connections.shared_connections.create_shared_connection(
 <dl>
 <dd>
 
-**org_id:** `str` — Unique identifier of the organization that owns the parent connection.
+**org_id:** `str` — Unique identifier of the organization that owns the parent connection
     
 </dd>
 </dl>
@@ -18401,7 +18417,7 @@ client.connections.shared_connections.create_shared_connection(
 <dl>
 <dd>
 
-**connection_id:** `str` — Unique identifier of the parent connection to share.
+**connection_id:** `str` — Unique identifier of the parent connection to share
     
 </dd>
 </dl>
@@ -18409,7 +18425,7 @@ client.connections.shared_connections.create_shared_connection(
 <dl>
 <dd>
 
-**child_organization_id:** `str` — Unique identifier of the child organization that should receive the shared connection.
+**child_organization_id:** `str` — Unique identifier of the child organization that should receive the shared connection
     
 </dd>
 </dl>
@@ -18511,7 +18527,7 @@ client.harbors.actions.get_execution(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -18519,7 +18535,7 @@ client.harbors.actions.get_execution(
 <dl>
 <dd>
 
-**execution_id:** `str` 
+**execution_id:** `str` — Action execution ID
     
 </dd>
 </dl>
@@ -18527,7 +18543,7 @@ client.harbors.actions.get_execution(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -18535,7 +18551,7 @@ client.harbors.actions.get_execution(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -18643,7 +18659,7 @@ client.harbors.actions.list(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -18667,7 +18683,7 @@ client.harbors.actions.list(
 <dl>
 <dd>
 
-**limit:** `typing.Optional[int]` 
+**limit:** `typing.Optional[int]` — Maximum number of actions to return
     
 </dd>
 </dl>
@@ -18675,7 +18691,7 @@ client.harbors.actions.list(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -18683,7 +18699,7 @@ client.harbors.actions.list(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -18792,7 +18808,7 @@ client.harbors.actions.describe(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -18800,7 +18816,7 @@ client.harbors.actions.describe(
 <dl>
 <dd>
 
-**connection_id:** `str` 
+**connection_id:** `str` — Connection ID of the action
     
 </dd>
 </dl>
@@ -18808,7 +18824,7 @@ client.harbors.actions.describe(
 <dl>
 <dd>
 
-**schema_id:** `str` 
+**schema_id:** `str` — Schema ID of the action
     
 </dd>
 </dl>
@@ -18816,7 +18832,7 @@ client.harbors.actions.describe(
 <dl>
 <dd>
 
-**operation_id:** `str` 
+**operation_id:** `str` — Operation ID of the action
     
 </dd>
 </dl>
@@ -18824,7 +18840,7 @@ client.harbors.actions.describe(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -18832,7 +18848,7 @@ client.harbors.actions.describe(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -18958,7 +18974,7 @@ client.harbors.actions.execute(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -18974,7 +18990,7 @@ client.harbors.actions.execute(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -18982,7 +18998,7 @@ client.harbors.actions.execute(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -19092,7 +19108,7 @@ client.harbors.actions.lookup(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -19100,7 +19116,7 @@ client.harbors.actions.lookup(
 <dl>
 <dd>
 
-**connection_id:** `str` — Connection ID from Harbor action discovery.
+**connection_id:** `str` — Connection ID from Harbor action discovery
     
 </dd>
 </dl>
@@ -19108,7 +19124,7 @@ client.harbors.actions.lookup(
 <dl>
 <dd>
 
-**lookup:** `ActionLookup` 
+**lookup:** `ActionLookup` — One granted lookup field and exact scalar value
     
 </dd>
 </dl>
@@ -19116,7 +19132,7 @@ client.harbors.actions.lookup(
 <dl>
 <dd>
 
-**operation_id:** `str` — Exact read-only operation ID from action discovery.
+**operation_id:** `str` — Exact read-only operation ID from action discovery
     
 </dd>
 </dl>
@@ -19124,7 +19140,7 @@ client.harbors.actions.lookup(
 <dl>
 <dd>
 
-**schema_id:** `str` — Exact schema ID from action discovery.
+**schema_id:** `str` — Exact schema ID from action discovery
     
 </dd>
 </dl>
@@ -19132,7 +19148,7 @@ client.harbors.actions.lookup(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -19140,7 +19156,7 @@ client.harbors.actions.lookup(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -19275,7 +19291,7 @@ client.harbors.actions.prepare(
 <dl>
 <dd>
 
-**harbor_id:** `str` — Unique identifier of the Harbor.
+**harbor_id:** `str` — Unique identifier of the Harbor
     
 </dd>
 </dl>
@@ -19291,7 +19307,7 @@ client.harbors.actions.prepare(
 <dl>
 <dd>
 
-**input:** `SchemaRecord` 
+**input:** `SchemaRecord` — Nonempty map of enabled input fields to JSON scalars. Omission leaves fields unchanged; null requires advertised nullability; empty strings follow field constraints. Numbers must use integer JSON notation (no decimal point or exponent) within +/-9007199254740991; opaque IDs remain strings. Arrays, objects, and coercion are unsupported.
     
 </dd>
 </dl>
@@ -19299,7 +19315,7 @@ client.harbors.actions.prepare(
 <dl>
 <dd>
 
-**operation_id:** `str` — Exact operation_id from action discovery.
+**operation_id:** `str` — Exact operation_id from action discovery
     
 </dd>
 </dl>
@@ -19307,7 +19323,7 @@ client.harbors.actions.prepare(
 <dl>
 <dd>
 
-**schema_id:** `str` — Exact schema_id from action discovery.
+**schema_id:** `str` — Exact schema_id from action discovery
     
 </dd>
 </dl>
@@ -19315,7 +19331,7 @@ client.harbors.actions.prepare(
 <dl>
 <dd>
 
-**polytomic_harbor_session:** `typing.Optional[str]` 
+**polytomic_harbor_session:** `typing.Optional[str]` — Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
     
 </dd>
 </dl>
@@ -19323,7 +19339,7 @@ client.harbors.actions.prepare(
 <dl>
 <dd>
 
-**polytomic_activity_request_id:** `typing.Optional[str]` 
+**polytomic_activity_request_id:** `typing.Optional[str]` — New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
     
 </dd>
 </dl>
@@ -19331,7 +19347,7 @@ client.harbors.actions.prepare(
 <dl>
 <dd>
 
-**lookup:** `typing.Optional[ActionLookup]` 
+**lookup:** `typing.Optional[ActionLookup]` — One advertised lookup field and exact scalar value. Required when lookup_fields is nonempty; otherwise omit.
     
 </dd>
 </dl>
@@ -19448,7 +19464,7 @@ client.model_sync.targets.get_target_fields(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the connection.
+**id:** `str` — Unique identifier of the connection
     
 </dd>
 </dl>
@@ -19564,7 +19580,7 @@ client.model_sync.targets.list(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Connection ID
     
 </dd>
 </dl>
@@ -19677,7 +19693,7 @@ client.model_sync.targets.get_create_property(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Connection ID
     
 </dd>
 </dl>
@@ -19685,7 +19701,7 @@ client.model_sync.targets.get_create_property(
 <dl>
 <dd>
 
-**property:** `str` 
+**property:** `str` — Target-creation property ID
     
 </dd>
 </dl>
@@ -19759,7 +19775,7 @@ client.model_sync.error_handling.get(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the model sync.
+**id:** `str` — Unique identifier of the model sync
     
 </dd>
 </dl>
@@ -19832,7 +19848,7 @@ client.model_sync.error_handling.update(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the model sync.
+**id:** `str` — Unique identifier of the model sync
     
 </dd>
 </dl>
@@ -19951,7 +19967,7 @@ client.model_sync.executions.list(
 <dl>
 <dd>
 
-**sync_id:** `str` 
+**sync_id:** `str` — Model sync ID
     
 </dd>
 </dl>
@@ -19959,7 +19975,7 @@ client.model_sync.executions.list(
 <dl>
 <dd>
 
-**page_token:** `typing.Optional[str]` 
+**page_token:** `typing.Optional[str]` — Token from the previous page
     
 </dd>
 </dl>
@@ -19967,7 +19983,7 @@ client.model_sync.executions.list(
 <dl>
 <dd>
 
-**only_completed:** `typing.Optional[bool]` 
+**only_completed:** `typing.Optional[bool]` — Return only completed executions.
     
 </dd>
 </dl>
@@ -19975,7 +19991,7 @@ client.model_sync.executions.list(
 <dl>
 <dd>
 
-**ascending:** `typing.Optional[bool]` 
+**ascending:** `typing.Optional[bool]` — Return executions oldest first.
     
 </dd>
 </dl>
@@ -20053,7 +20069,7 @@ client.model_sync.executions.get(
 <dl>
 <dd>
 
-**sync_id:** `str` 
+**sync_id:** `str` — Model sync ID
     
 </dd>
 </dl>
@@ -20061,7 +20077,7 @@ client.model_sync.executions.get(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Execution ID
     
 </dd>
 </dl>
@@ -20135,7 +20151,7 @@ client.model_sync.executions.cancel(
 <dl>
 <dd>
 
-**sync_id:** `str` 
+**sync_id:** `str` — Model sync ID
     
 </dd>
 </dl>
@@ -20143,7 +20159,7 @@ client.model_sync.executions.cancel(
 <dl>
 <dd>
 
-**id:** `str` — The ID of the execution to cancel.
+**id:** `str` — The ID of the execution to cancel
     
 </dd>
 </dl>
@@ -20219,7 +20235,7 @@ client.model_sync.executions.get_console_logs(
 <dl>
 <dd>
 
-**sync_id:** `str` 
+**sync_id:** `str` — Model sync ID
     
 </dd>
 </dl>
@@ -20227,7 +20243,7 @@ client.model_sync.executions.get_console_logs(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Execution ID
     
 </dd>
 </dl>
@@ -20317,7 +20333,7 @@ client.model_sync.executions.get_logs_index(
 <dl>
 <dd>
 
-**sync_id:** `str` — Unique identifier of the model sync.
+**sync_id:** `str` — Unique identifier of the model sync
     
 </dd>
 </dl>
@@ -20325,7 +20341,7 @@ client.model_sync.executions.get_logs_index(
 <dl>
 <dd>
 
-**id:** `str` — Unique identifier of the execution whose logs are being indexed.
+**id:** `str` — Unique identifier of the execution whose logs are being indexed
     
 </dd>
 </dl>
@@ -20407,7 +20423,7 @@ client.model_sync.executions.get_log_urls(
 <dl>
 <dd>
 
-**sync_id:** `str` 
+**sync_id:** `str` — Model sync ID
     
 </dd>
 </dl>
@@ -20415,7 +20431,7 @@ client.model_sync.executions.get_log_urls(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Execution ID
     
 </dd>
 </dl>
@@ -20423,7 +20439,7 @@ client.model_sync.executions.get_log_urls(
 <dl>
 <dd>
 
-**type:** `ExecutionLogType` 
+**type:** `ExecutionLogType` — Log category
     
 </dd>
 </dl>
@@ -20504,7 +20520,7 @@ client.model_sync.executions.get_logs(
 <dl>
 <dd>
 
-**sync_id:** `str` 
+**sync_id:** `str` — Model sync ID
     
 </dd>
 </dl>
@@ -20512,7 +20528,7 @@ client.model_sync.executions.get_logs(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Execution ID
     
 </dd>
 </dl>
@@ -20520,7 +20536,7 @@ client.model_sync.executions.get_logs(
 <dl>
 <dd>
 
-**type:** `ExecutionLogType` 
+**type:** `ExecutionLogType` — Log category
     
 </dd>
 </dl>
@@ -20528,7 +20544,7 @@ client.model_sync.executions.get_logs(
 <dl>
 <dd>
 
-**filename:** `str` 
+**filename:** `str` — Log file name
     
 </dd>
 </dl>
@@ -20684,7 +20700,7 @@ client.permissions.policies.create(
 <dl>
 <dd>
 
-**organization_id:** `typing.Optional[str]` 
+**organization_id:** `typing.Optional[str]` — Ignored for user and organization-scoped API keys, which always act in their own organization
     
 </dd>
 </dl>
@@ -20768,7 +20784,7 @@ client.permissions.policies.get(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Policy ID
     
 </dd>
 </dl>
@@ -20848,7 +20864,7 @@ client.permissions.policies.update(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Policy ID
     
 </dd>
 </dl>
@@ -20864,7 +20880,7 @@ client.permissions.policies.update(
 <dl>
 <dd>
 
-**organization_id:** `typing.Optional[str]` 
+**organization_id:** `typing.Optional[str]` — Ignored for user and organization-scoped API keys, which always act in their own organization
     
 </dd>
 </dl>
@@ -20948,7 +20964,7 @@ client.permissions.policies.delete(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Policy ID
     
 </dd>
 </dl>
@@ -21106,7 +21122,7 @@ client.permissions.roles.create(
 <dl>
 <dd>
 
-**organization_id:** `typing.Optional[str]` 
+**organization_id:** `typing.Optional[str]` — Ignored for user and organization-scoped API keys, which always act in their own organization
     
 </dd>
 </dl>
@@ -21181,7 +21197,7 @@ client.permissions.roles.get(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Role ID
     
 </dd>
 </dl>
@@ -21260,7 +21276,7 @@ client.permissions.roles.update(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Role ID
     
 </dd>
 </dl>
@@ -21276,7 +21292,7 @@ client.permissions.roles.update(
 <dl>
 <dd>
 
-**organization_id:** `typing.Optional[str]` 
+**organization_id:** `typing.Optional[str]` — Ignored for user and organization-scoped API keys, which always act in their own organization
     
 </dd>
 </dl>
@@ -21357,7 +21373,7 @@ client.permissions.roles.delete(
 <dl>
 <dd>
 
-**id:** `str` 
+**id:** `str` — Role ID
     
 </dd>
 </dl>

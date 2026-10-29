@@ -7,8 +7,15 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class RelationTo(UniversalBaseModel):
-    field: typing.Optional[str] = None
-    model_id: typing.Optional[str] = None
+    field: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Source field name on the related model
+    """
+
+    model_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Model ID of the related model
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

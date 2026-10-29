@@ -7,7 +7,10 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class GetEnrichmentInputFieldsResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[typing.List[typing.List[str]]] = None
+    data: typing.Optional[typing.List[typing.List[str]]] = pydantic.Field(default=None)
+    """
+    Sets of enricher input fields, any one of which satisfies the configuration
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

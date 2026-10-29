@@ -9,10 +9,25 @@ from .harboractivityapi_harbor_activity_saved_query_source import Harboractivity
 
 
 class HarboractivityapiHarborActivityQuerySource(UniversalBaseModel):
-    kind: typing.Optional[str] = None
-    saved_query: typing.Optional[HarboractivityapiHarborActivitySavedQuerySource] = None
-    submission_event_id: typing.Optional[str] = None
-    submitted_at: typing.Optional[dt.datetime] = None
+    kind: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Query source: saved_query, ad_hoc, or unknown when the submission is no longer retained
+    """
+
+    saved_query: typing.Optional[HarboractivityapiHarborActivitySavedQuerySource] = pydantic.Field(default=None)
+    """
+    Saved query that was submitted, when kind is saved_query
+    """
+
+    submission_event_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ID of the query.submitted event
+    """
+
+    submitted_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the query was submitted
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

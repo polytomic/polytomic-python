@@ -14,7 +14,7 @@ class SourceMeta(UniversalBaseModel):
 
     items: typing.Optional[typing.List[typing.Any]] = pydantic.Field(default=None)
     """
-    Valid values the caller may choose for this configuration item.
+    Valid values the caller may choose for this configuration item
     """
 
     requires_one_of: typing.Optional[typing.List[str]] = pydantic.Field(default=None)

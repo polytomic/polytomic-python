@@ -8,7 +8,10 @@ from .get_execution_response_schema import GetExecutionResponseSchema
 
 
 class GetExecutionResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[GetExecutionResponseSchema] = None
+    data: typing.Optional[GetExecutionResponseSchema] = pydantic.Field(default=None)
+    """
+    The execution
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

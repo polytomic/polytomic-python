@@ -9,9 +9,20 @@ from .schema import Schema
 
 
 class BulkSyncSource(UniversalBaseModel):
-    capabilities: typing.Optional[BulkSyncSourceCapabilities] = None
-    configuration: typing.Optional[typing.Any] = None
-    schemas: typing.Optional[typing.List[Schema]] = None
+    capabilities: typing.Optional[BulkSyncSourceCapabilities] = pydantic.Field(default=None)
+    """
+    Bulk sync features the source supports
+    """
+
+    configuration: typing.Optional[typing.Any] = pydantic.Field(default=None)
+    """
+    Options accepted in a bulk sync's source_configuration, keyed by option name
+    """
+
+    schemas: typing.Optional[typing.List[Schema]] = pydantic.Field(default=None)
+    """
+    Schemas available on the connection
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

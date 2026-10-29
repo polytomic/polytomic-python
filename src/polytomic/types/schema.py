@@ -8,9 +8,20 @@ from .schema_field import SchemaField
 
 
 class Schema(UniversalBaseModel):
-    fields: typing.Optional[typing.List[SchemaField]] = None
-    id: typing.Optional[str] = None
-    name: typing.Optional[str] = None
+    fields: typing.Optional[typing.List[SchemaField]] = pydantic.Field(default=None)
+    """
+    Fields in the schema
+    """
+
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Schema ID
+    """
+
+    name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Display name of the schema
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

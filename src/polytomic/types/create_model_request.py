@@ -10,22 +10,65 @@ from .model_relation import ModelRelation
 
 
 class CreateModelRequest(UniversalBaseModel):
-    additional_fields: typing.Optional[typing.List[ModelModelFieldRequest]] = None
-    configuration: typing.Dict[str, typing.Any]
-    connection_id: str
-    enricher: typing.Optional[Enrichment] = None
+    additional_fields: typing.Optional[typing.List[ModelModelFieldRequest]] = pydantic.Field(default=None)
+    """
+    User-defined fields to add to the model alongside its source fields
+    """
+
+    configuration: typing.Dict[str, typing.Any] = pydantic.Field()
+    """
+    Model configuration for the source connection type
+    """
+
+    connection_id: str = pydantic.Field()
+    """
+    Connection ID of the model's source, which cannot be changed after the model is created
+    """
+
+    enricher: typing.Optional[Enrichment] = pydantic.Field(default=None)
+    """
+    Enrichment to apply to the model
+    """
+
     fields: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
     Technical/source field names to publish in the model. Use source names, not model-field UUIDs or display labels. For example, use dealname rather than Deal Name. Omit or pass an empty array to publish all standard source fields.
     """
 
-    identifier: typing.Optional[str] = None
-    labels: typing.Optional[typing.List[str]] = None
-    name: str
-    organization_id: typing.Optional[str] = None
-    policies: typing.Optional[typing.List[str]] = None
-    relations: typing.Optional[typing.List[ModelRelation]] = None
-    tracking_columns: typing.Optional[typing.List[str]] = None
+    identifier: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Source field name of the model's unique identifier
+    """
+
+    labels: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Deprecated; ignored
+    """
+
+    name: str = pydantic.Field()
+    """
+    Model name
+    """
+
+    organization_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Ignored for user and organization-scoped API keys, which always act in their own organization
+    """
+
+    policies: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Permissions policy IDs applied to the model. On update, a non-empty list replaces the model's policies and an empty or omitted list leaves them unchanged.
+    """
+
+    relations: typing.Optional[typing.List[ModelRelation]] = pydantic.Field(default=None)
+    """
+    Joins from this model's fields to fields on other models
+    """
+
+    tracking_columns: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Source field names used to detect changed records
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

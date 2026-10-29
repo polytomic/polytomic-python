@@ -9,12 +9,12 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class HarborActionConfigurationIdempotencyResponse(UniversalBaseModel):
     retention_ns: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Provider deduplication window in nanoseconds.
+    Provider deduplication window in nanoseconds
     """
 
     scope: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Provider idempotency scope.
+    Provider idempotency scope
     """
 
     if IS_PYDANTIC_V2:

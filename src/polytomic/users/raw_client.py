@@ -116,7 +116,7 @@ class RawUsersClient:
         Parameters
         ----------
         email : str
-            Email address used to sign the user in and receive notifications.
+            Email address used to sign the user in and receive notifications
 
         role : typing.Optional[str]
             Deprecated legacy role name. Use role_ids instead; setting both role and role_ids in the same request is rejected.
@@ -214,7 +214,7 @@ class RawUsersClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the user.
+            Unique identifier of the user
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -303,7 +303,7 @@ class RawUsersClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the user to update.
+            Unique identifier of the user to update
 
         role : typing.Optional[str]
             Deprecated legacy role name. Use role_ids instead.
@@ -408,7 +408,7 @@ class RawUsersClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the user.
+            Unique identifier of the user
 
         idempotency_key : typing.Optional[str]
 
@@ -499,7 +499,7 @@ class RawUsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization whose users should be listed.
+            Unique identifier of the organization whose users should be listed
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -582,10 +582,10 @@ class RawUsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         email : str
-            Email address used to sign the user in and receive notifications.
+            Email address used to sign the user in and receive notifications
 
         role : typing.Optional[str]
             Deprecated legacy role name. Use role_ids instead; setting both role and role_ids in the same request is rejected.
@@ -687,10 +687,10 @@ class RawUsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         id : str
-            Unique identifier of the user.
+            Unique identifier of the user
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -785,13 +785,13 @@ class RawUsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         id : str
-            Unique identifier of the user to update.
+            Unique identifier of the user to update
 
         email : str
-            Email address used to sign the user in and receive notifications.
+            Email address used to sign the user in and receive notifications
 
         role : typing.Optional[str]
             Deprecated legacy role name. Use role_ids instead; setting both role and role_ids in the same request is rejected.
@@ -902,10 +902,10 @@ class RawUsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         id : str
-            Unique identifier of the user.
+            Unique identifier of the user
 
         idempotency_key : typing.Optional[str]
 
@@ -999,10 +999,10 @@ class RawUsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         id : str
-            Unique identifier of the user the key will be issued for.
+            Unique identifier of the user the key will be issued for
 
         force : typing.Optional[bool]
             If true, revoke any existing API key for the user before creating a new one.
@@ -1175,7 +1175,7 @@ class AsyncRawUsersClient:
         Parameters
         ----------
         email : str
-            Email address used to sign the user in and receive notifications.
+            Email address used to sign the user in and receive notifications
 
         role : typing.Optional[str]
             Deprecated legacy role name. Use role_ids instead; setting both role and role_ids in the same request is rejected.
@@ -1273,7 +1273,7 @@ class AsyncRawUsersClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the user.
+            Unique identifier of the user
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1362,7 +1362,7 @@ class AsyncRawUsersClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the user to update.
+            Unique identifier of the user to update
 
         role : typing.Optional[str]
             Deprecated legacy role name. Use role_ids instead.
@@ -1467,7 +1467,7 @@ class AsyncRawUsersClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the user.
+            Unique identifier of the user
 
         idempotency_key : typing.Optional[str]
 
@@ -1558,7 +1558,7 @@ class AsyncRawUsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization whose users should be listed.
+            Unique identifier of the organization whose users should be listed
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1641,10 +1641,10 @@ class AsyncRawUsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         email : str
-            Email address used to sign the user in and receive notifications.
+            Email address used to sign the user in and receive notifications
 
         role : typing.Optional[str]
             Deprecated legacy role name. Use role_ids instead; setting both role and role_ids in the same request is rejected.
@@ -1746,10 +1746,10 @@ class AsyncRawUsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         id : str
-            Unique identifier of the user.
+            Unique identifier of the user
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1844,13 +1844,13 @@ class AsyncRawUsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         id : str
-            Unique identifier of the user to update.
+            Unique identifier of the user to update
 
         email : str
-            Email address used to sign the user in and receive notifications.
+            Email address used to sign the user in and receive notifications
 
         role : typing.Optional[str]
             Deprecated legacy role name. Use role_ids instead; setting both role and role_ids in the same request is rejected.
@@ -1961,10 +1961,10 @@ class AsyncRawUsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         id : str
-            Unique identifier of the user.
+            Unique identifier of the user
 
         idempotency_key : typing.Optional[str]
 
@@ -2058,10 +2058,10 @@ class AsyncRawUsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         id : str
-            Unique identifier of the user the key will be issued for.
+            Unique identifier of the user the key will be issued for
 
         force : typing.Optional[bool]
             If true, revoke any existing API key for the user before creating a new one.

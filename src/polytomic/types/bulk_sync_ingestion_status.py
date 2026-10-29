@@ -9,14 +9,45 @@ from .ingestion_status_level import IngestionStatusLevel
 
 
 class BulkSyncIngestionStatus(UniversalBaseModel):
-    enabled: typing.Optional[bool] = None
-    highwater_mark: typing.Optional[str] = None
-    is_running: typing.Optional[bool] = None
-    position: typing.Optional[str] = None
-    position_time: typing.Optional[dt.datetime] = None
-    status: typing.Optional[IngestionStatusLevel] = None
-    status_message: typing.Optional[str] = None
-    updated_at: typing.Optional[dt.datetime] = None
+    enabled: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether change ingestion is enabled for the sync
+    """
+
+    highwater_mark: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Source change-stream position that ingestion is catching up to
+    """
+
+    is_running: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether ingestion is currently running
+    """
+
+    position: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Source change-stream position that ingestion has reached
+    """
+
+    position_time: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    Source time of the change at position, or of the next pending change while a backlog waits
+    """
+
+    status: typing.Optional[IngestionStatusLevel] = pydantic.Field(default=None)
+    """
+    Health of ingestion
+    """
+
+    status_message: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Ingestion error or warning detail
+    """
+
+    updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the ingestion status was last updated
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

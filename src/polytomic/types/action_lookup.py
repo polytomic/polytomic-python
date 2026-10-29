@@ -7,8 +7,15 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class ActionLookup(UniversalBaseModel):
-    field_id: typing.Optional[str] = None
-    value: typing.Optional[typing.Any] = None
+    field_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Field ID to look the record up by
+    """
+
+    value: typing.Optional[typing.Any] = pydantic.Field(default=None)
+    """
+    Value the field must equal
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

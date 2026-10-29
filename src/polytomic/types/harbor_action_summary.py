@@ -7,11 +7,30 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class HarborActionSummary(UniversalBaseModel):
-    connection_id: typing.Optional[str] = None
-    connection_name: typing.Optional[str] = None
-    operation_id: typing.Optional[str] = None
-    schema_id: typing.Optional[str] = None
-    unavailable: typing.Optional[bool] = None
+    connection_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Connection ID
+    """
+
+    connection_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the connection; empty when unavailable is true
+    """
+
+    operation_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Operation ID
+    """
+
+    schema_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Schema ID
+    """
+
+    unavailable: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the connection cannot currently run actions; schema and operation availability is checked when the action is described
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

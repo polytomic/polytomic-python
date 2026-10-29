@@ -8,7 +8,10 @@ from .run_query_result import RunQueryResult
 
 
 class RunQueryEnvelope(UniversalBaseModel):
-    data: typing.Optional[RunQueryResult] = None
+    data: typing.Optional[RunQueryResult] = pydantic.Field(default=None)
+    """
+    The submitted query
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

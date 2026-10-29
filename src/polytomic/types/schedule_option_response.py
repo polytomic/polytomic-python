@@ -8,7 +8,10 @@ from .schedule_schedule_option import ScheduleScheduleOption
 
 
 class ScheduleOptionResponse(UniversalBaseModel):
-    schedule_options: typing.Optional[typing.List[ScheduleScheduleOption]] = None
+    schedule_options: typing.Optional[typing.List[ScheduleScheduleOption]] = pydantic.Field(default=None)
+    """
+    Schedule types available for model syncs
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

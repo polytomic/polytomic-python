@@ -8,7 +8,10 @@ from .sync_error_handling import SyncErrorHandling
 
 
 class SyncErrorHandlingEnvelope(UniversalBaseModel):
-    data: typing.Optional[SyncErrorHandling] = None
+    data: typing.Optional[SyncErrorHandling] = pydantic.Field(default=None)
+    """
+    Error handling settings for the model sync
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

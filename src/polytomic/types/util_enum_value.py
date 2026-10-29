@@ -7,8 +7,15 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class UtilEnumValue(UniversalBaseModel):
-    label: typing.Optional[str] = None
-    value: typing.Optional[str] = None
+    label: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Display label for the option
+    """
+
+    value: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Value to send for this option
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

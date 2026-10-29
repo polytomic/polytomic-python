@@ -7,8 +7,15 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class ConfigurationValue(UniversalBaseModel):
-    items: typing.Optional[typing.List[typing.Any]] = None
-    type: typing.Optional[str] = None
+    items: typing.Optional[typing.List[typing.Any]] = pydantic.Field(default=None)
+    """
+    Allowed values for the configuration field
+    """
+
+    type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    JSON Schema type of the configuration field
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

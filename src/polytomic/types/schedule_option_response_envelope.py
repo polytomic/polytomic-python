@@ -8,7 +8,10 @@ from .schedule_option_response import ScheduleOptionResponse
 
 
 class ScheduleOptionResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[ScheduleOptionResponse] = None
+    data: typing.Optional[ScheduleOptionResponse] = pydantic.Field(default=None)
+    """
+    Available schedule options
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

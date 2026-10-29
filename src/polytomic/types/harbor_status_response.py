@@ -11,7 +11,7 @@ from .harbor_pipeline_status_response import HarborPipelineStatusResponse
 class HarborStatusResponse(UniversalBaseModel):
     as_of: dt.datetime = pydantic.Field()
     """
-    UTC time at which Polytomic assembled this status snapshot.
+    UTC time at which Polytomic assembled this status snapshot
     """
 
     pipelines: typing.Optional[typing.List[HarborPipelineStatusResponse]] = pydantic.Field(default=None)

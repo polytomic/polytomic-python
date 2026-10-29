@@ -11,42 +11,42 @@ from .harbor_saved_query_parameter import HarborSavedQueryParameter
 class HarborSavedQueryResponse(UniversalBaseModel):
     change_note: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Note supplied when this version was published.
+    Note supplied when this version was published
     """
 
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Business definition and usage notes.
+    Business definition and usage notes
     """
 
     expected_columns: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    Expected ordered result-column names.
+    Expected ordered result-column names
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Stable saved-query identifier.
+    Stable saved-query identifier
     """
 
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Human-readable saved-query name.
+    Human-readable saved-query name
     """
 
     owner: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Human-readable owner label.
+    Human-readable owner label
     """
 
     parameters: typing.Optional[typing.List[HarborSavedQueryParameter]] = pydantic.Field(default=None)
     """
-    Published typed scalar parameter declarations.
+    Published typed scalar parameter declarations
     """
 
     published_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When this version was published.
+    When this version was published
     """
 
     published_by: typing.Optional[str] = pydantic.Field(default=None)
@@ -56,27 +56,27 @@ class HarborSavedQueryResponse(UniversalBaseModel):
 
     published_by_type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Type of actor that published this version.
+    Type of actor that published this version
     """
 
     revision_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Immutable identifier of this exact published definition.
+    Immutable identifier of this exact published definition
     """
 
     sql_template: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Published SQL template.
+    Published SQL template
     """
 
     updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When this version's draft was last updated before publication.
+    When this version's draft was last updated before publication
     """
 
     version: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Current published version number.
+    Current published version number
     """
 
     if IS_PYDANTIC_V2:

@@ -7,11 +7,30 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class BulkField(UniversalBaseModel):
-    enabled: typing.Optional[bool] = None
-    id: typing.Optional[str] = None
-    obfuscated: typing.Optional[bool] = None
-    output_name: typing.Optional[str] = None
-    user_output_name: typing.Optional[str] = None
+    enabled: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether this field is synced. Primary-key fields are always enabled while their schema is enabled, and a false value for them is ignored.
+    """
+
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Source field ID
+    """
+
+    obfuscated: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the field's values are written to the destination as SHA-256 hashes
+    """
+
+    output_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the field at the destination. This value is computed and ignored on input; set user_output_name to rename the field.
+    """
+
+    user_output_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    User-specified override for the field's destination name
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

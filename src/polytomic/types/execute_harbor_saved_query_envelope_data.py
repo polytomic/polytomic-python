@@ -8,6 +8,10 @@ from .query_status import QueryStatus
 
 
 class ExecuteHarborSavedQueryEnvelopeData(UniversalBaseModel):
+    """
+    The submitted query
+    """
+
     count: typing.Optional[int] = pydantic.Field(default=None)
     """
     The number of rows returned by the query. This will not be returned until the query completes.
@@ -15,7 +19,7 @@ class ExecuteHarborSavedQueryEnvelopeData(UniversalBaseModel):
 
     error: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Error message if the query failed.
+    Error message if the query failed
     """
 
     expires: typing.Optional[str] = pydantic.Field(default=None)
@@ -35,23 +39,27 @@ class ExecuteHarborSavedQueryEnvelopeData(UniversalBaseModel):
 
     results: typing.Optional[typing.List[typing.Dict[str, typing.Any]]] = pydantic.Field(default=None)
     """
-    The query results, returned as an array of objects.
+    The query results, returned as an array of objects
     """
 
     revision_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Immutable published revision selected while processing this request, before execution acceptance.
+    Immutable published revision selected while processing this request, before execution acceptance
     """
 
     saved_query_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Stable identifier of the executed saved query.
+    Stable identifier of the executed saved query
     """
 
-    status: typing.Optional[QueryStatus] = None
+    status: typing.Optional[QueryStatus] = pydantic.Field(default=None)
+    """
+    Current query status. The terminal statuses are done, failed, and unknown. Unknown means execution started but its durable terminal result was lost or expired.
+    """
+
     version: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Published version of the selected immutable revision.
+    Published version of the selected immutable revision
     """
 
     if IS_PYDANTIC_V2:

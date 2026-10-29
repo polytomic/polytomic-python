@@ -11,27 +11,27 @@ from .harbor_action_grant_schema import HarborActionGrantSchema
 class HarborActionConfigurationResponse(UniversalBaseModel):
     connection_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Configured source Connection ID, including sources no longer attached to the Harbor.
+    Configured source Connection ID, including sources no longer attached to the Harbor
     """
 
     created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When these grants were first created.
+    When these grants were first created
     """
 
     grants: typing.Optional[typing.List[HarborActionGrantSchema]] = pydantic.Field(default=None)
     """
-    Configured action permissions.
+    Configured action permissions
     """
 
     revision: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Revision to supply when replacing or removing these grants.
+    Revision to supply when replacing or removing these grants
     """
 
     updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When these grants were last replaced.
+    When these grants were last replaced
     """
 
     if IS_PYDANTIC_V2:

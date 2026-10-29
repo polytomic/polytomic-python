@@ -15,12 +15,12 @@ class TemporaryCredentialResponse(UniversalBaseModel):
 
     expires_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Timestamp after which the credential is rejected.
+    Timestamp after which the credential is rejected
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Temporary credential identifier used for usage attribution.
+    Temporary credential identifier used for usage attribution
     """
 
     token_type: typing.Optional[str] = pydantic.Field(default=None)

@@ -7,14 +7,45 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class EventingSyncCompletedWithErrorsEvent(UniversalBaseModel):
-    error: typing.Optional[str] = None
-    execution_id: typing.Optional[str] = None
-    number_of_errors: typing.Optional[int] = None
-    number_of_warnings: typing.Optional[int] = None
-    organization_id: typing.Optional[str] = None
-    sync_id: typing.Optional[str] = None
-    sync_name: typing.Optional[str] = None
-    target_connection_id: typing.Optional[str] = None
+    error: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Error message from the execution, if any
+    """
+
+    execution_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Execution ID
+    """
+
+    number_of_errors: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Number of record errors
+    """
+
+    number_of_warnings: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Number of record warnings
+    """
+
+    organization_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Organization ID
+    """
+
+    sync_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Model sync ID
+    """
+
+    sync_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the model sync
+    """
+
+    target_connection_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Destination connection ID
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

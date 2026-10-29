@@ -68,7 +68,7 @@ class RawModelSyncClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         params : typing.Optional[typing.Dict[str, typing.Optional[typing.Sequence[str]]]]
             Query parameters used to incrementally refine a dependent source configuration. Keys correspond to configuration fields returned by previous calls to this endpoint.
@@ -204,10 +204,10 @@ class RawModelSyncClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         params : typing.Optional[typing.Dict[str, typing.Optional[str]]]
-            Source configuration, matching the params used with GET /api/connections/{id}/modelsync/source, that selects the specific source to return fields for.
+            Source configuration, matching the params used with GET /api/connections/{id}/modelsync/source, that selects the specific source to return fields for
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -500,21 +500,25 @@ class RawModelSyncClient:
         Parameters
         ----------
         fields : typing.Sequence[SyncField]
-            Fields to sync from source to destination.
+            Fields to sync from source to destination
 
         mode : ModelsyncSyncTargetMode
+            How source records are written to the target
 
         name : str
+            Name of the model sync
 
         schedule : Schedule
+            Sync schedule. Schedule times are interpreted in UTC.
 
         target : ModelSyncV5Target
+            Sync destination configuration
 
         active : typing.Optional[bool]
-            Whether the sync is enabled and scheduled.
+            Whether the sync is enabled and scheduled
 
         encryption_passphrase : typing.Optional[str]
-            Passphrase for encrypting the sync data.
+            Passphrase for encrypting the sync data
 
         filter_logic : typing.Optional[str]
             Deprecated. Use 'model_filters.logic'. Combines the model filters in 'filters' only.
@@ -529,28 +533,31 @@ class RawModelSyncClient:
             Deprecated. Use 'identities'. Reports and accepts the first identity mapping only.
 
         model_filters : typing.Optional[ModelFilters]
+            Filters narrowing the records read from the source. When either filter object is present it governs both kinds, and an absent object means that kind has no filters.
 
         only_enrich_updates : typing.Optional[bool]
             Whether to use enrichment models as a source of possible changes to sync. If true, only changes to the base models will cause a record to sync.
 
         organization_id : typing.Optional[str]
-            Organization ID for the sync; read-only with a partner key.
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         override_fields : typing.Optional[typing.Sequence[OverrideFieldInput]]
-            Target fields which are set to a fixed value for every record, rather than mapped from a model field.
+            Target fields which are set to a fixed value for every record, rather than mapped from a model field
 
         overrides : typing.Optional[typing.Sequence[Override]]
-            Conditional value replacement for fields.
+            Conditional value replacement for fields
 
         policies : typing.Optional[typing.Sequence[str]]
+            Permissions policy IDs applied to the sync. On update, a non-empty list replaces the sync's policies and an empty or omitted list leaves them unchanged.
 
         skip_initial_backfill : typing.Optional[bool]
             Whether to skip the initial backfill of records; if true only records seen after the sync is enabled will be synced.
 
         sync_all_records : typing.Optional[bool]
-            Whether to sync all records from the source, regardless of whether they've changed since the previous execution.
+            Whether to sync all records from the source, regardless of whether they've changed since the previous execution
 
         target_filters : typing.Optional[TargetFilters]
+            Filters narrowing the records written to the destination. When either filter object is present it governs both kinds, and an absent object means that kind has no filters.
 
         idempotency_key : typing.Optional[str]
 
@@ -764,6 +771,7 @@ class RawModelSyncClient:
         Parameters
         ----------
         id : str
+            Model sync ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -855,7 +863,8 @@ class RawModelSyncClient:
 
         Updating a model sync is a **full replacement** of the sync's configuration.
         Every field in the request body is written to the sync; any field you omit is
-        cleared or reset to its default value.
+        cleared or reset to its default value. An empty or omitted `policies` list
+        leaves the sync's current policies unchanged.
 
         To make a partial change — for example, toggling `active` or adjusting a
         single field mapping — fetch the current sync with
@@ -870,23 +879,28 @@ class RawModelSyncClient:
         Parameters
         ----------
         id : str
+            Model sync ID
 
         fields : typing.Sequence[SyncField]
-            Fields to sync from source to destination.
+            Fields to sync from source to destination
 
         mode : ModelsyncSyncTargetMode
+            How source records are written to the target
 
         name : str
+            Name of the model sync
 
         schedule : Schedule
+            Sync schedule. Schedule times are interpreted in UTC.
 
         target : ModelSyncV5Target
+            Sync destination configuration
 
         active : typing.Optional[bool]
-            Whether the sync is enabled and scheduled.
+            Whether the sync is enabled and scheduled
 
         encryption_passphrase : typing.Optional[str]
-            Passphrase for encrypting the sync data.
+            Passphrase for encrypting the sync data
 
         filter_logic : typing.Optional[str]
             Deprecated. Use 'model_filters.logic'. Combines the model filters in 'filters' only.
@@ -901,28 +915,31 @@ class RawModelSyncClient:
             Deprecated. Use 'identities'. Reports and accepts the first identity mapping only.
 
         model_filters : typing.Optional[ModelFilters]
+            Filters narrowing the records read from the source. When either filter object is present it governs both kinds, and an absent object means that kind has no filters.
 
         only_enrich_updates : typing.Optional[bool]
             Whether to use enrichment models as a source of possible changes to sync. If true, only changes to the base models will cause a record to sync.
 
         organization_id : typing.Optional[str]
-            Organization ID for the sync; read-only with a partner key.
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         override_fields : typing.Optional[typing.Sequence[OverrideFieldInput]]
-            Target fields which are set to a fixed value for every record, rather than mapped from a model field.
+            Target fields which are set to a fixed value for every record, rather than mapped from a model field
 
         overrides : typing.Optional[typing.Sequence[Override]]
-            Conditional value replacement for fields.
+            Conditional value replacement for fields
 
         policies : typing.Optional[typing.Sequence[str]]
+            Permissions policy IDs applied to the sync. On update, a non-empty list replaces the sync's policies and an empty or omitted list leaves them unchanged.
 
         skip_initial_backfill : typing.Optional[bool]
             Whether to skip the initial backfill of records; if true only records seen after the sync is enabled will be synced.
 
         sync_all_records : typing.Optional[bool]
-            Whether to sync all records from the source, regardless of whether they've changed since the previous execution.
+            Whether to sync all records from the source, regardless of whether they've changed since the previous execution
 
         target_filters : typing.Optional[TargetFilters]
+            Filters narrowing the records written to the destination. When either filter object is present it governs both kinds, and an absent object means that kind has no filters.
 
         idempotency_key : typing.Optional[str]
 
@@ -1092,6 +1109,7 @@ class RawModelSyncClient:
         Parameters
         ----------
         id : str
+            Model sync ID
 
         idempotency_key : typing.Optional[str]
 
@@ -1202,8 +1220,10 @@ class RawModelSyncClient:
         Parameters
         ----------
         id : str
+            Model sync ID
 
         active : bool
+            Whether the model sync should be active
 
         idempotency_key : typing.Optional[str]
 
@@ -1411,16 +1431,19 @@ class RawModelSyncClient:
         Parameters
         ----------
         id : str
+            Model sync ID
 
         identities : typing.Optional[typing.Sequence[str]]
-            Values of the sync's identity source field naming the records to sync. A sync with more than one identity mapping requires 'source_identities' instead.
+            Values of the sync's identity source field naming the records to sync. A sync with more than one identity mapping requires 'source_identities' instead. Cannot be combined with 'resync'.
 
         resync : typing.Optional[bool]
+            Whether the execution ignores change tracking and syncs every record; on a sync that skips the initial backfill, it instead restarts change tracking from the current position without syncing existing records
 
         source_identities : typing.Optional[typing.Sequence[typing.Sequence[ModelSyncSourceIdentity]]]
-            Records to sync, each identified by every source and value its entry lists. The sources of an entry are identity mapping sources of one model, and an entry for a sync whose identities strategy is 'and' lists all of them. Cannot be combined with 'identities'; at most 1000 entries.
+            Records to sync, each identified by every source and value its entry lists. The sources of an entry are identity mapping sources of one model, and an entry for a sync whose identities strategy is 'and' lists all of them. Cannot be combined with 'identities' or 'resync'; at most 1000 entries.
 
         test : typing.Optional[bool]
+            Whether the execution is a test that syncs at most 5 records. Cannot be combined with 'resync'.
 
         idempotency_key : typing.Optional[str]
 
@@ -1543,6 +1566,7 @@ class RawModelSyncClient:
         Parameters
         ----------
         id : str
+            Model sync ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1625,7 +1649,7 @@ class AsyncRawModelSyncClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         params : typing.Optional[typing.Dict[str, typing.Optional[typing.Sequence[str]]]]
             Query parameters used to incrementally refine a dependent source configuration. Keys correspond to configuration fields returned by previous calls to this endpoint.
@@ -1761,10 +1785,10 @@ class AsyncRawModelSyncClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         params : typing.Optional[typing.Dict[str, typing.Optional[str]]]
-            Source configuration, matching the params used with GET /api/connections/{id}/modelsync/source, that selects the specific source to return fields for.
+            Source configuration, matching the params used with GET /api/connections/{id}/modelsync/source, that selects the specific source to return fields for
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -2057,21 +2081,25 @@ class AsyncRawModelSyncClient:
         Parameters
         ----------
         fields : typing.Sequence[SyncField]
-            Fields to sync from source to destination.
+            Fields to sync from source to destination
 
         mode : ModelsyncSyncTargetMode
+            How source records are written to the target
 
         name : str
+            Name of the model sync
 
         schedule : Schedule
+            Sync schedule. Schedule times are interpreted in UTC.
 
         target : ModelSyncV5Target
+            Sync destination configuration
 
         active : typing.Optional[bool]
-            Whether the sync is enabled and scheduled.
+            Whether the sync is enabled and scheduled
 
         encryption_passphrase : typing.Optional[str]
-            Passphrase for encrypting the sync data.
+            Passphrase for encrypting the sync data
 
         filter_logic : typing.Optional[str]
             Deprecated. Use 'model_filters.logic'. Combines the model filters in 'filters' only.
@@ -2086,28 +2114,31 @@ class AsyncRawModelSyncClient:
             Deprecated. Use 'identities'. Reports and accepts the first identity mapping only.
 
         model_filters : typing.Optional[ModelFilters]
+            Filters narrowing the records read from the source. When either filter object is present it governs both kinds, and an absent object means that kind has no filters.
 
         only_enrich_updates : typing.Optional[bool]
             Whether to use enrichment models as a source of possible changes to sync. If true, only changes to the base models will cause a record to sync.
 
         organization_id : typing.Optional[str]
-            Organization ID for the sync; read-only with a partner key.
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         override_fields : typing.Optional[typing.Sequence[OverrideFieldInput]]
-            Target fields which are set to a fixed value for every record, rather than mapped from a model field.
+            Target fields which are set to a fixed value for every record, rather than mapped from a model field
 
         overrides : typing.Optional[typing.Sequence[Override]]
-            Conditional value replacement for fields.
+            Conditional value replacement for fields
 
         policies : typing.Optional[typing.Sequence[str]]
+            Permissions policy IDs applied to the sync. On update, a non-empty list replaces the sync's policies and an empty or omitted list leaves them unchanged.
 
         skip_initial_backfill : typing.Optional[bool]
             Whether to skip the initial backfill of records; if true only records seen after the sync is enabled will be synced.
 
         sync_all_records : typing.Optional[bool]
-            Whether to sync all records from the source, regardless of whether they've changed since the previous execution.
+            Whether to sync all records from the source, regardless of whether they've changed since the previous execution
 
         target_filters : typing.Optional[TargetFilters]
+            Filters narrowing the records written to the destination. When either filter object is present it governs both kinds, and an absent object means that kind has no filters.
 
         idempotency_key : typing.Optional[str]
 
@@ -2321,6 +2352,7 @@ class AsyncRawModelSyncClient:
         Parameters
         ----------
         id : str
+            Model sync ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -2412,7 +2444,8 @@ class AsyncRawModelSyncClient:
 
         Updating a model sync is a **full replacement** of the sync's configuration.
         Every field in the request body is written to the sync; any field you omit is
-        cleared or reset to its default value.
+        cleared or reset to its default value. An empty or omitted `policies` list
+        leaves the sync's current policies unchanged.
 
         To make a partial change — for example, toggling `active` or adjusting a
         single field mapping — fetch the current sync with
@@ -2427,23 +2460,28 @@ class AsyncRawModelSyncClient:
         Parameters
         ----------
         id : str
+            Model sync ID
 
         fields : typing.Sequence[SyncField]
-            Fields to sync from source to destination.
+            Fields to sync from source to destination
 
         mode : ModelsyncSyncTargetMode
+            How source records are written to the target
 
         name : str
+            Name of the model sync
 
         schedule : Schedule
+            Sync schedule. Schedule times are interpreted in UTC.
 
         target : ModelSyncV5Target
+            Sync destination configuration
 
         active : typing.Optional[bool]
-            Whether the sync is enabled and scheduled.
+            Whether the sync is enabled and scheduled
 
         encryption_passphrase : typing.Optional[str]
-            Passphrase for encrypting the sync data.
+            Passphrase for encrypting the sync data
 
         filter_logic : typing.Optional[str]
             Deprecated. Use 'model_filters.logic'. Combines the model filters in 'filters' only.
@@ -2458,28 +2496,31 @@ class AsyncRawModelSyncClient:
             Deprecated. Use 'identities'. Reports and accepts the first identity mapping only.
 
         model_filters : typing.Optional[ModelFilters]
+            Filters narrowing the records read from the source. When either filter object is present it governs both kinds, and an absent object means that kind has no filters.
 
         only_enrich_updates : typing.Optional[bool]
             Whether to use enrichment models as a source of possible changes to sync. If true, only changes to the base models will cause a record to sync.
 
         organization_id : typing.Optional[str]
-            Organization ID for the sync; read-only with a partner key.
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         override_fields : typing.Optional[typing.Sequence[OverrideFieldInput]]
-            Target fields which are set to a fixed value for every record, rather than mapped from a model field.
+            Target fields which are set to a fixed value for every record, rather than mapped from a model field
 
         overrides : typing.Optional[typing.Sequence[Override]]
-            Conditional value replacement for fields.
+            Conditional value replacement for fields
 
         policies : typing.Optional[typing.Sequence[str]]
+            Permissions policy IDs applied to the sync. On update, a non-empty list replaces the sync's policies and an empty or omitted list leaves them unchanged.
 
         skip_initial_backfill : typing.Optional[bool]
             Whether to skip the initial backfill of records; if true only records seen after the sync is enabled will be synced.
 
         sync_all_records : typing.Optional[bool]
-            Whether to sync all records from the source, regardless of whether they've changed since the previous execution.
+            Whether to sync all records from the source, regardless of whether they've changed since the previous execution
 
         target_filters : typing.Optional[TargetFilters]
+            Filters narrowing the records written to the destination. When either filter object is present it governs both kinds, and an absent object means that kind has no filters.
 
         idempotency_key : typing.Optional[str]
 
@@ -2649,6 +2690,7 @@ class AsyncRawModelSyncClient:
         Parameters
         ----------
         id : str
+            Model sync ID
 
         idempotency_key : typing.Optional[str]
 
@@ -2759,8 +2801,10 @@ class AsyncRawModelSyncClient:
         Parameters
         ----------
         id : str
+            Model sync ID
 
         active : bool
+            Whether the model sync should be active
 
         idempotency_key : typing.Optional[str]
 
@@ -2968,16 +3012,19 @@ class AsyncRawModelSyncClient:
         Parameters
         ----------
         id : str
+            Model sync ID
 
         identities : typing.Optional[typing.Sequence[str]]
-            Values of the sync's identity source field naming the records to sync. A sync with more than one identity mapping requires 'source_identities' instead.
+            Values of the sync's identity source field naming the records to sync. A sync with more than one identity mapping requires 'source_identities' instead. Cannot be combined with 'resync'.
 
         resync : typing.Optional[bool]
+            Whether the execution ignores change tracking and syncs every record; on a sync that skips the initial backfill, it instead restarts change tracking from the current position without syncing existing records
 
         source_identities : typing.Optional[typing.Sequence[typing.Sequence[ModelSyncSourceIdentity]]]
-            Records to sync, each identified by every source and value its entry lists. The sources of an entry are identity mapping sources of one model, and an entry for a sync whose identities strategy is 'and' lists all of them. Cannot be combined with 'identities'; at most 1000 entries.
+            Records to sync, each identified by every source and value its entry lists. The sources of an entry are identity mapping sources of one model, and an entry for a sync whose identities strategy is 'and' lists all of them. Cannot be combined with 'identities' or 'resync'; at most 1000 entries.
 
         test : typing.Optional[bool]
+            Whether the execution is a test that syncs at most 5 records. Cannot be combined with 'resync'.
 
         idempotency_key : typing.Optional[str]
 
@@ -3100,6 +3147,7 @@ class AsyncRawModelSyncClient:
         Parameters
         ----------
         id : str
+            Model sync ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

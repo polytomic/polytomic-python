@@ -13,48 +13,47 @@ from .connection_usage_category_stats import ConnectionUsageCategoryStats
 class ConnectionUsageSyncStats(UniversalBaseModel):
     categories: typing.Optional[typing.List[ConnectionUsageCategoryStats]] = pydantic.Field(default=None)
     """
-    Per-category breakdown of the sync's calls, sorted by calls descending.
+    Per-category breakdown of the sync's calls, sorted by calls descending
     """
 
     last_run_at: typing_extensions.Annotated[
         typing.Optional[dt.datetime],
         FieldMetadata(alias="lastRunAt"),
         pydantic.Field(
-            alias="lastRunAt",
-            description="Start time of the sync's most recent execution, or null if it has never run.",
+            alias="lastRunAt", description="Start time of the sync's most recent execution, or null if it has never run"
         ),
     ] = None
     """
-    Start time of the sync's most recent execution, or null if it has never run.
+    Start time of the sync's most recent execution, or null if it has never run
     """
 
     sync_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="syncId"),
-        pydantic.Field(alias="syncId", description="Unique identifier of the sync that spent the calls."),
+        pydantic.Field(alias="syncId", description="Unique identifier of the sync that spent the calls"),
     ] = None
     """
-    Unique identifier of the sync that spent the calls.
+    Unique identifier of the sync that spent the calls
     """
 
     sync_name: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="syncName"),
         pydantic.Field(
-            alias="syncName", description="Human-readable name of the sync, or empty if it could not be resolved."
+            alias="syncName", description="Human-readable name of the sync, or empty if it could not be resolved"
         ),
     ] = None
     """
-    Human-readable name of the sync, or empty if it could not be resolved.
+    Human-readable name of the sync, or empty if it could not be resolved
     """
 
     sync_type: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="syncType"),
-        pydantic.Field(alias="syncType", description="Kind of sync that spent the calls (model or bulk)."),
+        pydantic.Field(alias="syncType", description="Kind of sync that spent the calls (model or bulk)"),
     ] = None
     """
-    Kind of sync that spent the calls (model or bulk).
+    Kind of sync that spent the calls (model or bulk)
     """
 
     total_calls: typing_extensions.Annotated[
@@ -62,11 +61,11 @@ class ConnectionUsageSyncStats(UniversalBaseModel):
         FieldMetadata(alias="totalCalls"),
         pydantic.Field(
             alias="totalCalls",
-            description="Total API calls the sync spent against this connection in the last 24 hours.",
+            description="Total API calls the sync spent against this connection in the last 24 hours",
         ),
     ] = None
     """
-    Total API calls the sync spent against this connection in the last 24 hours.
+    Total API calls the sync spent against this connection in the last 24 hours
     """
 
     if IS_PYDANTIC_V2:

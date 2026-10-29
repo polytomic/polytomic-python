@@ -50,7 +50,7 @@ class NotificationsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.notifications.get_global_error_subscribers()
@@ -94,7 +94,7 @@ class NotificationsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.notifications.set_global_error_subscribers()
@@ -146,7 +146,7 @@ class AsyncNotificationsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -198,7 +198,7 @@ class AsyncNotificationsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

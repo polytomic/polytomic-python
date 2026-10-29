@@ -7,8 +7,15 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class RunAfter(UniversalBaseModel):
-    bulk_sync_ids: typing.Optional[typing.List[str]] = None
-    sync_ids: typing.Optional[typing.List[str]] = None
+    bulk_sync_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Bulk sync IDs this sync runs after
+    """
+
+    sync_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Model sync IDs this sync runs after
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

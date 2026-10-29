@@ -8,7 +8,10 @@ from .logs_index_response import LogsIndexResponse
 
 
 class LogsIndexResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[LogsIndexResponse] = None
+    data: typing.Optional[LogsIndexResponse] = pydantic.Field(default=None)
+    """
+    Record-log index for the execution
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

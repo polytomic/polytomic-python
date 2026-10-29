@@ -7,9 +7,20 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class ModelSyncSourceConnection(UniversalBaseModel):
-    connection_id: str
-    connection_name: str
-    connection_type: str
+    connection_id: str = pydantic.Field()
+    """
+    Source connection ID
+    """
+
+    connection_name: str = pydantic.Field()
+    """
+    Source connection name
+    """
+
+    connection_type: str = pydantic.Field()
+    """
+    Source connection type
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

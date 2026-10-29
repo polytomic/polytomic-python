@@ -9,9 +9,20 @@ from .pagination_details import PaginationDetails
 
 
 class HarborSchemaListEnvelope(UniversalBaseModel):
-    data: typing.Optional[typing.List[HarborSchemaResponse]] = None
-    pagination: typing.Optional[PaginationDetails] = None
-    supports_namespaces: typing.Optional[bool] = None
+    data: typing.Optional[typing.List[HarborSchemaResponse]] = pydantic.Field(default=None)
+    """
+    Schemas on this page
+    """
+
+    pagination: typing.Optional[PaginationDetails] = pydantic.Field(default=None)
+    """
+    Pagination details for the next page
+    """
+
+    supports_namespaces: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the connection organizes schemas into namespaces
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

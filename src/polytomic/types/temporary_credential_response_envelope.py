@@ -8,7 +8,10 @@ from .temporary_credential_response import TemporaryCredentialResponse
 
 
 class TemporaryCredentialResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[TemporaryCredentialResponse] = None
+    data: typing.Optional[TemporaryCredentialResponse] = pydantic.Field(default=None)
+    """
+    The issued temporary credential
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

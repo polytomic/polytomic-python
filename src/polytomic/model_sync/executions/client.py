@@ -54,12 +54,16 @@ class ExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Model sync ID
 
         page_token : typing.Optional[str]
+            Token from the previous page
 
         only_completed : typing.Optional[bool]
+            Return only completed executions.
 
         ascending : typing.Optional[bool]
+            Return executions oldest first.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -74,7 +78,7 @@ class ExecutionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.model_sync.executions.list(
@@ -106,8 +110,10 @@ class ExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Model sync ID
 
         id : str
+            Execution ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -122,7 +128,7 @@ class ExecutionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.model_sync.executions.get(
@@ -147,9 +153,10 @@ class ExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Model sync ID
 
         id : str
-            The ID of the execution to cancel.
+            The ID of the execution to cancel
 
         idempotency_key : typing.Optional[str]
 
@@ -166,7 +173,7 @@ class ExecutionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.model_sync.executions.cancel(
@@ -194,8 +201,10 @@ class ExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Model sync ID
 
         id : str
+            Execution ID
 
         limit : typing.Optional[int]
             Maximum number of entries to return. Values above the logger retention limit are capped to 50.
@@ -216,7 +225,7 @@ class ExecutionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.model_sync.executions.get_console_logs(
@@ -240,10 +249,10 @@ class ExecutionsClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the model sync.
+            Unique identifier of the model sync
 
         id : str
-            Unique identifier of the execution whose logs are being indexed.
+            Unique identifier of the execution whose logs are being indexed
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -258,7 +267,7 @@ class ExecutionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.model_sync.executions.get_logs_index(
@@ -285,10 +294,13 @@ class ExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Model sync ID
 
         id : str
+            Execution ID
 
         type : ExecutionLogType
+            Log category
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -303,7 +315,7 @@ class ExecutionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.model_sync.executions.get_log_urls(
@@ -335,12 +347,16 @@ class ExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Model sync ID
 
         id : str
+            Execution ID
 
         type : ExecutionLogType
+            Log category
 
         filename : str
+            Log file name
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -354,7 +370,7 @@ class ExecutionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.model_sync.executions.get_logs(
@@ -408,12 +424,16 @@ class AsyncExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Model sync ID
 
         page_token : typing.Optional[str]
+            Token from the previous page
 
         only_completed : typing.Optional[bool]
+            Return only completed executions.
 
         ascending : typing.Optional[bool]
+            Return executions oldest first.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -430,7 +450,7 @@ class AsyncExecutionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -468,8 +488,10 @@ class AsyncExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Model sync ID
 
         id : str
+            Execution ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -486,7 +508,7 @@ class AsyncExecutionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -517,9 +539,10 @@ class AsyncExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Model sync ID
 
         id : str
-            The ID of the execution to cancel.
+            The ID of the execution to cancel
 
         idempotency_key : typing.Optional[str]
 
@@ -538,7 +561,7 @@ class AsyncExecutionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -572,8 +595,10 @@ class AsyncExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Model sync ID
 
         id : str
+            Execution ID
 
         limit : typing.Optional[int]
             Maximum number of entries to return. Values above the logger retention limit are capped to 50.
@@ -596,7 +621,7 @@ class AsyncExecutionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -626,10 +651,10 @@ class AsyncExecutionsClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the model sync.
+            Unique identifier of the model sync
 
         id : str
-            Unique identifier of the execution whose logs are being indexed.
+            Unique identifier of the execution whose logs are being indexed
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -646,7 +671,7 @@ class AsyncExecutionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -679,10 +704,13 @@ class AsyncExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Model sync ID
 
         id : str
+            Execution ID
 
         type : ExecutionLogType
+            Log category
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -699,7 +727,7 @@ class AsyncExecutionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -737,12 +765,16 @@ class AsyncExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Model sync ID
 
         id : str
+            Execution ID
 
         type : ExecutionLogType
+            Log category
 
         filename : str
+            Log file name
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -758,7 +790,7 @@ class AsyncExecutionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

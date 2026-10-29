@@ -7,6 +7,9 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel, update_forward_refs
+from .harboractivity_event_type import HarboractivityEventType
+from .harboractivity_outcome import HarboractivityOutcome
+from .harboractivity_provenance import HarboractivityProvenance
 from .harboractivityapi_harbor_activity_actor_snapshot import HarboractivityapiHarborActivityActorSnapshot
 from .harboractivityapi_harbor_activity_identity_snapshot import HarboractivityapiHarborActivityIdentitySnapshot
 from .harboractivityapi_harbor_activity_metadata import HarboractivityapiHarborActivityMetadata
@@ -15,28 +18,111 @@ from .harboractivityapi_harbor_activity_target import HarboractivityapiHarborAct
 
 
 class HarboractivityapiHarborActivityEvent(UniversalBaseModel):
-    actor: typing.Optional[HarboractivityapiHarborActivityActorSnapshot] = None
-    attempt_id: typing.Optional[str] = None
-    client_name: typing.Optional[str] = None
-    client_version: typing.Optional[str] = None
-    connection_id: typing.Optional[str] = None
-    context_id: typing.Optional[str] = None
-    context_revision_id: typing.Optional[str] = None
-    credential: typing.Optional[HarboractivityapiHarborActivityIdentitySnapshot] = None
-    event_type: typing.Optional[str] = None
-    harbor_id: typing.Optional[str] = None
-    id: typing.Optional[str] = None
+    actor: typing.Optional[HarboractivityapiHarborActivityActorSnapshot] = pydantic.Field(default=None)
+    """
+    Actor that performed the operation
+    """
+
+    attempt_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Query attempt ID
+    """
+
+    client_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    MCP-observed client name of the event's session
+    """
+
+    client_version: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    MCP-observed client version of the event's session
+    """
+
+    connection_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Connection ID involved in the event
+    """
+
+    context_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Context document ID involved in the event
+    """
+
+    context_revision_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Context revision ID involved in the event
+    """
+
+    credential: typing.Optional[HarboractivityapiHarborActivityIdentitySnapshot] = pydantic.Field(default=None)
+    """
+    Harbor credential associated with the event
+    """
+
+    event_type: typing.Optional[HarboractivityEventType] = pydantic.Field(default=None)
+    """
+    Type of operation the event records
+    """
+
+    harbor_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Harbor ID of the event
+    """
+
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Activity event ID
+    """
+
     lifecycle_events: typing.Optional[typing.List["HarboractivityapiHarborActivityEvent"]] = None
-    metadata: typing.Optional[HarboractivityapiHarborActivityMetadata] = None
-    occurred_at: typing.Optional[dt.datetime] = None
-    operation_id: typing.Optional[str] = None
-    outcome: typing.Optional[str] = None
-    profile: typing.Optional[HarboractivityapiHarborActivityIdentitySnapshot] = None
-    provenance: typing.Optional[str] = None
-    query_source: typing.Optional[HarboractivityapiHarborActivityQuerySource] = None
-    recorded_at: typing.Optional[dt.datetime] = None
-    session_id: typing.Optional[str] = None
-    targets: typing.Optional[typing.List[HarboractivityapiHarborActivityTarget]] = None
+    metadata: typing.Optional[HarboractivityapiHarborActivityMetadata] = pydantic.Field(default=None)
+    """
+    Event-specific details
+    """
+
+    occurred_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the operation occurred
+    """
+
+    operation_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Operation ID shared by the events of one query or action
+    """
+
+    outcome: typing.Optional[HarboractivityOutcome] = pydantic.Field(default=None)
+    """
+    Outcome of the operation: succeeded, failed, denied, or unknown
+    """
+
+    profile: typing.Optional[HarboractivityapiHarborActivityIdentitySnapshot] = pydantic.Field(default=None)
+    """
+    Harbor profile associated with the event
+    """
+
+    provenance: typing.Optional[HarboractivityProvenance] = pydantic.Field(default=None)
+    """
+    How the event was attested: server_observed, service_attested, or client_asserted
+    """
+
+    query_source: typing.Optional[HarboractivityapiHarborActivityQuerySource] = pydantic.Field(default=None)
+    """
+    Source of the query, for query events
+    """
+
+    recorded_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When Polytomic recorded the event
+    """
+
+    session_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Harbor session ID of the event
+    """
+
+    targets: typing.Optional[typing.List[HarboractivityapiHarborActivityTarget]] = pydantic.Field(default=None)
+    """
+    Resources involved in the event
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

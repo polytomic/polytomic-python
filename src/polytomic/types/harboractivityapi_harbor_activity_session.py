@@ -12,25 +12,80 @@ from .harboractivityapi_harbor_activity_session_status import HarboractivityapiH
 
 
 class HarboractivityapiHarborActivitySession(UniversalBaseModel):
-    client_name: typing.Optional[str] = None
-    client_version: typing.Optional[str] = None
-    credential: typing.Optional[HarboractivityapiHarborActivityIdentitySnapshot] = None
-    ended_at: typing.Optional[dt.datetime] = None
-    events: typing.Optional[typing.List["HarboractivityapiHarborActivityEvent"]] = None
-    expires_at: typing.Optional[dt.datetime] = None
-    external_run_id: typing.Optional[str] = None
-    harbor_id: typing.Optional[str] = None
-    history_truncated: typing.Optional[bool] = pydantic.Field(default=None)
+    client_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Whether retention removed events from the beginning of the session.
+    MCP-observed client name
     """
 
-    id: typing.Optional[str] = None
-    profile: typing.Optional[HarboractivityapiHarborActivityIdentitySnapshot] = None
-    started_at: typing.Optional[dt.datetime] = None
-    started_event_id: typing.Optional[str] = None
-    status: typing.Optional[HarboractivityapiHarborActivitySessionStatus] = None
-    terminal_event_id: typing.Optional[str] = None
+    client_version: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    MCP-observed client version
+    """
+
+    credential: typing.Optional[HarboractivityapiHarborActivityIdentitySnapshot] = pydantic.Field(default=None)
+    """
+    Harbor credential that registered the session
+    """
+
+    ended_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the session closed or expired
+    """
+
+    events: typing.Optional[typing.List["HarboractivityapiHarborActivityEvent"]] = pydantic.Field(default=None)
+    """
+    Session events on this page
+    """
+
+    expires_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the session expires
+    """
+
+    external_run_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Client-supplied run correlation value
+    """
+
+    harbor_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Harbor ID of the session
+    """
+
+    history_truncated: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether retention removed events from the beginning of the session
+    """
+
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Harbor session ID
+    """
+
+    profile: typing.Optional[HarboractivityapiHarborActivityIdentitySnapshot] = pydantic.Field(default=None)
+    """
+    Harbor profile of the session's credential
+    """
+
+    started_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the session started
+    """
+
+    started_event_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ID of the session.started event
+    """
+
+    status: typing.Optional[HarboractivityapiHarborActivitySessionStatus] = pydantic.Field(default=None)
+    """
+    Session status
+    """
+
+    terminal_event_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ID of the event that closed or expired the session
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

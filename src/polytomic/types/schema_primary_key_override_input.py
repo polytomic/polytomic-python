@@ -7,8 +7,15 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class SchemaPrimaryKeyOverrideInput(UniversalBaseModel):
-    field_id: str
-    is_primary_key: bool
+    field_id: str = pydantic.Field()
+    """
+    Field ID in the schema
+    """
+
+    is_primary_key: bool = pydantic.Field()
+    """
+    Whether the field is part of the primary key
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

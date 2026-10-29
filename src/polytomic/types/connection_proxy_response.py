@@ -18,10 +18,10 @@ class ConnectionProxyResponse(UniversalBaseModel):
     content_type: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="contentType"),
-        pydantic.Field(alias="contentType", description="Content-Type of the upstream response."),
+        pydantic.Field(alias="contentType", description="Content-Type of the upstream response"),
     ] = None
     """
-    Content-Type of the upstream response.
+    Content-Type of the upstream response
     """
 
     headers: typing.Optional[typing.Dict[str, typing.Optional[str]]] = pydantic.Field(default=None)
@@ -32,52 +32,58 @@ class ConnectionProxyResponse(UniversalBaseModel):
     job_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="jobId"),
-        pydantic.Field(alias="jobId", description="Identifier for the async proxy job when async is true."),
+        pydantic.Field(alias="jobId", description="Identifier for the async proxy job when async is true"),
     ] = None
     """
-    Identifier for the async proxy job when async is true.
+    Identifier for the async proxy job when async is true
     """
 
     job_status: typing_extensions.Annotated[
-        typing.Optional[WorkTaskStatus], FieldMetadata(alias="jobStatus"), pydantic.Field(alias="jobStatus")
+        typing.Optional[WorkTaskStatus],
+        FieldMetadata(alias="jobStatus"),
+        pydantic.Field(alias="jobStatus", description="Current async proxy job status when async is true"),
     ] = None
+    """
+    Current async proxy job status when async is true
+    """
+
     job_url: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="jobUrl"),
-        pydantic.Field(alias="jobUrl", description="Polling URL for the async proxy job when async is true."),
+        pydantic.Field(alias="jobUrl", description="Polling URL for the async proxy job when async is true"),
     ] = None
     """
-    Polling URL for the async proxy job when async is true.
+    Polling URL for the async proxy job when async is true
     """
 
     latency_ms: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="latencyMs"),
-        pydantic.Field(alias="latencyMs", description="End-to-end latency of the proxied request in milliseconds."),
+        pydantic.Field(alias="latencyMs", description="End-to-end latency of the proxied request in milliseconds"),
     ] = None
     """
-    End-to-end latency of the proxied request in milliseconds.
+    End-to-end latency of the proxied request in milliseconds
     """
 
     proxy_call_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="proxyCallId"),
         pydantic.Field(
-            alias="proxyCallId", description="Identifier for this proxy call, suitable for correlating with audit logs."
+            alias="proxyCallId", description="Identifier for this proxy call, suitable for correlating with audit logs"
         ),
     ] = None
     """
-    Identifier for this proxy call, suitable for correlating with audit logs.
+    Identifier for this proxy call, suitable for correlating with audit logs
     """
 
     status: typing.Optional[int] = pydantic.Field(default=None)
     """
-    HTTP status code returned by the upstream service for synchronous calls, or 202 when an async proxy job is accepted.
+    HTTP status code returned by the upstream service for synchronous calls, or 202 when an async proxy job is accepted
     """
 
     truncated: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if the response body was truncated because it exceeded maxResponseBodyBytes.
+    True if the response body was truncated because it exceeded maxResponseBodyBytes
     """
 
     if IS_PYDANTIC_V2:

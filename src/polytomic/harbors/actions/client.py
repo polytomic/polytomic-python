@@ -66,13 +66,16 @@ class ActionsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         execution_id : str
+            Action execution ID
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -87,7 +90,7 @@ class ActionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.actions.get_execution(
@@ -153,7 +156,7 @@ class ActionsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         search : typing.Optional[str]
             Filter configured schema or operation identities.
@@ -162,10 +165,13 @@ class ActionsClient:
             Continuation token from the previous page; keep search unchanged.
 
         limit : typing.Optional[int]
+            Maximum number of actions to return
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -180,7 +186,7 @@ class ActionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.actions.list(
@@ -251,17 +257,22 @@ class ActionsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         connection_id : str
+            Connection ID of the action
 
         schema_id : str
+            Schema ID of the action
 
         operation_id : str
+            Operation ID of the action
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -276,7 +287,7 @@ class ActionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.actions.describe(
@@ -365,14 +376,16 @@ class ActionsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         execution_id : str
             Server-issued identifier returned by prepare. Preserve it for status recovery; never prepare a replacement to retry uncertainty.
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         idempotency_key : typing.Optional[str]
 
@@ -389,7 +402,7 @@ class ActionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.actions.execute(
@@ -460,22 +473,25 @@ class ActionsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         connection_id : str
-            Connection ID from Harbor action discovery.
+            Connection ID from Harbor action discovery
 
         lookup : ActionLookup
+            One granted lookup field and exact scalar value
 
         operation_id : str
-            Exact read-only operation ID from action discovery.
+            Exact read-only operation ID from action discovery
 
         schema_id : str
-            Exact schema ID from action discovery.
+            Exact schema ID from action discovery
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         fields : typing.Optional[typing.Sequence[str]]
             Unique, nonempty subset of granted output field IDs. Omit to return all currently available granted outputs. Null and empty arrays are invalid.
@@ -495,7 +511,7 @@ class ActionsClient:
         from polytomic import ActionLookup, Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.actions.lookup(
@@ -588,24 +604,28 @@ class ActionsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         connection_id : str
             Explicit destination connection ID from action discovery. Must have this action and its submitted fields enabled in this Harbor.
 
         input : SchemaRecord
+            Nonempty map of enabled input fields to JSON scalars. Omission leaves fields unchanged; null requires advertised nullability; empty strings follow field constraints. Numbers must use integer JSON notation (no decimal point or exponent) within +/-9007199254740991; opaque IDs remain strings. Arrays, objects, and coercion are unsupported.
 
         operation_id : str
-            Exact operation_id from action discovery.
+            Exact operation_id from action discovery
 
         schema_id : str
-            Exact schema_id from action discovery.
+            Exact schema_id from action discovery
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         lookup : typing.Optional[ActionLookup]
+            One advertised lookup field and exact scalar value. Required when lookup_fields is nonempty; otherwise omit.
 
         idempotency_key : typing.Optional[str]
 
@@ -622,7 +642,7 @@ class ActionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.actions.prepare(
@@ -697,13 +717,16 @@ class AsyncActionsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         execution_id : str
+            Action execution ID
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -720,7 +743,7 @@ class AsyncActionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -792,7 +815,7 @@ class AsyncActionsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         search : typing.Optional[str]
             Filter configured schema or operation identities.
@@ -801,10 +824,13 @@ class AsyncActionsClient:
             Continuation token from the previous page; keep search unchanged.
 
         limit : typing.Optional[int]
+            Maximum number of actions to return
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -821,7 +847,7 @@ class AsyncActionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -898,17 +924,22 @@ class AsyncActionsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         connection_id : str
+            Connection ID of the action
 
         schema_id : str
+            Schema ID of the action
 
         operation_id : str
+            Operation ID of the action
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -925,7 +956,7 @@ class AsyncActionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1020,14 +1051,16 @@ class AsyncActionsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         execution_id : str
             Server-issued identifier returned by prepare. Preserve it for status recovery; never prepare a replacement to retry uncertainty.
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         idempotency_key : typing.Optional[str]
 
@@ -1046,7 +1079,7 @@ class AsyncActionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1123,22 +1156,25 @@ class AsyncActionsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         connection_id : str
-            Connection ID from Harbor action discovery.
+            Connection ID from Harbor action discovery
 
         lookup : ActionLookup
+            One granted lookup field and exact scalar value
 
         operation_id : str
-            Exact read-only operation ID from action discovery.
+            Exact read-only operation ID from action discovery
 
         schema_id : str
-            Exact schema ID from action discovery.
+            Exact schema ID from action discovery
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         fields : typing.Optional[typing.Sequence[str]]
             Unique, nonempty subset of granted output field IDs. Omit to return all currently available granted outputs. Null and empty arrays are invalid.
@@ -1160,7 +1196,7 @@ class AsyncActionsClient:
         from polytomic import ActionLookup, AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1259,24 +1295,28 @@ class AsyncActionsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         connection_id : str
             Explicit destination connection ID from action discovery. Must have this action and its submitted fields enabled in this Harbor.
 
         input : SchemaRecord
+            Nonempty map of enabled input fields to JSON scalars. Omission leaves fields unchanged; null requires advertised nullability; empty strings follow field constraints. Numbers must use integer JSON notation (no decimal point or exponent) within +/-9007199254740991; opaque IDs remain strings. Arrays, objects, and coercion are unsupported.
 
         operation_id : str
-            Exact operation_id from action discovery.
+            Exact operation_id from action discovery
 
         schema_id : str
-            Exact schema_id from action discovery.
+            Exact schema_id from action discovery
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         lookup : typing.Optional[ActionLookup]
+            One advertised lookup field and exact scalar value. Required when lookup_fields is nonempty; otherwise omit.
 
         idempotency_key : typing.Optional[str]
 
@@ -1295,7 +1335,7 @@ class AsyncActionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

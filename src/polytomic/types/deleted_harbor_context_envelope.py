@@ -8,7 +8,10 @@ from .deleted_harbor_context_envelope_data import DeletedHarborContextEnvelopeDa
 
 
 class DeletedHarborContextEnvelope(UniversalBaseModel):
-    data: typing.Optional[DeletedHarborContextEnvelopeData] = None
+    data: typing.Optional[DeletedHarborContextEnvelopeData] = pydantic.Field(default=None)
+    """
+    The deleted context document
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

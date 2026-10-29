@@ -8,12 +8,19 @@ from .operation_search_rate_limit import OperationSearchRateLimit
 
 
 class OperationSearchAvailabilityEnvelopeData(UniversalBaseModel):
-    enabled: bool = pydantic.Field()
     """
-    Whether operation search is configured on this API deployment.
+    Operation search availability
     """
 
-    rate_limited: typing.Optional[OperationSearchRateLimit] = None
+    enabled: bool = pydantic.Field()
+    """
+    Whether operation search is configured on this API deployment
+    """
+
+    rate_limited: typing.Optional[OperationSearchRateLimit] = pydantic.Field(default=None)
+    """
+    Present when a one-question request exceeds a question budget for this organization
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

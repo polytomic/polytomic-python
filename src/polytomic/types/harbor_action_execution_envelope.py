@@ -8,7 +8,10 @@ from .harbor_action_execution_response import HarborActionExecutionResponse
 
 
 class HarborActionExecutionEnvelope(UniversalBaseModel):
-    data: typing.Optional[HarborActionExecutionResponse] = None
+    data: typing.Optional[HarborActionExecutionResponse] = pydantic.Field(default=None)
+    """
+    The execution receipt
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

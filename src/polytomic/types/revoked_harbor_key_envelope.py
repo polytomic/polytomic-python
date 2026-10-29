@@ -8,7 +8,10 @@ from .revoked_harbor_key_envelope_data import RevokedHarborKeyEnvelopeData
 
 
 class RevokedHarborKeyEnvelope(UniversalBaseModel):
-    data: typing.Optional[RevokedHarborKeyEnvelopeData] = None
+    data: typing.Optional[RevokedHarborKeyEnvelopeData] = pydantic.Field(default=None)
+    """
+    The revoked credential
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

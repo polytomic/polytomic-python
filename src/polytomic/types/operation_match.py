@@ -23,26 +23,26 @@ class OperationMatch(UniversalBaseModel):
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Stable METHOD and path identifier.
+    Stable METHOD and path identifier
     """
 
     method: typing.Optional[str] = pydantic.Field(default=None)
     """
-    HTTP method of the operation.
+    HTTP method of the operation
     """
 
     openapi_pointer: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="openapiPointer"),
-        pydantic.Field(alias="openapiPointer", description="JSON pointer into the public OpenAPI paths object."),
+        pydantic.Field(alias="openapiPointer", description="JSON pointer into the public OpenAPI paths object"),
     ] = None
     """
-    JSON pointer into the public OpenAPI paths object.
+    JSON pointer into the public OpenAPI paths object
     """
 
     path: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Templated public API path.
+    Templated public API path
     """
 
     selection_probability: typing_extensions.Annotated[
@@ -50,16 +50,16 @@ class OperationMatch(UniversalBaseModel):
         FieldMetadata(alias="selectionProbability"),
         pydantic.Field(
             alias="selectionProbability",
-            description="Relative probability of selection as the single best operation for this query, not an independent relevance score.",
+            description="Relative probability of selection as the single best operation for this query, not an independent relevance score",
         ),
     ] = None
     """
-    Relative probability of selection as the single best operation for this query, not an independent relevance score.
+    Relative probability of selection as the single best operation for this query, not an independent relevance score
     """
 
     summary: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Short description of the operation.
+    Short description of the operation
     """
 
     if IS_PYDANTIC_V2:

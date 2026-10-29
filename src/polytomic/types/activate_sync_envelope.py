@@ -8,7 +8,10 @@ from .activate_sync_output import ActivateSyncOutput
 
 
 class ActivateSyncEnvelope(UniversalBaseModel):
-    data: typing.Optional[ActivateSyncOutput] = None
+    data: typing.Optional[ActivateSyncOutput] = pydantic.Field(default=None)
+    """
+    The sync's updated active state
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

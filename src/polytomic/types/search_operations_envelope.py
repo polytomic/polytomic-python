@@ -8,7 +8,10 @@ from .search_operations_response import SearchOperationsResponse
 
 
 class SearchOperationsEnvelope(UniversalBaseModel):
-    data: typing.Optional[SearchOperationsResponse] = None
+    data: typing.Optional[SearchOperationsResponse] = pydantic.Field(default=None)
+    """
+    Operation search results
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

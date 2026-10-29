@@ -8,7 +8,10 @@ from .sync_status_response import SyncStatusResponse
 
 
 class SyncStatusEnvelope(UniversalBaseModel):
-    data: typing.Optional[SyncStatusResponse] = None
+    data: typing.Optional[SyncStatusResponse] = pydantic.Field(default=None)
+    """
+    The model sync's status
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

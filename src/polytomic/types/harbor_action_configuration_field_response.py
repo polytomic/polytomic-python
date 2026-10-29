@@ -9,47 +9,47 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class HarborActionConfigurationFieldResponse(UniversalBaseModel):
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Field description.
+    Field description
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Stable configurable field ID.
+    Stable configurable field ID
     """
 
     max_bytes: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Maximum input size in bytes, when constrained.
+    Maximum input size in bytes, when constrained
     """
 
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Field name.
+    Field name
     """
 
     non_blank: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether a nonblank value is required.
+    Whether a nonblank value is required
     """
 
     nullable: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether this input field accepts null.
+    Whether this input field accepts null
     """
 
     pattern: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Validation pattern, when constrained.
+    Validation pattern, when constrained
     """
 
     required: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether the operation requires this input field.
+    Whether the operation requires this input field
     """
 
     type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Scalar field type.
+    Scalar field type
     """
 
     if IS_PYDANTIC_V2:

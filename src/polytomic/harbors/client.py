@@ -87,12 +87,16 @@ class HarborsClient:
         Parameters
         ----------
         limit : typing.Optional[int]
+            Maximum number of results to return
 
         page_token : typing.Optional[str]
+            Token from the previous page
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -107,7 +111,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.list_authorized_connections(
@@ -140,14 +144,19 @@ class HarborsClient:
         Parameters
         ----------
         connection_id : str
+            Connection ID
 
         limit : typing.Optional[int]
+            Maximum number of results to return
 
         page_token : typing.Optional[str]
+            Token from the previous page
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -162,7 +171,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.list_authorized_schemas(
@@ -196,12 +205,16 @@ class HarborsClient:
         Parameters
         ----------
         connection_id : str
+            Connection ID
 
         schema_id : str
+            Schema ID
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -216,7 +229,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.get_authorized_schema(
@@ -253,23 +266,28 @@ class HarborsClient:
         Parameters
         ----------
         polytomic_mcp_key_id : typing.Optional[str]
+            ID of the key that signed the attestation
 
         polytomic_mcp_timestamp : typing.Optional[int]
+            Unix time, in seconds, when the attestation was signed
 
         polytomic_mcp_nonce : typing.Optional[str]
+            Single-use value of at least 16 characters included in the signature
 
         polytomic_mcp_signature : typing.Optional[str]
+            Attestation signature
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         client_name : typing.Optional[str]
-            MCP-observed client name.
+            MCP-observed client name
 
         client_version : typing.Optional[str]
-            MCP-observed client version.
+            MCP-observed client version
 
         external_run_id : typing.Optional[str]
-            Optional client-supplied run correlation value.
+            Optional client-supplied run correlation value
 
         idempotency_key : typing.Optional[str]
 
@@ -286,7 +304,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.register_session()
@@ -324,18 +342,25 @@ class HarborsClient:
         Parameters
         ----------
         session_id : str
+            Harbor session ID
 
         polytomic_mcp_key_id : typing.Optional[str]
+            ID of the key that signed the attestation
 
         polytomic_mcp_timestamp : typing.Optional[int]
+            Unix time, in seconds, when the attestation was signed
 
         polytomic_mcp_nonce : typing.Optional[str]
+            Single-use value of at least 16 characters included in the signature
 
         polytomic_mcp_signature : typing.Optional[str]
+            Attestation signature
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         polytomic_harbor_session : typing.Optional[str]
+            Token issued when the session was registered
 
         idempotency_key : typing.Optional[str]
 
@@ -352,7 +377,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.close_session(
@@ -390,7 +415,7 @@ class HarborsClient:
             Maximum number of Harbors to return. Defaults to 50 and cannot exceed 50.
 
         page_token : typing.Optional[str]
-            Opaque pagination cursor returned by the previous request.
+            Opaque pagination cursor returned by the previous request
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -405,7 +430,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.list(
@@ -445,7 +470,7 @@ class HarborsClient:
             How the Harbor's queryable data store is provided. Valid values are managed and customer_managed.
 
         name : str
-            Human-readable Harbor name.
+            Human-readable Harbor name
 
         backing_connection_id : typing.Optional[str]
             Existing queryable Connection used by a customer-managed Harbor. Required only when backing_mode is customer_managed.
@@ -471,7 +496,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.create(
@@ -499,7 +524,7 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -514,7 +539,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.get(
@@ -545,10 +570,10 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         name : str
-            Human-readable Harbor name.
+            Human-readable Harbor name
 
         description : typing.Optional[str]
             Short description of the Harbor. Maximum 1,000 characters.
@@ -568,7 +593,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.update(
@@ -606,7 +631,7 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         idempotency_key : typing.Optional[str]
 
@@ -623,7 +648,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.delete(
@@ -654,7 +679,7 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -669,7 +694,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.get_action_configuration(
@@ -704,7 +729,7 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         idempotency_key : typing.Optional[str]
 
@@ -721,7 +746,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.disable_action_configuration(
@@ -754,7 +779,7 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -769,7 +794,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.list_action_source_connections(
@@ -817,16 +842,16 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         connection_id : str
-            Source Connection whose action grants you want to manage.
+            Source Connection whose action grants you want to manage
 
         expected_revision : typing.Optional[str]
             Current revision when replacing existing grants. Omit when creating grants for this Connection.
 
         grants : typing.Optional[typing.Sequence[HarborActionGrantSchema]]
-            Complete replacement of this Connection's action grants.
+            Complete replacement of this Connection's action grants
 
         idempotency_key : typing.Optional[str]
 
@@ -843,7 +868,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.set_action_configuration(
@@ -887,13 +912,13 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         connection_id : str
-            Source Connection whose action grants you want to manage.
+            Source Connection whose action grants you want to manage
 
         expected_revision : str
-            Current revision of the Connection's action grants.
+            Current revision of the Connection's action grants
 
         idempotency_key : typing.Optional[str]
 
@@ -910,7 +935,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.remove_action_configuration(
@@ -956,19 +981,19 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         connection_id : str
-            Source Connection whose action grants you want to manage.
+            Source Connection whose action grants you want to manage
 
         search : typing.Optional[str]
             Filter action schemas by ID or name.
 
         limit : typing.Optional[int]
-            Maximum number of schemas to return.
+            Maximum number of schemas to return
 
         page_token : typing.Optional[str]
-            Opaque cursor returned by the previous request.
+            Opaque cursor returned by the previous request
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -983,7 +1008,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.list_action_configuration_schemas(
@@ -1026,13 +1051,13 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         connection_id : str
-            Source Connection whose action grants you want to manage.
+            Source Connection whose action grants you want to manage
 
         schema_id : str
-            Exact action schema ID returned by schema discovery.
+            Exact action schema ID returned by schema discovery
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1047,7 +1072,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.list_action_configuration_operations(
@@ -1083,17 +1108,19 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         limit : typing.Optional[int]
             Maximum number of context documents to return. Defaults to 50 and cannot exceed 50.
 
         page_token : typing.Optional[str]
-            Opaque pagination cursor returned by the previous request.
+            Opaque pagination cursor returned by the previous request
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1108,7 +1135,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.list_contexts(
@@ -1145,7 +1172,7 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         content : str
             Plain-text context content. Maximum 20,000 characters.
@@ -1171,7 +1198,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.create_context(
@@ -1212,13 +1239,13 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         limit : typing.Optional[int]
             Maximum number of mutable drafts to return. Defaults to 50 and cannot exceed 50.
 
         page_token : typing.Optional[str]
-            Opaque pagination cursor returned by the previous request.
+            Opaque pagination cursor returned by the previous request
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1233,7 +1260,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.list_context_drafts(
@@ -1273,7 +1300,7 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         content : str
             Complete plain-text draft content. Maximum 20,000 characters.
@@ -1282,7 +1309,7 @@ class HarborsClient:
             Human-readable draft title. Maximum 200 characters.
 
         change_note : typing.Optional[str]
-            Optional note stored with the draft and copied to published version 1 on promotion.
+            Optional note stored with the draft and copied to published version 1 on promotion
 
         description : typing.Optional[str]
             Short summary of the draft. Maximum 1,000 characters.
@@ -1302,7 +1329,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.create_context_draft(
@@ -1343,14 +1370,16 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         context_id : str
-            Unique identifier of the context document.
+            Unique identifier of the context document
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1365,7 +1394,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.get_context(
@@ -1407,10 +1436,10 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         context_id : str
-            Unique identifier of the context document.
+            Unique identifier of the context document
 
         content : str
             Plain-text context content. Maximum 20,000 characters.
@@ -1419,11 +1448,13 @@ class HarborsClient:
             Human-readable context title. Maximum 200 characters.
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         change_note : typing.Optional[str]
-            Optional note describing this published change.
+            Optional note describing this published change
 
         description : typing.Optional[str]
             Short summary of the context document. Maximum 1,000 characters.
@@ -1443,7 +1474,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.update_context(
@@ -1485,14 +1516,16 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         context_id : str
-            Unique identifier of the context document.
+            Unique identifier of the context document
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         idempotency_key : typing.Optional[str]
 
@@ -1509,7 +1542,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.delete_context(
@@ -1547,14 +1580,16 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         context_id : str
-            Unique identifier of the context document.
+            Unique identifier of the context document
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1569,7 +1604,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.get_context_draft(
@@ -1616,10 +1651,10 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         context_id : str
-            Unique identifier of the context document.
+            Unique identifier of the context document
 
         content : str
             Complete plain-text draft content. Maximum 20,000 characters.
@@ -1628,11 +1663,13 @@ class HarborsClient:
             Human-readable draft title. Maximum 200 characters.
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         change_note : typing.Optional[str]
-            Optional note stored with the draft and copied to the published version on promotion.
+            Optional note stored with the draft and copied to the published version on promotion
 
         description : typing.Optional[str]
             Short summary of the draft. Maximum 1,000 characters.
@@ -1652,7 +1689,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.save_context_draft(
@@ -1696,14 +1733,16 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         context_id : str
-            Unique identifier of the context document.
+            Unique identifier of the context document
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         idempotency_key : typing.Optional[str]
 
@@ -1720,7 +1759,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.delete_context_draft(
@@ -1762,14 +1801,16 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         context_id : str
-            Unique identifier of the context document.
+            Unique identifier of the context document
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         idempotency_key : typing.Optional[str]
 
@@ -1786,7 +1827,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.promote_context_draft(
@@ -1834,20 +1875,22 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         context_id : str
-            Unique identifier of the context document.
+            Unique identifier of the context document
 
         limit : typing.Optional[int]
             Maximum number of published versions to return. Defaults to 50 and cannot exceed 50.
 
         page_token : typing.Optional[str]
-            Opaque pagination cursor returned by the previous request.
+            Opaque pagination cursor returned by the previous request
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1862,7 +1905,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.list_context_versions(
@@ -1905,17 +1948,19 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         context_id : str
-            Unique identifier of the context document.
+            Unique identifier of the context document
 
         version_id : str
-            Unique identifier of the published context version.
+            Unique identifier of the published context version
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1930,7 +1975,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.get_context_version(
@@ -1965,13 +2010,13 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         limit : typing.Optional[int]
             Maximum number of active credentials to return. Defaults to 50 and cannot exceed 50.
 
         page_token : typing.Optional[str]
-            Opaque pagination cursor returned by the previous request.
+            Opaque pagination cursor returned by the previous request
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1986,7 +2031,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.list_keys(
@@ -2015,7 +2060,7 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         idempotency_key : typing.Optional[str]
 
@@ -2032,7 +2077,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.create_key(
@@ -2060,10 +2105,10 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         key_id : str
-            Unique identifier of the Harbor credential.
+            Unique identifier of the Harbor credential
 
         idempotency_key : typing.Optional[str]
 
@@ -2080,7 +2125,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.delete_key(
@@ -2121,14 +2166,16 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor whose backing connection runs the query.
+            Unique identifier of the Harbor whose backing connection runs the query
 
         query : str
-            SQL query to execute against the Harbor backing connection.
+            SQL query to execute against the Harbor backing connection
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         idempotency_key : typing.Optional[str]
 
@@ -2145,7 +2192,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.run_query(
@@ -2203,17 +2250,19 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         limit : typing.Optional[int]
-            Maximum number of saved queries to return.
+            Maximum number of saved queries to return
 
         page_token : typing.Optional[str]
-            Opaque pagination cursor returned by the previous request.
+            Opaque pagination cursor returned by the previous request
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -2228,7 +2277,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.list_saved_queries(
@@ -2294,16 +2343,16 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         name : str
             Human-readable saved-query name. Maximum 200 characters.
 
         sql_template : str
-            DuckDB SQL template using {{name}} references for bound parameters.
+            DuckDB SQL template using {{name}} references for bound parameters
 
         change_note : typing.Optional[str]
-            Optional note copied to the immutable published version.
+            Optional note copied to the immutable published version
 
         description : typing.Optional[str]
             Business definition and usage notes. Maximum 2,000 characters.
@@ -2312,10 +2361,10 @@ class HarborsClient:
             Human-readable owner label. Maximum 200 characters.
 
         parameters : typing.Optional[typing.Sequence[HarborSavedQueryParameter]]
-            Typed scalar parameter declarations.
+            Typed scalar parameter declarations
 
         validation_values : typing.Optional[typing.Dict[str, typing.Any]]
-            Author-supplied JSON scalar values used only to validate this draft.
+            Author-supplied JSON scalar values used only to validate this draft
 
         idempotency_key : typing.Optional[str]
 
@@ -2332,7 +2381,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.create_saved_query_draft(
@@ -2373,13 +2422,13 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         limit : typing.Optional[int]
-            Maximum number of saved-query drafts to return.
+            Maximum number of saved-query drafts to return
 
         page_token : typing.Optional[str]
-            Opaque pagination cursor returned by the previous request.
+            Opaque pagination cursor returned by the previous request
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -2394,7 +2443,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.list_saved_query_drafts(
@@ -2446,14 +2495,16 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         saved_query_id : str
-            Unique stable identifier of the saved query.
+            Unique stable identifier of the saved query
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -2468,7 +2519,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.get_saved_query(
@@ -2508,10 +2559,10 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         saved_query_id : str
-            Unique stable identifier of the saved query.
+            Unique stable identifier of the saved query
 
         idempotency_key : typing.Optional[str]
 
@@ -2528,7 +2579,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.delete_saved_query(
@@ -2581,19 +2632,19 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         saved_query_id : str
-            Unique stable identifier of the saved query.
+            Unique stable identifier of the saved query
 
         name : str
             Human-readable saved-query name. Maximum 200 characters.
 
         sql_template : str
-            DuckDB SQL template using {{name}} references for bound parameters.
+            DuckDB SQL template using {{name}} references for bound parameters
 
         change_note : typing.Optional[str]
-            Optional note copied to the immutable published version.
+            Optional note copied to the immutable published version
 
         description : typing.Optional[str]
             Business definition and usage notes. Maximum 2,000 characters.
@@ -2602,10 +2653,10 @@ class HarborsClient:
             Human-readable owner label. Maximum 200 characters.
 
         parameters : typing.Optional[typing.Sequence[HarborSavedQueryParameter]]
-            Typed scalar parameter declarations.
+            Typed scalar parameter declarations
 
         validation_values : typing.Optional[typing.Dict[str, typing.Any]]
-            Author-supplied JSON scalar values used only to validate this draft.
+            Author-supplied JSON scalar values used only to validate this draft
 
         idempotency_key : typing.Optional[str]
 
@@ -2622,7 +2673,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.save_saved_query_draft(
@@ -2665,10 +2716,10 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         saved_query_id : str
-            Unique stable identifier of the saved query.
+            Unique stable identifier of the saved query
 
         idempotency_key : typing.Optional[str]
 
@@ -2685,7 +2736,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.delete_saved_query_draft(
@@ -2724,10 +2775,10 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         saved_query_id : str
-            Unique stable identifier of the saved query.
+            Unique stable identifier of the saved query
 
         idempotency_key : typing.Optional[str]
 
@@ -2744,7 +2795,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.publish_saved_query_draft(
@@ -2780,10 +2831,10 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         saved_query_id : str
-            Unique stable identifier of the saved query.
+            Unique stable identifier of the saved query
 
         idempotency_key : typing.Optional[str]
 
@@ -2800,7 +2851,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.validate_saved_query_draft(
@@ -2896,14 +2947,16 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         saved_query_id : str
-            Unique stable identifier of the saved query.
+            Unique stable identifier of the saved query
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         parameters : typing.Optional[typing.Dict[str, typing.Any]]
             Named JSON scalar overrides for declared parameters. Omission uses published default_value, or SQL NULL for optional parameters without a default. Required parameters reject explicit null even with a default; without a default they also reject omission. Unknown names and invalid types are rejected.
@@ -2923,7 +2976,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.execute_saved_query(
@@ -2956,7 +3009,7 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         sources : typing.Optional[typing.Sequence[HarborSourceReference]]
             Source tables to resolve. Answered in request order; maximum 200 entries, each naming at most 500 fields.
@@ -2976,7 +3029,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.resolve_source_mappings(
@@ -3029,7 +3082,7 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -3044,7 +3097,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.get_status(
@@ -3070,13 +3123,13 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         limit : typing.Optional[int]
             Maximum number of assigned users to return. Defaults to 50 and cannot exceed 50.
 
         page_token : typing.Optional[str]
-            Opaque pagination cursor returned by the previous request.
+            Opaque pagination cursor returned by the previous request
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -3091,7 +3144,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.list_users(
@@ -3121,10 +3174,10 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         email : str
-            Email address used to invite the Harbor-only user.
+            Email address used to invite the Harbor-only user
 
         idempotency_key : typing.Optional[str]
 
@@ -3141,7 +3194,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.invite_user(
@@ -3170,10 +3223,10 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         user_id : str
-            Unique identifier of the Harbor-only user.
+            Unique identifier of the Harbor-only user
 
         idempotency_key : typing.Optional[str]
 
@@ -3190,7 +3243,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.assign_user(
@@ -3219,10 +3272,10 @@ class HarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         user_id : str
-            Unique identifier of the Harbor-only user.
+            Unique identifier of the Harbor-only user
 
         idempotency_key : typing.Optional[str]
 
@@ -3239,7 +3292,7 @@ class HarborsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.harbors.unassign_user(
@@ -3293,12 +3346,16 @@ class AsyncHarborsClient:
         Parameters
         ----------
         limit : typing.Optional[int]
+            Maximum number of results to return
 
         page_token : typing.Optional[str]
+            Token from the previous page
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -3315,7 +3372,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -3354,14 +3411,19 @@ class AsyncHarborsClient:
         Parameters
         ----------
         connection_id : str
+            Connection ID
 
         limit : typing.Optional[int]
+            Maximum number of results to return
 
         page_token : typing.Optional[str]
+            Token from the previous page
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -3378,7 +3440,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -3418,12 +3480,16 @@ class AsyncHarborsClient:
         Parameters
         ----------
         connection_id : str
+            Connection ID
 
         schema_id : str
+            Schema ID
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -3440,7 +3506,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -3483,23 +3549,28 @@ class AsyncHarborsClient:
         Parameters
         ----------
         polytomic_mcp_key_id : typing.Optional[str]
+            ID of the key that signed the attestation
 
         polytomic_mcp_timestamp : typing.Optional[int]
+            Unix time, in seconds, when the attestation was signed
 
         polytomic_mcp_nonce : typing.Optional[str]
+            Single-use value of at least 16 characters included in the signature
 
         polytomic_mcp_signature : typing.Optional[str]
+            Attestation signature
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         client_name : typing.Optional[str]
-            MCP-observed client name.
+            MCP-observed client name
 
         client_version : typing.Optional[str]
-            MCP-observed client version.
+            MCP-observed client version
 
         external_run_id : typing.Optional[str]
-            Optional client-supplied run correlation value.
+            Optional client-supplied run correlation value
 
         idempotency_key : typing.Optional[str]
 
@@ -3518,7 +3589,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -3562,18 +3633,25 @@ class AsyncHarborsClient:
         Parameters
         ----------
         session_id : str
+            Harbor session ID
 
         polytomic_mcp_key_id : typing.Optional[str]
+            ID of the key that signed the attestation
 
         polytomic_mcp_timestamp : typing.Optional[int]
+            Unix time, in seconds, when the attestation was signed
 
         polytomic_mcp_nonce : typing.Optional[str]
+            Single-use value of at least 16 characters included in the signature
 
         polytomic_mcp_signature : typing.Optional[str]
+            Attestation signature
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         polytomic_harbor_session : typing.Optional[str]
+            Token issued when the session was registered
 
         idempotency_key : typing.Optional[str]
 
@@ -3592,7 +3670,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -3636,7 +3714,7 @@ class AsyncHarborsClient:
             Maximum number of Harbors to return. Defaults to 50 and cannot exceed 50.
 
         page_token : typing.Optional[str]
-            Opaque pagination cursor returned by the previous request.
+            Opaque pagination cursor returned by the previous request
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -3653,7 +3731,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -3699,7 +3777,7 @@ class AsyncHarborsClient:
             How the Harbor's queryable data store is provided. Valid values are managed and customer_managed.
 
         name : str
-            Human-readable Harbor name.
+            Human-readable Harbor name
 
         backing_connection_id : typing.Optional[str]
             Existing queryable Connection used by a customer-managed Harbor. Required only when backing_mode is customer_managed.
@@ -3727,7 +3805,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -3761,7 +3839,7 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -3778,7 +3856,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -3815,10 +3893,10 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         name : str
-            Human-readable Harbor name.
+            Human-readable Harbor name
 
         description : typing.Optional[str]
             Short description of the Harbor. Maximum 1,000 characters.
@@ -3840,7 +3918,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -3884,7 +3962,7 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         idempotency_key : typing.Optional[str]
 
@@ -3903,7 +3981,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -3942,7 +4020,7 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -3959,7 +4037,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -4000,7 +4078,7 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         idempotency_key : typing.Optional[str]
 
@@ -4019,7 +4097,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -4058,7 +4136,7 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -4075,7 +4153,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -4129,16 +4207,16 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         connection_id : str
-            Source Connection whose action grants you want to manage.
+            Source Connection whose action grants you want to manage
 
         expected_revision : typing.Optional[str]
             Current revision when replacing existing grants. Omit when creating grants for this Connection.
 
         grants : typing.Optional[typing.Sequence[HarborActionGrantSchema]]
-            Complete replacement of this Connection's action grants.
+            Complete replacement of this Connection's action grants
 
         idempotency_key : typing.Optional[str]
 
@@ -4157,7 +4235,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -4207,13 +4285,13 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         connection_id : str
-            Source Connection whose action grants you want to manage.
+            Source Connection whose action grants you want to manage
 
         expected_revision : str
-            Current revision of the Connection's action grants.
+            Current revision of the Connection's action grants
 
         idempotency_key : typing.Optional[str]
 
@@ -4232,7 +4310,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -4284,19 +4362,19 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         connection_id : str
-            Source Connection whose action grants you want to manage.
+            Source Connection whose action grants you want to manage
 
         search : typing.Optional[str]
             Filter action schemas by ID or name.
 
         limit : typing.Optional[int]
-            Maximum number of schemas to return.
+            Maximum number of schemas to return
 
         page_token : typing.Optional[str]
-            Opaque cursor returned by the previous request.
+            Opaque cursor returned by the previous request
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -4313,7 +4391,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -4362,13 +4440,13 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         connection_id : str
-            Source Connection whose action grants you want to manage.
+            Source Connection whose action grants you want to manage
 
         schema_id : str
-            Exact action schema ID returned by schema discovery.
+            Exact action schema ID returned by schema discovery
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -4385,7 +4463,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -4427,17 +4505,19 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         limit : typing.Optional[int]
             Maximum number of context documents to return. Defaults to 50 and cannot exceed 50.
 
         page_token : typing.Optional[str]
-            Opaque pagination cursor returned by the previous request.
+            Opaque pagination cursor returned by the previous request
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -4454,7 +4534,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -4497,7 +4577,7 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         content : str
             Plain-text context content. Maximum 20,000 characters.
@@ -4525,7 +4605,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -4572,13 +4652,13 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         limit : typing.Optional[int]
             Maximum number of mutable drafts to return. Defaults to 50 and cannot exceed 50.
 
         page_token : typing.Optional[str]
-            Opaque pagination cursor returned by the previous request.
+            Opaque pagination cursor returned by the previous request
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -4595,7 +4675,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -4641,7 +4721,7 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         content : str
             Complete plain-text draft content. Maximum 20,000 characters.
@@ -4650,7 +4730,7 @@ class AsyncHarborsClient:
             Human-readable draft title. Maximum 200 characters.
 
         change_note : typing.Optional[str]
-            Optional note stored with the draft and copied to published version 1 on promotion.
+            Optional note stored with the draft and copied to published version 1 on promotion
 
         description : typing.Optional[str]
             Short summary of the draft. Maximum 1,000 characters.
@@ -4672,7 +4752,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -4719,14 +4799,16 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         context_id : str
-            Unique identifier of the context document.
+            Unique identifier of the context document
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -4743,7 +4825,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -4791,10 +4873,10 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         context_id : str
-            Unique identifier of the context document.
+            Unique identifier of the context document
 
         content : str
             Plain-text context content. Maximum 20,000 characters.
@@ -4803,11 +4885,13 @@ class AsyncHarborsClient:
             Human-readable context title. Maximum 200 characters.
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         change_note : typing.Optional[str]
-            Optional note describing this published change.
+            Optional note describing this published change
 
         description : typing.Optional[str]
             Short summary of the context document. Maximum 1,000 characters.
@@ -4829,7 +4913,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -4877,14 +4961,16 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         context_id : str
-            Unique identifier of the context document.
+            Unique identifier of the context document
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         idempotency_key : typing.Optional[str]
 
@@ -4903,7 +4989,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -4947,14 +5033,16 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         context_id : str
-            Unique identifier of the context document.
+            Unique identifier of the context document
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -4971,7 +5059,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -5024,10 +5112,10 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         context_id : str
-            Unique identifier of the context document.
+            Unique identifier of the context document
 
         content : str
             Complete plain-text draft content. Maximum 20,000 characters.
@@ -5036,11 +5124,13 @@ class AsyncHarborsClient:
             Human-readable draft title. Maximum 200 characters.
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         change_note : typing.Optional[str]
-            Optional note stored with the draft and copied to the published version on promotion.
+            Optional note stored with the draft and copied to the published version on promotion
 
         description : typing.Optional[str]
             Short summary of the draft. Maximum 1,000 characters.
@@ -5062,7 +5152,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -5112,14 +5202,16 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         context_id : str
-            Unique identifier of the context document.
+            Unique identifier of the context document
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         idempotency_key : typing.Optional[str]
 
@@ -5138,7 +5230,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -5186,14 +5278,16 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         context_id : str
-            Unique identifier of the context document.
+            Unique identifier of the context document
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         idempotency_key : typing.Optional[str]
 
@@ -5212,7 +5306,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -5266,20 +5360,22 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         context_id : str
-            Unique identifier of the context document.
+            Unique identifier of the context document
 
         limit : typing.Optional[int]
             Maximum number of published versions to return. Defaults to 50 and cannot exceed 50.
 
         page_token : typing.Optional[str]
-            Opaque pagination cursor returned by the previous request.
+            Opaque pagination cursor returned by the previous request
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -5296,7 +5392,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -5345,17 +5441,19 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         context_id : str
-            Unique identifier of the context document.
+            Unique identifier of the context document
 
         version_id : str
-            Unique identifier of the published context version.
+            Unique identifier of the published context version
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -5372,7 +5470,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -5413,13 +5511,13 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         limit : typing.Optional[int]
             Maximum number of active credentials to return. Defaults to 50 and cannot exceed 50.
 
         page_token : typing.Optional[str]
-            Opaque pagination cursor returned by the previous request.
+            Opaque pagination cursor returned by the previous request
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -5436,7 +5534,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -5471,7 +5569,7 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         idempotency_key : typing.Optional[str]
 
@@ -5490,7 +5588,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -5524,10 +5622,10 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         key_id : str
-            Unique identifier of the Harbor credential.
+            Unique identifier of the Harbor credential
 
         idempotency_key : typing.Optional[str]
 
@@ -5546,7 +5644,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -5593,14 +5691,16 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor whose backing connection runs the query.
+            Unique identifier of the Harbor whose backing connection runs the query
 
         query : str
-            SQL query to execute against the Harbor backing connection.
+            SQL query to execute against the Harbor backing connection
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         idempotency_key : typing.Optional[str]
 
@@ -5619,7 +5719,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -5683,17 +5783,19 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         limit : typing.Optional[int]
-            Maximum number of saved queries to return.
+            Maximum number of saved queries to return
 
         page_token : typing.Optional[str]
-            Opaque pagination cursor returned by the previous request.
+            Opaque pagination cursor returned by the previous request
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -5710,7 +5812,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -5782,16 +5884,16 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         name : str
             Human-readable saved-query name. Maximum 200 characters.
 
         sql_template : str
-            DuckDB SQL template using {{name}} references for bound parameters.
+            DuckDB SQL template using {{name}} references for bound parameters
 
         change_note : typing.Optional[str]
-            Optional note copied to the immutable published version.
+            Optional note copied to the immutable published version
 
         description : typing.Optional[str]
             Business definition and usage notes. Maximum 2,000 characters.
@@ -5800,10 +5902,10 @@ class AsyncHarborsClient:
             Human-readable owner label. Maximum 200 characters.
 
         parameters : typing.Optional[typing.Sequence[HarborSavedQueryParameter]]
-            Typed scalar parameter declarations.
+            Typed scalar parameter declarations
 
         validation_values : typing.Optional[typing.Dict[str, typing.Any]]
-            Author-supplied JSON scalar values used only to validate this draft.
+            Author-supplied JSON scalar values used only to validate this draft
 
         idempotency_key : typing.Optional[str]
 
@@ -5822,7 +5924,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -5869,13 +5971,13 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         limit : typing.Optional[int]
-            Maximum number of saved-query drafts to return.
+            Maximum number of saved-query drafts to return
 
         page_token : typing.Optional[str]
-            Opaque pagination cursor returned by the previous request.
+            Opaque pagination cursor returned by the previous request
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -5892,7 +5994,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -5950,14 +6052,16 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         saved_query_id : str
-            Unique stable identifier of the saved query.
+            Unique stable identifier of the saved query
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -5974,7 +6078,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -6020,10 +6124,10 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         saved_query_id : str
-            Unique stable identifier of the saved query.
+            Unique stable identifier of the saved query
 
         idempotency_key : typing.Optional[str]
 
@@ -6042,7 +6146,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -6101,19 +6205,19 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         saved_query_id : str
-            Unique stable identifier of the saved query.
+            Unique stable identifier of the saved query
 
         name : str
             Human-readable saved-query name. Maximum 200 characters.
 
         sql_template : str
-            DuckDB SQL template using {{name}} references for bound parameters.
+            DuckDB SQL template using {{name}} references for bound parameters
 
         change_note : typing.Optional[str]
-            Optional note copied to the immutable published version.
+            Optional note copied to the immutable published version
 
         description : typing.Optional[str]
             Business definition and usage notes. Maximum 2,000 characters.
@@ -6122,10 +6226,10 @@ class AsyncHarborsClient:
             Human-readable owner label. Maximum 200 characters.
 
         parameters : typing.Optional[typing.Sequence[HarborSavedQueryParameter]]
-            Typed scalar parameter declarations.
+            Typed scalar parameter declarations
 
         validation_values : typing.Optional[typing.Dict[str, typing.Any]]
-            Author-supplied JSON scalar values used only to validate this draft.
+            Author-supplied JSON scalar values used only to validate this draft
 
         idempotency_key : typing.Optional[str]
 
@@ -6144,7 +6248,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -6193,10 +6297,10 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         saved_query_id : str
-            Unique stable identifier of the saved query.
+            Unique stable identifier of the saved query
 
         idempotency_key : typing.Optional[str]
 
@@ -6215,7 +6319,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -6260,10 +6364,10 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         saved_query_id : str
-            Unique stable identifier of the saved query.
+            Unique stable identifier of the saved query
 
         idempotency_key : typing.Optional[str]
 
@@ -6282,7 +6386,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -6324,10 +6428,10 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         saved_query_id : str
-            Unique stable identifier of the saved query.
+            Unique stable identifier of the saved query
 
         idempotency_key : typing.Optional[str]
 
@@ -6346,7 +6450,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -6448,14 +6552,16 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         saved_query_id : str
-            Unique stable identifier of the saved query.
+            Unique stable identifier of the saved query
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         parameters : typing.Optional[typing.Dict[str, typing.Any]]
             Named JSON scalar overrides for declared parameters. Omission uses published default_value, or SQL NULL for optional parameters without a default. Required parameters reject explicit null even with a default; without a default they also reject omission. Unknown names and invalid types are rejected.
@@ -6477,7 +6583,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -6516,7 +6622,7 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         sources : typing.Optional[typing.Sequence[HarborSourceReference]]
             Source tables to resolve. Answered in request order; maximum 200 entries, each naming at most 500 fields.
@@ -6538,7 +6644,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -6597,7 +6703,7 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -6614,7 +6720,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -6646,13 +6752,13 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         limit : typing.Optional[int]
             Maximum number of assigned users to return. Defaults to 50 and cannot exceed 50.
 
         page_token : typing.Optional[str]
-            Opaque pagination cursor returned by the previous request.
+            Opaque pagination cursor returned by the previous request
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -6669,7 +6775,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -6705,10 +6811,10 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         email : str
-            Email address used to invite the Harbor-only user.
+            Email address used to invite the Harbor-only user
 
         idempotency_key : typing.Optional[str]
 
@@ -6727,7 +6833,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -6762,10 +6868,10 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         user_id : str
-            Unique identifier of the Harbor-only user.
+            Unique identifier of the Harbor-only user
 
         idempotency_key : typing.Optional[str]
 
@@ -6784,7 +6890,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -6819,10 +6925,10 @@ class AsyncHarborsClient:
         Parameters
         ----------
         harbor_id : str
-            Unique identifier of the Harbor.
+            Unique identifier of the Harbor
 
         user_id : str
-            Unique identifier of the Harbor-only user.
+            Unique identifier of the Harbor-only user
 
         idempotency_key : typing.Optional[str]
 
@@ -6841,7 +6947,7 @@ class AsyncHarborsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

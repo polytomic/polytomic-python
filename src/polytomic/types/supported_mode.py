@@ -8,20 +8,24 @@ from .modelsync_sync_target_mode import ModelsyncSyncTargetMode
 
 
 class SupportedMode(UniversalBaseModel):
-    id: typing.Optional[ModelsyncSyncTargetMode] = None
+    id: typing.Optional[ModelsyncSyncTargetMode] = pydantic.Field(default=None)
+    """
+    Sync mode identifier
+    """
+
     requires_identity: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if the sync mode requires an identity field mapping.
+    True if the sync mode requires an identity field mapping
     """
 
     supports_per_field_mode: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if the target supports per-field sync modes.
+    True if the target supports per-field sync modes
     """
 
     supports_target_filters: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if the sync mode supports target filters.
+    True if the sync mode supports target filters
     """
 
     if IS_PYDANTIC_V2:

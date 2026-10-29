@@ -9,7 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class GlobalErrorSubscribersResponse(UniversalBaseModel):
     emails: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    Email addresses subscribed to global sync error notifications for the organization.
+    Email addresses subscribed to global sync error notifications for the organization
     """
 
     if IS_PYDANTIC_V2:

@@ -8,7 +8,10 @@ from .harbor_context_draft_response import HarborContextDraftResponse
 
 
 class HarborContextDraftEnvelope(UniversalBaseModel):
-    data: typing.Optional[HarborContextDraftResponse] = None
+    data: typing.Optional[HarborContextDraftResponse] = pydantic.Field(default=None)
+    """
+    The context draft
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

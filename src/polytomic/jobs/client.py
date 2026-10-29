@@ -45,7 +45,7 @@ class JobsClient:
             Job type. One of: createmodel, updatemodel, previewmodel, samplemodel, exportlogs, connectionproxy.
 
         id : str
-            Unique identifier of the job (usually returned by whichever endpoint started the job).
+            Unique identifier of the job (usually returned by whichever endpoint started the job)
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -60,7 +60,7 @@ class JobsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.jobs.get(
@@ -109,7 +109,7 @@ class AsyncJobsClient:
             Job type. One of: createmodel, updatemodel, previewmodel, samplemodel, exportlogs, connectionproxy.
 
         id : str
-            Unique identifier of the job (usually returned by whichever endpoint started the job).
+            Unique identifier of the job (usually returned by whichever endpoint started the job)
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -126,7 +126,7 @@ class AsyncJobsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

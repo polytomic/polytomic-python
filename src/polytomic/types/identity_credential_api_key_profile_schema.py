@@ -8,25 +8,29 @@ from .identity_credential_capabilities_schema import IdentityCredentialCapabilit
 
 
 class IdentityCredentialApiKeyProfileSchema(UniversalBaseModel):
-    capabilities: typing.Optional[IdentityCredentialCapabilitiesSchema] = None
+    capabilities: typing.Optional[IdentityCredentialCapabilitiesSchema] = pydantic.Field(default=None)
+    """
+    Profile-scoped resource capabilities. These capabilities narrow, but do not expand, the caller's authority.
+    """
+
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Organization-provided summary of the data and questions this scoped profile supports.
+    Organization-provided summary of the data and questions this scoped profile supports
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Stable API key profile ID.
+    Stable API key profile ID
     """
 
     kind: typing.Optional[str] = pydantic.Field(default=None)
     """
-    API key profile kind.
+    API key profile kind
     """
 
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Stable API key profile name.
+    Stable API key profile name
     """
 
     if IS_PYDANTIC_V2:

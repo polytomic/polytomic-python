@@ -76,7 +76,7 @@ class ExecutionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.executions.list_status(
@@ -120,7 +120,7 @@ class ExecutionsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         page_token : typing.Optional[str]
             Pagination cursor returned in the previous response. Omit on the first request.
@@ -147,7 +147,7 @@ class ExecutionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.executions.list(
@@ -182,10 +182,10 @@ class ExecutionsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         exec_id : str
-            Unique identifier of the execution.
+            Unique identifier of the execution
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -200,7 +200,7 @@ class ExecutionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.executions.get(
@@ -231,10 +231,10 @@ class ExecutionsClient:
         Parameters
         ----------
         id : str
-            The bulk sync ID.
+            The bulk sync ID
 
         exec_id : str
-            The execution ID to cancel.
+            The execution ID to cancel
 
         idempotency_key : typing.Optional[str]
 
@@ -251,7 +251,7 @@ class ExecutionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.executions.cancel(
@@ -279,8 +279,10 @@ class ExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Bulk sync ID
 
         execution_id : str
+            Bulk sync execution ID
 
         limit : typing.Optional[int]
             Maximum number of entries to return. Values above the logger retention limit are capped to 50.
@@ -301,7 +303,7 @@ class ExecutionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.executions.get_console_logs(
@@ -334,10 +336,10 @@ class ExecutionsClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         execution_id : str
-            Unique identifier of the execution whose log files should be listed.
+            Unique identifier of the execution whose log files should be listed
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -352,7 +354,7 @@ class ExecutionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.executions.get_logs(
@@ -390,10 +392,10 @@ class ExecutionsClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         execution_id : str
-            Unique identifier of the execution whose logs should be exported.
+            Unique identifier of the execution whose logs should be exported
 
         notify : typing.Optional[bool]
             Send a notification to the user when the logs are ready for download.
@@ -413,7 +415,7 @@ class ExecutionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.executions.export_logs(
@@ -443,11 +445,13 @@ class ExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Bulk sync ID
 
         execution_id : str
+            Bulk sync execution ID
 
         schema_id : str
-            Schema identifier for schema-scoped console logs.
+            Schema identifier for schema-scoped console logs
 
         limit : typing.Optional[int]
             Maximum number of entries to return. Values above the logger retention limit are capped to 50.
@@ -468,7 +472,7 @@ class ExecutionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.executions.get_schema_console_logs(
@@ -499,9 +503,10 @@ class ExecutionsClient:
         Parameters
         ----------
         connection_id : str
+            Connection ID
 
         sync_id : typing.Optional[str]
-            Optional bulk sync ID for sync-scoped ingestion logs.
+            Optional bulk sync ID for sync-scoped ingestion logs
 
         limit : typing.Optional[int]
             Maximum number of entries to return. Values above the logger retention limit are capped to 50.
@@ -522,7 +527,7 @@ class ExecutionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.executions.get_ingest_console_logs(
@@ -602,7 +607,7 @@ class AsyncExecutionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -652,7 +657,7 @@ class AsyncExecutionsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         page_token : typing.Optional[str]
             Pagination cursor returned in the previous response. Omit on the first request.
@@ -681,7 +686,7 @@ class AsyncExecutionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -722,10 +727,10 @@ class AsyncExecutionsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         exec_id : str
-            Unique identifier of the execution.
+            Unique identifier of the execution
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -742,7 +747,7 @@ class AsyncExecutionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -779,10 +784,10 @@ class AsyncExecutionsClient:
         Parameters
         ----------
         id : str
-            The bulk sync ID.
+            The bulk sync ID
 
         exec_id : str
-            The execution ID to cancel.
+            The execution ID to cancel
 
         idempotency_key : typing.Optional[str]
 
@@ -801,7 +806,7 @@ class AsyncExecutionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -835,8 +840,10 @@ class AsyncExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Bulk sync ID
 
         execution_id : str
+            Bulk sync execution ID
 
         limit : typing.Optional[int]
             Maximum number of entries to return. Values above the logger retention limit are capped to 50.
@@ -859,7 +866,7 @@ class AsyncExecutionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -898,10 +905,10 @@ class AsyncExecutionsClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         execution_id : str
-            Unique identifier of the execution whose log files should be listed.
+            Unique identifier of the execution whose log files should be listed
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -918,7 +925,7 @@ class AsyncExecutionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -962,10 +969,10 @@ class AsyncExecutionsClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         execution_id : str
-            Unique identifier of the execution whose logs should be exported.
+            Unique identifier of the execution whose logs should be exported
 
         notify : typing.Optional[bool]
             Send a notification to the user when the logs are ready for download.
@@ -987,7 +994,7 @@ class AsyncExecutionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1023,11 +1030,13 @@ class AsyncExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Bulk sync ID
 
         execution_id : str
+            Bulk sync execution ID
 
         schema_id : str
-            Schema identifier for schema-scoped console logs.
+            Schema identifier for schema-scoped console logs
 
         limit : typing.Optional[int]
             Maximum number of entries to return. Values above the logger retention limit are capped to 50.
@@ -1050,7 +1059,7 @@ class AsyncExecutionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1087,9 +1096,10 @@ class AsyncExecutionsClient:
         Parameters
         ----------
         connection_id : str
+            Connection ID
 
         sync_id : typing.Optional[str]
-            Optional bulk sync ID for sync-scoped ingestion logs.
+            Optional bulk sync ID for sync-scoped ingestion logs
 
         limit : typing.Optional[int]
             Maximum number of entries to return. Values above the logger retention limit are capped to 50.
@@ -1112,7 +1122,7 @@ class AsyncExecutionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

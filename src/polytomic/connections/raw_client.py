@@ -115,7 +115,7 @@ class RawConnectionsClient:
         Parameters
         ----------
         id : str
-            Connection type identifier (e.g. postgresql, salesforce, hubspot).
+            Connection type identifier (e.g. postgresql, salesforce, hubspot)
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -200,6 +200,7 @@ class RawConnectionsClient:
         Parameters
         ----------
         type : str
+            Connection type ID
 
         field : str
 
@@ -208,6 +209,7 @@ class RawConnectionsClient:
         parameters : typing.Optional[typing.Dict[str, typing.Any]]
 
         query : typing.Optional[str]
+            Has no effect on the values returned.
 
         idempotency_key : typing.Optional[str]
 
@@ -247,6 +249,17 @@ class RawConnectionsClient:
                 return HttpResponse(response=_response, data=_data)
             if _response.status_code == 400:
                 raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         types_api_error_ApiError,
@@ -412,14 +425,16 @@ class RawConnectionsClient:
         type : str
 
         healthcheck_interval : typing.Optional[str]
-            Override interval for connection health checking.
+            Override interval for connection health checking
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policies : typing.Optional[typing.Sequence[str]]
+            Permissions policy IDs applied to the connection
 
         redirect_url : typing.Optional[str]
-            URL to redirect to after completing OAuth flow.
+            URL to redirect to after completing OAuth flow
 
         validate : typing.Optional[bool]
             Validate connection configuration.
@@ -536,10 +551,10 @@ class RawConnectionsClient:
         self,
         *,
         name: str,
-        redirect_url: str,
         connection: typing.Optional[str] = OMIT,
         dark: typing.Optional[bool] = OMIT,
         organization_id: typing.Optional[str] = OMIT,
+        redirect_url: typing.Optional[str] = OMIT,
         ttl: typing.Optional[int] = OMIT,
         type: typing.Optional[str] = OMIT,
         use_organization_name: typing.Optional[bool] = OMIT,
@@ -565,22 +580,23 @@ class RawConnectionsClient:
         name : str
             Name of the new connection. Must be unique per organization.
 
-        redirect_url : str
-            URL to redirect to after connection is created.
-
         connection : typing.Optional[str]
-            The id of an existing connection to update.
+            The id of an existing connection to update
 
         dark : typing.Optional[bool]
-            Whether to use the dark theme for the Connect modal.
+            Whether to use the dark theme for the Connect modal
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
+
+        redirect_url : typing.Optional[str]
+            URL to redirect to after the hosted Connect flow finishes. Required for hosted Connect; omit it to mint a session for the embedded form (@polytomic/connect-react).
 
         ttl : typing.Optional[int]
             Connect session lifetime in seconds. Defaults to 300 and cannot exceed 604800.
 
         type : typing.Optional[str]
-            Connection type to create.
+            Connection type to create
 
         use_organization_name : typing.Optional[bool]
             Whether to display the target organization name instead of the partner name in the Connect modal. Defaults to false; organizations without a partner always display their organization name.
@@ -793,10 +809,10 @@ class RawConnectionsClient:
         Parameters
         ----------
         configuration : typing.Dict[str, typing.Any]
-            Connection configuration to test.
+            Connection configuration to test
 
         type : str
-            The type of connection to test.
+            The type of connection to test
 
         connection_id : typing.Optional[str]
             Optional existing connection ID to use as a base for testing. The provided configuration will be merged over the stored configuration for this connection before testing.
@@ -830,6 +846,17 @@ class RawConnectionsClient:
                 return HttpResponse(response=_response, data=None)
             if _response.status_code == 400:
                 raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         types_api_error_ApiError,
@@ -909,6 +936,7 @@ class RawConnectionsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1006,21 +1034,25 @@ class RawConnectionsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         configuration : typing.Dict[str, typing.Any]
 
         name : str
 
         healthcheck_interval : typing.Optional[str]
-            Override interval for connection health checking.
+            Override interval for connection health checking
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policies : typing.Optional[typing.Sequence[str]]
+            Permissions policy IDs applied to the connection. A non-empty list replaces the connection's policies and an empty or omitted list leaves them unchanged.
 
         reconnect : typing.Optional[bool]
 
         type : typing.Optional[str]
+            Ignored. A connection's type is fixed at creation.
 
         validate : typing.Optional[bool]
             Validate connection configuration.
@@ -1180,8 +1212,10 @@ class RawConnectionsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         force : typing.Optional[bool]
+            Delete the connection with the models and syncs that depend on it.
 
         idempotency_key : typing.Optional[str]
 
@@ -1303,6 +1337,7 @@ class RawConnectionsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1385,7 +1420,7 @@ class RawConnectionsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose API consumption should be returned.
+            Unique identifier of the connection whose API consumption should be returned
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1539,7 +1574,7 @@ class AsyncRawConnectionsClient:
         Parameters
         ----------
         id : str
-            Connection type identifier (e.g. postgresql, salesforce, hubspot).
+            Connection type identifier (e.g. postgresql, salesforce, hubspot)
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1624,6 +1659,7 @@ class AsyncRawConnectionsClient:
         Parameters
         ----------
         type : str
+            Connection type ID
 
         field : str
 
@@ -1632,6 +1668,7 @@ class AsyncRawConnectionsClient:
         parameters : typing.Optional[typing.Dict[str, typing.Any]]
 
         query : typing.Optional[str]
+            Has no effect on the values returned.
 
         idempotency_key : typing.Optional[str]
 
@@ -1671,6 +1708,17 @@ class AsyncRawConnectionsClient:
                 return AsyncHttpResponse(response=_response, data=_data)
             if _response.status_code == 400:
                 raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         types_api_error_ApiError,
@@ -1836,14 +1884,16 @@ class AsyncRawConnectionsClient:
         type : str
 
         healthcheck_interval : typing.Optional[str]
-            Override interval for connection health checking.
+            Override interval for connection health checking
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policies : typing.Optional[typing.Sequence[str]]
+            Permissions policy IDs applied to the connection
 
         redirect_url : typing.Optional[str]
-            URL to redirect to after completing OAuth flow.
+            URL to redirect to after completing OAuth flow
 
         validate : typing.Optional[bool]
             Validate connection configuration.
@@ -1960,10 +2010,10 @@ class AsyncRawConnectionsClient:
         self,
         *,
         name: str,
-        redirect_url: str,
         connection: typing.Optional[str] = OMIT,
         dark: typing.Optional[bool] = OMIT,
         organization_id: typing.Optional[str] = OMIT,
+        redirect_url: typing.Optional[str] = OMIT,
         ttl: typing.Optional[int] = OMIT,
         type: typing.Optional[str] = OMIT,
         use_organization_name: typing.Optional[bool] = OMIT,
@@ -1989,22 +2039,23 @@ class AsyncRawConnectionsClient:
         name : str
             Name of the new connection. Must be unique per organization.
 
-        redirect_url : str
-            URL to redirect to after connection is created.
-
         connection : typing.Optional[str]
-            The id of an existing connection to update.
+            The id of an existing connection to update
 
         dark : typing.Optional[bool]
-            Whether to use the dark theme for the Connect modal.
+            Whether to use the dark theme for the Connect modal
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
+
+        redirect_url : typing.Optional[str]
+            URL to redirect to after the hosted Connect flow finishes. Required for hosted Connect; omit it to mint a session for the embedded form (@polytomic/connect-react).
 
         ttl : typing.Optional[int]
             Connect session lifetime in seconds. Defaults to 300 and cannot exceed 604800.
 
         type : typing.Optional[str]
-            Connection type to create.
+            Connection type to create
 
         use_organization_name : typing.Optional[bool]
             Whether to display the target organization name instead of the partner name in the Connect modal. Defaults to false; organizations without a partner always display their organization name.
@@ -2217,10 +2268,10 @@ class AsyncRawConnectionsClient:
         Parameters
         ----------
         configuration : typing.Dict[str, typing.Any]
-            Connection configuration to test.
+            Connection configuration to test
 
         type : str
-            The type of connection to test.
+            The type of connection to test
 
         connection_id : typing.Optional[str]
             Optional existing connection ID to use as a base for testing. The provided configuration will be merged over the stored configuration for this connection before testing.
@@ -2254,6 +2305,17 @@ class AsyncRawConnectionsClient:
                 return AsyncHttpResponse(response=_response, data=None)
             if _response.status_code == 400:
                 raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         types_api_error_ApiError,
@@ -2333,6 +2395,7 @@ class AsyncRawConnectionsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -2430,21 +2493,25 @@ class AsyncRawConnectionsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         configuration : typing.Dict[str, typing.Any]
 
         name : str
 
         healthcheck_interval : typing.Optional[str]
-            Override interval for connection health checking.
+            Override interval for connection health checking
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policies : typing.Optional[typing.Sequence[str]]
+            Permissions policy IDs applied to the connection. A non-empty list replaces the connection's policies and an empty or omitted list leaves them unchanged.
 
         reconnect : typing.Optional[bool]
 
         type : typing.Optional[str]
+            Ignored. A connection's type is fixed at creation.
 
         validate : typing.Optional[bool]
             Validate connection configuration.
@@ -2604,8 +2671,10 @@ class AsyncRawConnectionsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         force : typing.Optional[bool]
+            Delete the connection with the models and syncs that depend on it.
 
         idempotency_key : typing.Optional[str]
 
@@ -2727,6 +2796,7 @@ class AsyncRawConnectionsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -2809,7 +2879,7 @@ class AsyncRawConnectionsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose API consumption should be returned.
+            Unique identifier of the connection whose API consumption should be returned
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

@@ -8,7 +8,10 @@ from .recordview_capabilities import RecordviewCapabilities
 
 
 class GetRecordViewCapabilitiesEnvelope(UniversalBaseModel):
-    data: typing.Optional[RecordviewCapabilities] = None
+    data: typing.Optional[RecordviewCapabilities] = pydantic.Field(default=None)
+    """
+    Record-view link capabilities for the schema
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

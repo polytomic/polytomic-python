@@ -8,7 +8,10 @@ from .cancel_bulk_sync_response import CancelBulkSyncResponse
 
 
 class CancelBulkSyncResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[CancelBulkSyncResponse] = None
+    data: typing.Optional[CancelBulkSyncResponse] = pydantic.Field(default=None)
+    """
+    Result of the cancellation request
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

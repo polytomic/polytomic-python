@@ -14,7 +14,7 @@ class IdentityFunction(UniversalBaseModel):
 
     label: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Human-readable label for the identity function.
+    Human-readable label for the identity function
     """
 
     if IS_PYDANTIC_V2:

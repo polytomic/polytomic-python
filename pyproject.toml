@@ -1,10 +1,12 @@
 [project]
 name = "polytomic"
 dynamic = ["version"]
+license = "MIT"
+license-files = ["LICENSE"]
 
 [tool.poetry]
 name = "polytomic"
-version = "25.9.11"
+version = "25.9.12"
 description = ""
 readme = "README.md"
 authors = []
@@ -26,8 +28,7 @@ classifiers = [
     "Operating System :: POSIX :: Linux",
     "Operating System :: Microsoft :: Windows",
     "Topic :: Software Development :: Libraries :: Python Modules",
-    "Typing :: Typed",
-    "License :: OSI Approved :: MIT License"
+    "Typing :: Typed"
 ]
 packages = [
     { include = "polytomic", from = "src"}

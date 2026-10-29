@@ -10,22 +10,22 @@ from .util_enum_value import UtilEnumValue
 class TargetPropertyValues(UniversalBaseModel):
     enum: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if the property is an enum.
+    True if the property is an enum
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The identifier of the target property.
+    The identifier of the target property
     """
 
     title: typing.Optional[str] = pydantic.Field(default=None)
     """
-    A human readable title for the target property.
+    A human readable title for the target property
     """
 
     values: typing.Optional[typing.List[UtilEnumValue]] = pydantic.Field(default=None)
     """
-    Valid values for the target property.
+    Valid values for the target property
     """
 
     if IS_PYDANTIC_V2:

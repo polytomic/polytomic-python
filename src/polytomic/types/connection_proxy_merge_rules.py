@@ -9,12 +9,12 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class ConnectionProxyMergeRules(UniversalBaseModel):
     headers: typing.Optional[str] = pydantic.Field(default=None)
     """
-    How caller-supplied headers are merged with the connection's inherited headers.
+    How caller-supplied headers are merged with the connection's inherited headers
     """
 
     query: typing.Optional[str] = pydantic.Field(default=None)
     """
-    How caller-supplied query parameters are merged with the connection's inherited query parameters.
+    How caller-supplied query parameters are merged with the connection's inherited query parameters
     """
 
     if IS_PYDANTIC_V2:

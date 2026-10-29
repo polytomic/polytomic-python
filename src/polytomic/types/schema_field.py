@@ -11,42 +11,65 @@ from .util_field_type import UtilFieldType
 
 
 class SchemaField(UniversalBaseModel):
-    association: typing.Optional[SchemaAssociation] = None
-    id: typing.Optional[str] = None
-    is_primary_key: typing.Optional[bool] = pydantic.Field(default=None)
+    association: typing.Optional[SchemaAssociation] = pydantic.Field(default=None)
     """
-    Whether this field is part of the schema's primary key, including any user override.
+    Reference this field holds to records in other schemas
     """
 
-    name: typing.Optional[str] = None
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Schema field ID
+    """
+
+    is_primary_key: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether this field is part of the schema's primary key, including any user override
+    """
+
+    name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Display name of the field
+    """
+
     path: typing.Optional[str] = pydantic.Field(default=None)
     """
-    JSONPath used to extract the field from each source record; only meaningful for document-style backends.
+    JSONPath used to extract the field from each source record; only meaningful for document-style backends
     """
 
     primary_key_override: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    The user-set primary key status for this field, which takes precedence over source_primary_key; omitted when no override is set.
+    The user-set primary key status for this field, which takes precedence over source_primary_key; omitted when no override is set
     """
 
     remote_type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The type of the field from the remote system.
+    The type of the field from the remote system
     """
 
     source_primary_key: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether the source system reports this field as part of the schema's primary key.
+    Whether the source system reports this field as part of the schema's primary key
     """
 
-    type: typing.Optional[UtilFieldType] = None
-    type_spec: typing.Optional[TypesType] = None
+    type: typing.Optional[UtilFieldType] = pydantic.Field(default=None)
+    """
+    The type classification for the field
+    """
+
+    type_spec: typing.Optional[TypesType] = pydantic.Field(default=None)
+    """
+    The type specification for the field
+    """
+
     user_managed: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True when the field's effective definition came from a user override.
+    True when the field's effective definition came from a user override
     """
 
-    values: typing.Optional[typing.List[PickValue]] = None
+    values: typing.Optional[typing.List[PickValue]] = pydantic.Field(default=None)
+    """
+    Allowed values for the field
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

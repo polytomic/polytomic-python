@@ -7,10 +7,25 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class ApiError(UniversalBaseModel):
-    key: typing.Optional[str] = None
-    message: typing.Optional[str] = None
-    metadata: typing.Optional[typing.Dict[str, typing.Any]] = None
-    status: typing.Optional[int] = None
+    key: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Machine-readable error key, when the error has one
+    """
+
+    message: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Error message
+    """
+
+    metadata: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
+    """
+    Structured details about the error, when available
+    """
+
+    status: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    HTTP status code
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

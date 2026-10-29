@@ -9,7 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class HarborActionGrantSchema(UniversalBaseModel):
     field_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    Unique input field IDs for a mutating operation, or output field IDs for a read-only operation.
+    Unique input field IDs for a mutating operation, or output field IDs for a read-only operation
     """
 
     lookup_field_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
@@ -19,12 +19,12 @@ class HarborActionGrantSchema(UniversalBaseModel):
 
     operation_id: str = pydantic.Field()
     """
-    Exact operation ID from operation discovery.
+    Exact operation ID from operation discovery
     """
 
     schema_id: str = pydantic.Field()
     """
-    Exact action schema ID.
+    Exact action schema ID
     """
 
     if IS_PYDANTIC_V2:

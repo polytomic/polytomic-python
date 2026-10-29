@@ -8,7 +8,10 @@ from .harbor_action_capability import HarborActionCapability
 
 
 class HarborActionDescribeEnvelope(UniversalBaseModel):
-    data: typing.Optional[HarborActionCapability] = None
+    data: typing.Optional[HarborActionCapability] = pydantic.Field(default=None)
+    """
+    The described action
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

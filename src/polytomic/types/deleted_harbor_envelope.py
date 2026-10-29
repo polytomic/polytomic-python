@@ -8,7 +8,10 @@ from .deleted_harbor_response import DeletedHarborResponse
 
 
 class DeletedHarborEnvelope(UniversalBaseModel):
-    data: typing.Optional[DeletedHarborResponse] = None
+    data: typing.Optional[DeletedHarborResponse] = pydantic.Field(default=None)
+    """
+    The deleted Harbor
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

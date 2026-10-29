@@ -82,6 +82,7 @@ class TemporaryCredentialsClient:
         Parameters
         ----------
         subject : TemporaryCredentialSubject
+            User or Harbor authority the temporary credential will assume
 
         duration_seconds : typing.Optional[int]
             Credential lifetime in seconds. Defaults to 3600 (1 hour); minimum 600 and maximum 14400.
@@ -104,7 +105,7 @@ class TemporaryCredentialsClient:
         from polytomic import Polytomic, TemporaryCredentialSubject
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.temporary_credentials.create(
@@ -193,6 +194,7 @@ class AsyncTemporaryCredentialsClient:
         Parameters
         ----------
         subject : TemporaryCredentialSubject
+            User or Harbor authority the temporary credential will assume
 
         duration_seconds : typing.Optional[int]
             Credential lifetime in seconds. Defaults to 3600 (1 hour); minimum 600 and maximum 14400.
@@ -217,7 +219,7 @@ class AsyncTemporaryCredentialsClient:
         from polytomic import AsyncPolytomic, TemporaryCredentialSubject
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

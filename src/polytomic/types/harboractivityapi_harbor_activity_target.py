@@ -7,12 +7,35 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class HarboractivityapiHarborActivityTarget(UniversalBaseModel):
-    id: typing.Optional[str] = None
-    label: typing.Optional[str] = None
-    label_truncated: typing.Optional[bool] = None
-    revision_id: typing.Optional[str] = None
-    type: typing.Optional[str] = None
-    version: typing.Optional[int] = None
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Target resource ID
+    """
+
+    label: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Label snapshot of the target resource
+    """
+
+    label_truncated: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the label snapshot was truncated
+    """
+
+    revision_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Saved query revision ID, for saved query targets
+    """
+
+    type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Type of the target resource: connection, schema, context, context_revision, or saved_query
+    """
+
+    version: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Saved query version, for saved query targets
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

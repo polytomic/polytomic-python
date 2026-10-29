@@ -9,17 +9,17 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class ConnectionUsageCategoryStats(UniversalBaseModel):
     calls: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Calls the sync spent in this category over the last 24 hours.
+    Calls the sync spent in this category over the last 24 hours
     """
 
     key: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Backend-defined category identifier (e.g. rest, bulk).
+    Backend-defined category identifier (e.g. rest, bulk)
     """
 
     label: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Human-readable category name for display.
+    Human-readable category name for display
     """
 
     if IS_PYDANTIC_V2:

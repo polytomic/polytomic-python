@@ -9,7 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class DeletedHarborResponse(UniversalBaseModel):
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the deleted Harbor.
+    Unique identifier of the deleted Harbor
     """
 
     if IS_PYDANTIC_V2:

@@ -8,7 +8,10 @@ from .bulk_sync_execution import BulkSyncExecution
 
 
 class BulkSyncExecutionEnvelope(UniversalBaseModel):
-    data: typing.Optional[BulkSyncExecution] = None
+    data: typing.Optional[BulkSyncExecution] = pydantic.Field(default=None)
+    """
+    The bulk sync execution
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

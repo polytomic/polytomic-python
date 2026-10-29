@@ -8,7 +8,10 @@ from .model_field import ModelField
 
 
 class ModelFieldResponse(UniversalBaseModel):
-    data: typing.Optional[typing.List[ModelField]] = None
+    data: typing.Optional[typing.List[ModelField]] = pydantic.Field(default=None)
+    """
+    Fields the source connection provides for the given configuration
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

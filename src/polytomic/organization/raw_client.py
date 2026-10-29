@@ -208,7 +208,7 @@ class RawOrganizationClient:
         Parameters
         ----------
         enabled : bool
-            Whether record logging is enabled for the organization.
+            Whether record logging is enabled for the organization
 
         delivery_connection_id : typing.Optional[str]
             Blobstorage connection that receives record logs after each model sync execution. Omit or send null to deliver nowhere; this field is replaced, not merged.
@@ -410,19 +410,19 @@ class RawOrganizationClient:
             Human-readable name of the organization. Must be unique across the partner account.
 
         client_id : typing.Optional[str]
-            OIDC client ID issued by the identity provider.
+            OIDC client ID issued by the identity provider
 
         client_secret : typing.Optional[str]
             OIDC client secret issued by the identity provider. Write-only; never returned in responses.
 
         issuer : typing.Optional[str]
-            OIDC issuer URL for organizations using OpenID Connect single sign-on.
+            OIDC issuer URL for organizations using OpenID Connect single sign-on
 
         sso_domain : typing.Optional[str]
-            Email domain used to match users to this organization during SSO sign-in.
+            Email domain used to match users to this organization during SSO sign-in
 
         sso_org_id : typing.Optional[str]
-            WorkOS organization identifier linking this organization to its SAML/SSO configuration.
+            WorkOS organization identifier linking this organization to its SAML/SSO configuration
 
         idempotency_key : typing.Optional[str]
 
@@ -523,7 +523,7 @@ class RawOrganizationClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the organization.
+            Unique identifier of the organization
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -620,25 +620,25 @@ class RawOrganizationClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the organization to update.
+            Unique identifier of the organization to update
 
         name : str
             Human-readable name of the organization. Must be unique across the partner account.
 
         client_id : typing.Optional[str]
-            OIDC client ID issued by the identity provider.
+            OIDC client ID issued by the identity provider
 
         client_secret : typing.Optional[str]
             OIDC client secret issued by the identity provider. Write-only; never returned in responses.
 
         issuer : typing.Optional[str]
-            OIDC issuer URL for organizations using OpenID Connect single sign-on.
+            OIDC issuer URL for organizations using OpenID Connect single sign-on
 
         sso_domain : typing.Optional[str]
-            Email domain used to match users to this organization during SSO sign-in.
+            Email domain used to match users to this organization during SSO sign-in
 
         sso_org_id : typing.Optional[str]
-            WorkOS organization identifier linking this organization to its SAML/SSO configuration.
+            WorkOS organization identifier linking this organization to its SAML/SSO configuration
 
         idempotency_key : typing.Optional[str]
 
@@ -750,7 +750,7 @@ class RawOrganizationClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the organization.
+            Unique identifier of the organization
 
         idempotency_key : typing.Optional[str]
 
@@ -1001,7 +1001,7 @@ class AsyncRawOrganizationClient:
         Parameters
         ----------
         enabled : bool
-            Whether record logging is enabled for the organization.
+            Whether record logging is enabled for the organization
 
         delivery_connection_id : typing.Optional[str]
             Blobstorage connection that receives record logs after each model sync execution. Omit or send null to deliver nowhere; this field is replaced, not merged.
@@ -1205,19 +1205,19 @@ class AsyncRawOrganizationClient:
             Human-readable name of the organization. Must be unique across the partner account.
 
         client_id : typing.Optional[str]
-            OIDC client ID issued by the identity provider.
+            OIDC client ID issued by the identity provider
 
         client_secret : typing.Optional[str]
             OIDC client secret issued by the identity provider. Write-only; never returned in responses.
 
         issuer : typing.Optional[str]
-            OIDC issuer URL for organizations using OpenID Connect single sign-on.
+            OIDC issuer URL for organizations using OpenID Connect single sign-on
 
         sso_domain : typing.Optional[str]
-            Email domain used to match users to this organization during SSO sign-in.
+            Email domain used to match users to this organization during SSO sign-in
 
         sso_org_id : typing.Optional[str]
-            WorkOS organization identifier linking this organization to its SAML/SSO configuration.
+            WorkOS organization identifier linking this organization to its SAML/SSO configuration
 
         idempotency_key : typing.Optional[str]
 
@@ -1318,7 +1318,7 @@ class AsyncRawOrganizationClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the organization.
+            Unique identifier of the organization
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1415,25 +1415,25 @@ class AsyncRawOrganizationClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the organization to update.
+            Unique identifier of the organization to update
 
         name : str
             Human-readable name of the organization. Must be unique across the partner account.
 
         client_id : typing.Optional[str]
-            OIDC client ID issued by the identity provider.
+            OIDC client ID issued by the identity provider
 
         client_secret : typing.Optional[str]
             OIDC client secret issued by the identity provider. Write-only; never returned in responses.
 
         issuer : typing.Optional[str]
-            OIDC issuer URL for organizations using OpenID Connect single sign-on.
+            OIDC issuer URL for organizations using OpenID Connect single sign-on
 
         sso_domain : typing.Optional[str]
-            Email domain used to match users to this organization during SSO sign-in.
+            Email domain used to match users to this organization during SSO sign-in
 
         sso_org_id : typing.Optional[str]
-            WorkOS organization identifier linking this organization to its SAML/SSO configuration.
+            WorkOS organization identifier linking this organization to its SAML/SSO configuration
 
         idempotency_key : typing.Optional[str]
 
@@ -1545,7 +1545,7 @@ class AsyncRawOrganizationClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the organization.
+            Unique identifier of the organization
 
         idempotency_key : typing.Optional[str]
 

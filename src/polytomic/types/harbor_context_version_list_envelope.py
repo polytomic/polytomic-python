@@ -9,8 +9,15 @@ from .pagination_details import PaginationDetails
 
 
 class HarborContextVersionListEnvelope(UniversalBaseModel):
-    data: typing.Optional[typing.List[HarborContextVersionMetadataResponse]] = None
-    pagination: typing.Optional[PaginationDetails] = None
+    data: typing.Optional[typing.List[HarborContextVersionMetadataResponse]] = pydantic.Field(default=None)
+    """
+    Context versions on this page
+    """
+
+    pagination: typing.Optional[PaginationDetails] = pydantic.Field(default=None)
+    """
+    Pagination details for the next page
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

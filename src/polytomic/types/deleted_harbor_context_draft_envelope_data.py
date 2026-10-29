@@ -7,9 +7,13 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class DeletedHarborContextDraftEnvelopeData(UniversalBaseModel):
+    """
+    The discarded context draft
+    """
+
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the discarded draft.
+    Unique identifier of the discarded draft
     """
 
     if IS_PYDANTIC_V2:

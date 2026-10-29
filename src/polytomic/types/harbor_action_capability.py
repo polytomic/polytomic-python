@@ -9,15 +9,50 @@ from .schema_operation_idempotency import SchemaOperationIdempotency
 
 
 class HarborActionCapability(UniversalBaseModel):
-    description: typing.Optional[str] = None
-    effect: typing.Optional[str] = None
-    idempotency: typing.Optional[SchemaOperationIdempotency] = None
-    input_fields: typing.Optional[typing.List[HarborActionField]] = None
-    lookup_fields: typing.Optional[typing.List[HarborActionField]] = None
-    name: typing.Optional[str] = None
-    operation_id: typing.Optional[str] = None
-    output_fields: typing.Optional[typing.List[HarborActionField]] = None
-    schema_id: typing.Optional[str] = None
+    description: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Description of the operation
+    """
+
+    effect: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Whether the operation only reads records (read_only) or changes them (mutating)
+    """
+
+    idempotency: typing.Optional[SchemaOperationIdempotency] = pydantic.Field(default=None)
+    """
+    Provider deduplication guarantee for repeated executions; null when the operation has none and an uncertain outcome must not be retried
+    """
+
+    input_fields: typing.Optional[typing.List[HarborActionField]] = pydantic.Field(default=None)
+    """
+    Fields the operation accepts as input
+    """
+
+    lookup_fields: typing.Optional[typing.List[HarborActionField]] = pydantic.Field(default=None)
+    """
+    Fields that can identify the record to act on
+    """
+
+    name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Display name of the operation
+    """
+
+    operation_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Operation ID
+    """
+
+    output_fields: typing.Optional[typing.List[HarborActionField]] = pydantic.Field(default=None)
+    """
+    Fields the operation returns
+    """
+
+    schema_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Schema ID
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -17,22 +17,26 @@ class BulkSyncExecutionStatus(UniversalBaseModel):
         FieldMetadata(alias="nextExecutionTime"),
         pydantic.Field(
             alias="nextExecutionTime",
-            description="Next scheduled execution time, if the sync has a schedule configured.",
+            description="Next scheduled execution time, if the sync has a schedule configured",
         ),
     ] = None
     """
-    Next scheduled execution time, if the sync has a schedule configured.
+    Next scheduled execution time, if the sync has a schedule configured
     """
 
     schemas: typing.Optional[typing.List[BulkSyncSchemaExecutionStatus]] = pydantic.Field(default=None)
     """
-    Most recent execution status for each enabled schema in the sync.
+    Most recent execution status for each enabled schema in the sync
     """
 
-    status: typing.Optional[BulkExecutionStatus] = None
+    status: typing.Optional[BulkExecutionStatus] = pydantic.Field(default=None)
+    """
+    Sync execution status across all schemas
+    """
+
     sync_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the bulk sync.
+    Unique identifier of the bulk sync
     """
 
     if IS_PYDANTIC_V2:

@@ -7,7 +7,11 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class PolicyAction(UniversalBaseModel):
-    action: str
+    action: str = pydantic.Field()
+    """
+    Action the roles may perform: create, delete, edit, trigger, query, export, apply_policy, modify_policy, sync_to, sync_from, connect, manage_access, or publish
+    """
+
     role_ids: typing.Optional[typing.List[str]] = None
 
     if IS_PYDANTIC_V2:

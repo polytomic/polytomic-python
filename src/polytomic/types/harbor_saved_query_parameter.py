@@ -15,17 +15,17 @@ class HarborSavedQueryParameter(UniversalBaseModel):
 
     name: str = pydantic.Field()
     """
-    Template parameter name referenced as {{start_date}}.
+    Template parameter name referenced as {{start_date}}
     """
 
     required: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    When true, rejects explicit null during validation and execution and allows omission only when default_value is present.
+    When true, rejects explicit null during validation and execution and allows omission only when default_value is present
     """
 
     type: HarborSavedQueryParameterType = pydantic.Field()
     """
-    Scalar parameter type.
+    Scalar parameter type
     """
 
     if IS_PYDANTIC_V2:

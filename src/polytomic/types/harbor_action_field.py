@@ -10,17 +10,60 @@ from .util_field_type import UtilFieldType
 
 
 class HarborActionField(UniversalBaseModel):
-    definition: typing.Optional[TypesDefinition] = None
-    description: typing.Optional[str] = None
-    id: typing.Optional[str] = None
-    max_bytes: typing.Optional[int] = None
-    name: typing.Optional[str] = None
-    non_blank: typing.Optional[bool] = None
-    nullable: typing.Optional[bool] = None
-    pattern: typing.Optional[str] = None
-    required: typing.Optional[bool] = None
-    type: typing.Optional[UtilFieldType] = None
-    values: typing.Optional[typing.List[CompletionValue]] = None
+    definition: typing.Optional[TypesDefinition] = pydantic.Field(default=None)
+    """
+    Detailed type definition of the field
+    """
+
+    description: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Description of the field
+    """
+
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Field ID
+    """
+
+    max_bytes: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Maximum length of a string value in bytes
+    """
+
+    name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Display name of the field
+    """
+
+    non_blank: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether a string value must contain a non-whitespace character
+    """
+
+    nullable: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the field accepts null
+    """
+
+    pattern: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Regular expression a string value must match
+    """
+
+    required: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether input must include the field
+    """
+
+    type: typing.Optional[UtilFieldType] = pydantic.Field(default=None)
+    """
+    Type of the field
+    """
+
+    values: typing.Optional[typing.List[CompletionValue]] = pydantic.Field(default=None)
+    """
+    Known values for the field; not enforced on input
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -9,17 +9,17 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class User(UniversalBaseModel):
     email: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Email address used to sign in and receive notifications.
+    Email address used to sign in and receive notifications
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the user.
+    Unique identifier of the user
     """
 
     organization_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the organization the user belongs to.
+    Unique identifier of the organization the user belongs to
     """
 
     role: typing.Optional[str] = pydantic.Field(default=None)
@@ -29,7 +29,7 @@ class User(UniversalBaseModel):
 
     role_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    Identifiers of the permissions roles assigned to the user.
+    Identifiers of the permissions roles assigned to the user
     """
 
     if IS_PYDANTIC_V2:

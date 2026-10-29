@@ -8,7 +8,10 @@ from .bulk_sync_execution_logs import BulkSyncExecutionLogs
 
 
 class BulkSyncExecutionLogsEnvelope(UniversalBaseModel):
-    data: typing.Optional[BulkSyncExecutionLogs] = None
+    data: typing.Optional[BulkSyncExecutionLogs] = pydantic.Field(default=None)
+    """
+    Signed URLs for the execution's log files
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

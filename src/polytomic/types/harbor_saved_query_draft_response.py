@@ -11,12 +11,12 @@ from .harbor_saved_query_parameter import HarborSavedQueryParameter
 class HarborSavedQueryDraftResponse(UniversalBaseModel):
     change_note: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Optional draft change note.
+    Optional draft change note
     """
 
     created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the draft was created.
+    When the draft was created
     """
 
     created_by: typing.Optional[str] = pydantic.Field(default=None)
@@ -26,47 +26,47 @@ class HarborSavedQueryDraftResponse(UniversalBaseModel):
 
     created_by_type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Type of actor that created the draft.
+    Type of actor that created the draft
     """
 
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Draft business definition.
+    Draft business definition
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of this mutable draft candidate.
+    Unique identifier of this mutable draft candidate
     """
 
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Draft name.
+    Draft name
     """
 
     owner: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Draft owner label.
+    Draft owner label
     """
 
     parameters: typing.Optional[typing.List[HarborSavedQueryParameter]] = pydantic.Field(default=None)
     """
-    Draft typed parameter declarations.
+    Draft typed parameter declarations
     """
 
     saved_query_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Stable saved-query identifier.
+    Stable saved-query identifier
     """
 
     sql_template: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Draft SQL template.
+    Draft SQL template
     """
 
     updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the draft was last replaced.
+    When the draft was last replaced
     """
 
     updated_by: typing.Optional[str] = pydantic.Field(default=None)
@@ -76,12 +76,12 @@ class HarborSavedQueryDraftResponse(UniversalBaseModel):
 
     updated_by_type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Type of actor that last replaced the draft.
+    Type of actor that last replaced the draft
     """
 
     validation_values: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
     """
-    Author-supplied validation inputs.
+    Author-supplied validation inputs
     """
 
     if IS_PYDANTIC_V2:

@@ -14,40 +14,55 @@ class BulkSyncScheduleApi(UniversalBaseModel):
     day_of_month: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="dayOfMonth"),
-        pydantic.Field(alias="dayOfMonth", description="Day of the month (1-31) for monthly schedules."),
+        pydantic.Field(alias="dayOfMonth", description="Day of the month for custom and builder schedules"),
     ] = None
     """
-    Day of the month (1-31) for monthly schedules.
+    Day of the month for custom and builder schedules
     """
 
     day_of_week: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="dayOfWeek"),
-        pydantic.Field(alias="dayOfWeek", description="Day of the week for weekly schedules."),
+        pydantic.Field(
+            alias="dayOfWeek",
+            description="Day of the week, 0 (Sunday) to 6 (Saturday), for weekly schedules; a cron day-of-week field for custom and builder schedules",
+        ),
     ] = None
     """
-    Day of the week for weekly schedules.
+    Day of the week, 0 (Sunday) to 6 (Saturday), for weekly schedules; a cron day-of-week field for custom and builder schedules
     """
 
-    frequency: ScheduleFrequency
+    frequency: ScheduleFrequency = pydantic.Field()
+    """
+    How often the sync runs on this schedule: manual, continuous, hourly, daily, weekly, custom, or builder
+    """
+
     hour: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Hour of the day (0-23, in UTC) the schedule fires.
+    Hour of the day (0-23, in UTC) for daily, weekly, custom, and builder schedules
     """
 
     minute: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Minute of the hour (0-59) the schedule fires.
+    Minute of the hour (0-59) for hourly, daily, weekly, custom, and builder schedules
     """
 
     month: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Month of the year (1-12) for yearly schedules.
+    Month of the year for custom and builder schedules
     """
 
     selective_mode: typing_extensions.Annotated[
-        typing.Optional[BulkSelectiveMode], FieldMetadata(alias="selectiveMode"), pydantic.Field(alias="selectiveMode")
+        typing.Optional[BulkSelectiveMode],
+        FieldMetadata(alias="selectiveMode"),
+        pydantic.Field(
+            alias="selectiveMode",
+            description="Whether this schedule runs a full fetch, only incremental fields, or only non-incremental fields",
+        ),
     ] = None
+    """
+    Whether this schedule runs a full fetch, only incremental fields, or only non-incremental fields
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

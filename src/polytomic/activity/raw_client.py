@@ -22,6 +22,8 @@ from ..types.api_error import ApiError as types_api_error_ApiError
 from ..types.harbor_activity_event_envelope import HarborActivityEventEnvelope
 from ..types.harbor_activity_list_envelope import HarborActivityListEnvelope
 from ..types.harbor_activity_session_envelope import HarborActivitySessionEnvelope
+from ..types.harboractivity_event_type import HarboractivityEventType
+from ..types.harboractivity_outcome import HarboractivityOutcome
 from .types.activity_get_session_request_order import ActivityGetSessionRequestOrder
 from .types.activity_list_request_order import ActivityListRequestOrder
 from pydantic import ValidationError
@@ -40,8 +42,10 @@ class RawActivityClient:
         page_token: typing.Optional[str] = None,
         order: typing.Optional[ActivityListRequestOrder] = None,
         harbor_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        event_type: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        outcome: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        event_type: typing.Optional[
+            typing.Union[HarboractivityEventType, typing.Sequence[HarboractivityEventType]]
+        ] = None,
+        outcome: typing.Optional[typing.Union[HarboractivityOutcome, typing.Sequence[HarboractivityOutcome]]] = None,
         operation_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         session_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         actor_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
@@ -78,7 +82,7 @@ class RawActivityClient:
         Parameters
         ----------
         start_time : dt.datetime
-            Inclusive start of the event recorded-time range.
+            Inclusive start of the event recorded-time range
 
         end_time : dt.datetime
             Exclusive end of the event recorded-time range. The range can span at most 90 days.
@@ -95,10 +99,10 @@ class RawActivityClient:
         harbor_id : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Return events for these Harbors. Repeat the parameter to filter by multiple IDs.
 
-        event_type : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+        event_type : typing.Optional[typing.Union[HarboractivityEventType, typing.Sequence[HarboractivityEventType]]]
             Return events with these event types. Repeat the parameter to filter by multiple types.
 
-        outcome : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+        outcome : typing.Optional[typing.Union[HarboractivityOutcome, typing.Sequence[HarboractivityOutcome]]]
             Return events with these outcomes. Repeat the parameter to filter by multiple outcomes.
 
         operation_id : typing.Optional[typing.Union[str, typing.Sequence[str]]]
@@ -258,7 +262,7 @@ class RawActivityClient:
         Parameters
         ----------
         session_id : str
-            Harbor Activity session ID.
+            Harbor Activity session ID
 
         limit : typing.Optional[int]
             Maximum number of events to return. Defaults to 50 and cannot exceed 100.
@@ -397,7 +401,7 @@ class RawActivityClient:
         Parameters
         ----------
         event_id : str
-            Activity event ID.
+            Activity event ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -482,8 +486,10 @@ class AsyncRawActivityClient:
         page_token: typing.Optional[str] = None,
         order: typing.Optional[ActivityListRequestOrder] = None,
         harbor_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        event_type: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        outcome: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        event_type: typing.Optional[
+            typing.Union[HarboractivityEventType, typing.Sequence[HarboractivityEventType]]
+        ] = None,
+        outcome: typing.Optional[typing.Union[HarboractivityOutcome, typing.Sequence[HarboractivityOutcome]]] = None,
         operation_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         session_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         actor_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
@@ -520,7 +526,7 @@ class AsyncRawActivityClient:
         Parameters
         ----------
         start_time : dt.datetime
-            Inclusive start of the event recorded-time range.
+            Inclusive start of the event recorded-time range
 
         end_time : dt.datetime
             Exclusive end of the event recorded-time range. The range can span at most 90 days.
@@ -537,10 +543,10 @@ class AsyncRawActivityClient:
         harbor_id : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Return events for these Harbors. Repeat the parameter to filter by multiple IDs.
 
-        event_type : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+        event_type : typing.Optional[typing.Union[HarboractivityEventType, typing.Sequence[HarboractivityEventType]]]
             Return events with these event types. Repeat the parameter to filter by multiple types.
 
-        outcome : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+        outcome : typing.Optional[typing.Union[HarboractivityOutcome, typing.Sequence[HarboractivityOutcome]]]
             Return events with these outcomes. Repeat the parameter to filter by multiple outcomes.
 
         operation_id : typing.Optional[typing.Union[str, typing.Sequence[str]]]
@@ -700,7 +706,7 @@ class AsyncRawActivityClient:
         Parameters
         ----------
         session_id : str
-            Harbor Activity session ID.
+            Harbor Activity session ID
 
         limit : typing.Optional[int]
             Maximum number of events to return. Defaults to 50 and cannot exceed 100.
@@ -839,7 +845,7 @@ class AsyncRawActivityClient:
         Parameters
         ----------
         event_id : str
-            Activity event ID.
+            Activity event ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

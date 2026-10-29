@@ -112,6 +112,7 @@ class RawPoliciesClient:
         name : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policy_actions : typing.Optional[typing.Sequence[PolicyAction]]
 
@@ -221,6 +222,7 @@ class RawPoliciesClient:
         Parameters
         ----------
         id : str
+            Policy ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -302,10 +304,12 @@ class RawPoliciesClient:
         Parameters
         ----------
         id : str
+            Policy ID
 
         name : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policy_actions : typing.Optional[typing.Sequence[PolicyAction]]
 
@@ -419,6 +423,7 @@ class RawPoliciesClient:
         Parameters
         ----------
         id : str
+            Policy ID
 
         idempotency_key : typing.Optional[str]
 
@@ -574,6 +579,7 @@ class AsyncRawPoliciesClient:
         name : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policy_actions : typing.Optional[typing.Sequence[PolicyAction]]
 
@@ -683,6 +689,7 @@ class AsyncRawPoliciesClient:
         Parameters
         ----------
         id : str
+            Policy ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -764,10 +771,12 @@ class AsyncRawPoliciesClient:
         Parameters
         ----------
         id : str
+            Policy ID
 
         name : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policy_actions : typing.Optional[typing.Sequence[PolicyAction]]
 
@@ -881,6 +890,7 @@ class AsyncRawPoliciesClient:
         Parameters
         ----------
         id : str
+            Policy ID
 
         idempotency_key : typing.Optional[str]
 

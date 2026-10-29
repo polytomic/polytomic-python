@@ -55,7 +55,7 @@ class WebhooksClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.webhooks.list()
@@ -89,6 +89,7 @@ class WebhooksClient:
         secret : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         idempotency_key : typing.Optional[str]
 
@@ -105,7 +106,7 @@ class WebhooksClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.webhooks.create(
@@ -136,6 +137,7 @@ class WebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -150,7 +152,7 @@ class WebhooksClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.webhooks.get(
@@ -183,12 +185,14 @@ class WebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         endpoint : str
 
         secret : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         idempotency_key : typing.Optional[str]
 
@@ -205,7 +209,7 @@ class WebhooksClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.webhooks.update(
@@ -248,6 +252,7 @@ class WebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         idempotency_key : typing.Optional[str]
 
@@ -263,7 +268,7 @@ class WebhooksClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.webhooks.delete(
@@ -296,11 +301,13 @@ class WebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         success : typing.Optional[bool]
             Filter by delivery result.
 
         event_id : typing.Optional[str]
+            Return only attempts to deliver this event.
 
         start : typing.Optional[dt.datetime]
             Include attempts at or after this time.
@@ -309,7 +316,7 @@ class WebhooksClient:
             Include attempts before this time.
 
         page_token : typing.Optional[str]
-            Token from the previous page.
+            Token from the previous page
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -326,7 +333,7 @@ class WebhooksClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.webhooks.list_deliveries(
@@ -378,6 +385,7 @@ class WebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         idempotency_key : typing.Optional[str]
 
@@ -394,7 +402,7 @@ class WebhooksClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.webhooks.disable(
@@ -427,6 +435,7 @@ class WebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         idempotency_key : typing.Optional[str]
 
@@ -443,7 +452,7 @@ class WebhooksClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.webhooks.enable(
@@ -497,7 +506,7 @@ class AsyncWebhooksClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -537,6 +546,7 @@ class AsyncWebhooksClient:
         secret : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         idempotency_key : typing.Optional[str]
 
@@ -555,7 +565,7 @@ class AsyncWebhooksClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -592,6 +602,7 @@ class AsyncWebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -608,7 +619,7 @@ class AsyncWebhooksClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -647,12 +658,14 @@ class AsyncWebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         endpoint : str
 
         secret : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         idempotency_key : typing.Optional[str]
 
@@ -671,7 +684,7 @@ class AsyncWebhooksClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -720,6 +733,7 @@ class AsyncWebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         idempotency_key : typing.Optional[str]
 
@@ -737,7 +751,7 @@ class AsyncWebhooksClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -776,11 +790,13 @@ class AsyncWebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         success : typing.Optional[bool]
             Filter by delivery result.
 
         event_id : typing.Optional[str]
+            Return only attempts to deliver this event.
 
         start : typing.Optional[dt.datetime]
             Include attempts at or after this time.
@@ -789,7 +805,7 @@ class AsyncWebhooksClient:
             Include attempts before this time.
 
         page_token : typing.Optional[str]
-            Token from the previous page.
+            Token from the previous page
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -807,7 +823,7 @@ class AsyncWebhooksClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -865,6 +881,7 @@ class AsyncWebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         idempotency_key : typing.Optional[str]
 
@@ -883,7 +900,7 @@ class AsyncWebhooksClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -922,6 +939,7 @@ class AsyncWebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         idempotency_key : typing.Optional[str]
 
@@ -940,7 +958,7 @@ class AsyncWebhooksClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

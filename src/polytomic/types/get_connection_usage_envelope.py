@@ -8,7 +8,10 @@ from .connection_usage_response import ConnectionUsageResponse
 
 
 class GetConnectionUsageEnvelope(UniversalBaseModel):
-    data: typing.Optional[ConnectionUsageResponse] = None
+    data: typing.Optional[ConnectionUsageResponse] = pydantic.Field(default=None)
+    """
+    API usage for the connection
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

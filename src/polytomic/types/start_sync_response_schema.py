@@ -9,13 +9,20 @@ from .util_execution_status import UtilExecutionStatus
 
 
 class StartSyncResponseSchema(UniversalBaseModel):
-    created_at: typing.Optional[dt.datetime] = None
+    created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the execution was created
+    """
+
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Execution ID
     """
 
-    status: typing.Optional[UtilExecutionStatus] = None
+    status: typing.Optional[UtilExecutionStatus] = pydantic.Field(default=None)
+    """
+    Status of the new execution
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -11,12 +11,12 @@ from .operation_search_rate_limit_reason import OperationSearchRateLimitReason
 class OperationSearchRateLimit(UniversalBaseModel):
     reason: OperationSearchRateLimitReason = pydantic.Field()
     """
-    The exhausted question budget.
+    The exhausted question budget
     """
 
     reset_at: dt.datetime = pydantic.Field()
     """
-    UTC time when this exhausted budget resets.
+    UTC time when this exhausted budget resets
     """
 
     if IS_PYDANTIC_V2:

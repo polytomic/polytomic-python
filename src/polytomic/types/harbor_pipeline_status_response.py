@@ -14,27 +14,27 @@ class HarborPipelineStatusResponse(UniversalBaseModel):
         default=None
     )
     """
-    Dataset refresh evidence keyed by the effective destination name visible to Harbor queries.
+    Dataset refresh evidence keyed by the effective destination name visible to Harbor queries
     """
 
     id: str = pydantic.Field()
     """
-    Unique identifier of the Polytomic pipeline.
+    Unique identifier of the Polytomic pipeline
     """
 
     refresh_enabled: bool = pydantic.Field()
     """
-    Whether this pipeline is enabled.
+    Whether this pipeline is enabled
     """
 
     schedules: typing.List[HarborStatusScheduleResponse] = pydantic.Field()
     """
-    Exact Polytomic schedules that can select datasets in this pipeline.
+    Exact Polytomic schedules that can select datasets in this pipeline
     """
 
     type: HarborPipelineStatusResponseType = pydantic.Field()
     """
-    Type of Polytomic pipeline.
+    Type of Polytomic pipeline
     """
 
     if IS_PYDANTIC_V2:

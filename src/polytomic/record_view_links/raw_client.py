@@ -50,20 +50,22 @@ class RawRecordViewLinksClient:
         Parameters
         ----------
         connection_id : str
-            Connection containing the record.
+            Connection containing the record
 
         lookup_key_field : str
             The schema lookup-key field used to identify the record. V1 only accepts the schema's single effective primary key.
 
         lookup_key_value : str
-            The lookup-key value for the record.
+            The lookup-key value for the record
 
         schema_id : str
-            Schema containing the record.
+            Schema containing the record
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         expires_at : typing.Optional[dt.datetime]
             Optional expiry timestamp. Defaults to 72 hours and cannot exceed 7 days.
@@ -72,7 +74,7 @@ class RawRecordViewLinksClient:
             Optional field IDs to include. If omitted, all eligible readable fields are included.
 
         source : typing.Optional[str]
-            Optional creator/source label.
+            Optional creator/source label
 
         idempotency_key : typing.Optional[str]
 
@@ -213,14 +215,16 @@ class RawRecordViewLinksClient:
         Parameters
         ----------
         connection_id : str
-            Connection to check for record-view link support.
+            Connection to check for record-view link support
 
         schema_id : str
-            Schema to check for record-view link support.
+            Schema to check for record-view link support
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -340,20 +344,22 @@ class AsyncRawRecordViewLinksClient:
         Parameters
         ----------
         connection_id : str
-            Connection containing the record.
+            Connection containing the record
 
         lookup_key_field : str
             The schema lookup-key field used to identify the record. V1 only accepts the schema's single effective primary key.
 
         lookup_key_value : str
-            The lookup-key value for the record.
+            The lookup-key value for the record
 
         schema_id : str
-            Schema containing the record.
+            Schema containing the record
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         expires_at : typing.Optional[dt.datetime]
             Optional expiry timestamp. Defaults to 72 hours and cannot exceed 7 days.
@@ -362,7 +368,7 @@ class AsyncRawRecordViewLinksClient:
             Optional field IDs to include. If omitted, all eligible readable fields are included.
 
         source : typing.Optional[str]
-            Optional creator/source label.
+            Optional creator/source label
 
         idempotency_key : typing.Optional[str]
 
@@ -503,14 +509,16 @@ class AsyncRawRecordViewLinksClient:
         Parameters
         ----------
         connection_id : str
-            Connection to check for record-view link support.
+            Connection to check for record-view link support
 
         schema_id : str
-            Schema to check for record-view link support.
+            Schema to check for record-view link support
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

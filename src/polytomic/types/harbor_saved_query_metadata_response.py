@@ -10,47 +10,47 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class HarborSavedQueryMetadataResponse(UniversalBaseModel):
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Business definition and usage notes.
+    Business definition and usage notes
     """
 
     expected_columns: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    Expected ordered result-column names.
+    Expected ordered result-column names
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Stable saved-query identifier.
+    Stable saved-query identifier
     """
 
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Human-readable saved-query name.
+    Human-readable saved-query name
     """
 
     owner: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Human-readable owner label.
+    Human-readable owner label
     """
 
     published_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When this version was published.
+    When this version was published
     """
 
     revision_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Immutable identifier of this exact published definition.
+    Immutable identifier of this exact published definition
     """
 
     updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When this version's draft was last updated before publication.
+    When this version's draft was last updated before publication
     """
 
     version: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Current published version number.
+    Current published version number
     """
 
     if IS_PYDANTIC_V2:

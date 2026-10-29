@@ -35,7 +35,7 @@ class RawErrorHandlingClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the model sync.
+            Unique identifier of the model sync
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -123,7 +123,7 @@ class RawErrorHandlingClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the model sync.
+            Unique identifier of the model sync
 
         auto_retry_record_errors : typing.Optional[bool]
             Whether records that fail are automatically retried on the next run. Omit to leave unchanged.
@@ -244,7 +244,7 @@ class AsyncRawErrorHandlingClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the model sync.
+            Unique identifier of the model sync
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -332,7 +332,7 @@ class AsyncRawErrorHandlingClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the model sync.
+            Unique identifier of the model sync
 
         auto_retry_record_errors : typing.Optional[bool]
             Whether records that fail are automatically retried on the next run. Omit to leave unchanged.

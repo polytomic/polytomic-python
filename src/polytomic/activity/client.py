@@ -8,6 +8,8 @@ from ..core.request_options import RequestOptions
 from ..types.harbor_activity_event_envelope import HarborActivityEventEnvelope
 from ..types.harbor_activity_list_envelope import HarborActivityListEnvelope
 from ..types.harbor_activity_session_envelope import HarborActivitySessionEnvelope
+from ..types.harboractivity_event_type import HarboractivityEventType
+from ..types.harboractivity_outcome import HarboractivityOutcome
 from .raw_client import AsyncRawActivityClient, RawActivityClient
 from .types.activity_get_session_request_order import ActivityGetSessionRequestOrder
 from .types.activity_list_request_order import ActivityListRequestOrder
@@ -37,8 +39,10 @@ class ActivityClient:
         page_token: typing.Optional[str] = None,
         order: typing.Optional[ActivityListRequestOrder] = None,
         harbor_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        event_type: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        outcome: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        event_type: typing.Optional[
+            typing.Union[HarboractivityEventType, typing.Sequence[HarboractivityEventType]]
+        ] = None,
+        outcome: typing.Optional[typing.Union[HarboractivityOutcome, typing.Sequence[HarboractivityOutcome]]] = None,
         operation_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         session_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         actor_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
@@ -75,7 +79,7 @@ class ActivityClient:
         Parameters
         ----------
         start_time : dt.datetime
-            Inclusive start of the event recorded-time range.
+            Inclusive start of the event recorded-time range
 
         end_time : dt.datetime
             Exclusive end of the event recorded-time range. The range can span at most 90 days.
@@ -92,10 +96,10 @@ class ActivityClient:
         harbor_id : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Return events for these Harbors. Repeat the parameter to filter by multiple IDs.
 
-        event_type : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+        event_type : typing.Optional[typing.Union[HarboractivityEventType, typing.Sequence[HarboractivityEventType]]]
             Return events with these event types. Repeat the parameter to filter by multiple types.
 
-        outcome : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+        outcome : typing.Optional[typing.Union[HarboractivityOutcome, typing.Sequence[HarboractivityOutcome]]]
             Return events with these outcomes. Repeat the parameter to filter by multiple outcomes.
 
         operation_id : typing.Optional[typing.Union[str, typing.Sequence[str]]]
@@ -128,7 +132,7 @@ class ActivityClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.activity.list(
@@ -142,8 +146,8 @@ class ActivityClient:
             page_token="page_token",
             order="asc",
             harbor_id=["248df4b7-aa70-47b8-a036-33ac447e668d"],
-            event_type=["event_type"],
-            outcome=["outcome"],
+            event_type=["action.looked_up"],
+            outcome=["succeeded"],
             operation_id=["248df4b7-aa70-47b8-a036-33ac447e668d"],
             session_id=["248df4b7-aa70-47b8-a036-33ac447e668d"],
             actor_id=["248df4b7-aa70-47b8-a036-33ac447e668d"],
@@ -205,7 +209,7 @@ class ActivityClient:
         Parameters
         ----------
         session_id : str
-            Harbor Activity session ID.
+            Harbor Activity session ID
 
         limit : typing.Optional[int]
             Maximum number of events to return. Defaults to 50 and cannot exceed 100.
@@ -229,7 +233,7 @@ class ActivityClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.activity.get_session(
@@ -265,7 +269,7 @@ class ActivityClient:
         Parameters
         ----------
         event_id : str
-            Activity event ID.
+            Activity event ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -280,7 +284,7 @@ class ActivityClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.activity.get(
@@ -315,8 +319,10 @@ class AsyncActivityClient:
         page_token: typing.Optional[str] = None,
         order: typing.Optional[ActivityListRequestOrder] = None,
         harbor_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        event_type: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
-        outcome: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
+        event_type: typing.Optional[
+            typing.Union[HarboractivityEventType, typing.Sequence[HarboractivityEventType]]
+        ] = None,
+        outcome: typing.Optional[typing.Union[HarboractivityOutcome, typing.Sequence[HarboractivityOutcome]]] = None,
         operation_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         session_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
         actor_id: typing.Optional[typing.Union[str, typing.Sequence[str]]] = None,
@@ -353,7 +359,7 @@ class AsyncActivityClient:
         Parameters
         ----------
         start_time : dt.datetime
-            Inclusive start of the event recorded-time range.
+            Inclusive start of the event recorded-time range
 
         end_time : dt.datetime
             Exclusive end of the event recorded-time range. The range can span at most 90 days.
@@ -370,10 +376,10 @@ class AsyncActivityClient:
         harbor_id : typing.Optional[typing.Union[str, typing.Sequence[str]]]
             Return events for these Harbors. Repeat the parameter to filter by multiple IDs.
 
-        event_type : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+        event_type : typing.Optional[typing.Union[HarboractivityEventType, typing.Sequence[HarboractivityEventType]]]
             Return events with these event types. Repeat the parameter to filter by multiple types.
 
-        outcome : typing.Optional[typing.Union[str, typing.Sequence[str]]]
+        outcome : typing.Optional[typing.Union[HarboractivityOutcome, typing.Sequence[HarboractivityOutcome]]]
             Return events with these outcomes. Repeat the parameter to filter by multiple outcomes.
 
         operation_id : typing.Optional[typing.Union[str, typing.Sequence[str]]]
@@ -407,7 +413,7 @@ class AsyncActivityClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -424,8 +430,8 @@ class AsyncActivityClient:
                 page_token="page_token",
                 order="asc",
                 harbor_id=["248df4b7-aa70-47b8-a036-33ac447e668d"],
-                event_type=["event_type"],
-                outcome=["outcome"],
+                event_type=["action.looked_up"],
+                outcome=["succeeded"],
                 operation_id=["248df4b7-aa70-47b8-a036-33ac447e668d"],
                 session_id=["248df4b7-aa70-47b8-a036-33ac447e668d"],
                 actor_id=["248df4b7-aa70-47b8-a036-33ac447e668d"],
@@ -490,7 +496,7 @@ class AsyncActivityClient:
         Parameters
         ----------
         session_id : str
-            Harbor Activity session ID.
+            Harbor Activity session ID
 
         limit : typing.Optional[int]
             Maximum number of events to return. Defaults to 50 and cannot exceed 100.
@@ -516,7 +522,7 @@ class AsyncActivityClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -558,7 +564,7 @@ class AsyncActivityClient:
         Parameters
         ----------
         event_id : str
-            Activity event ID.
+            Activity event ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -575,7 +581,7 @@ class AsyncActivityClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

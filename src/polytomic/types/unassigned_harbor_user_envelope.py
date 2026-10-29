@@ -8,7 +8,10 @@ from .unassigned_harbor_user_envelope_data import UnassignedHarborUserEnvelopeDa
 
 
 class UnassignedHarborUserEnvelope(UniversalBaseModel):
-    data: typing.Optional[UnassignedHarborUserEnvelopeData] = None
+    data: typing.Optional[UnassignedHarborUserEnvelopeData] = pydantic.Field(default=None)
+    """
+    The unassigned user
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

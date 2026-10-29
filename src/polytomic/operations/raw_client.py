@@ -78,13 +78,13 @@ class RawOperationsClient:
         Parameters
         ----------
         queries : typing.Sequence[str]
-            One to three plain-language tasks to find API operations for.
+            One to three plain-language tasks to find API operations for
 
         limit : typing.Optional[int]
-            Maximum operations per task, from 1 to 10; defaults to 5.
+            Maximum operations per task, from 1 to 10; defaults to 5
 
         operation_ids : typing.Optional[typing.Sequence[str]]
-            Optional nonempty list of unique stable operation IDs to rank; omitted to rank the full catalog.
+            Optional nonempty list of unique stable operation IDs to rank; omitted to rank the full catalog
 
         idempotency_key : typing.Optional[str]
 
@@ -306,13 +306,13 @@ class AsyncRawOperationsClient:
         Parameters
         ----------
         queries : typing.Sequence[str]
-            One to three plain-language tasks to find API operations for.
+            One to three plain-language tasks to find API operations for
 
         limit : typing.Optional[int]
-            Maximum operations per task, from 1 to 10; defaults to 5.
+            Maximum operations per task, from 1 to 10; defaults to 5
 
         operation_ids : typing.Optional[typing.Sequence[str]]
-            Optional nonempty list of unique stable operation IDs to rank; omitted to rank the full catalog.
+            Optional nonempty list of unique stable operation IDs to rank; omitted to rank the full catalog
 
         idempotency_key : typing.Optional[str]
 

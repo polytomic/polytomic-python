@@ -21,11 +21,31 @@ from .target_filters import TargetFilters
 
 
 class ModelSyncV5Response(UniversalBaseModel):
-    active: typing.Optional[bool] = None
-    created_at: typing.Optional[dt.datetime] = None
-    created_by: typing.Optional[OutputActor] = None
-    encryption_passphrase: typing.Optional[str] = None
-    fields: typing.Optional[typing.List[SyncField]] = None
+    active: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the sync is enabled and scheduled
+    """
+
+    created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the sync was created
+    """
+
+    created_by: typing.Optional[OutputActor] = pydantic.Field(default=None)
+    """
+    Actor that created the sync
+    """
+
+    encryption_passphrase: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Passphrase for encrypting the sync data, masked
+    """
+
+    fields: typing.Optional[typing.List[SyncField]] = pydantic.Field(default=None)
+    """
+    Fields synced from source to destination
+    """
+
     filter_logic: typing.Optional[str] = pydantic.Field(default=None)
     """
     Deprecated. Use 'model_filters.logic'.
@@ -36,10 +56,14 @@ class ModelSyncV5Response(UniversalBaseModel):
     Deprecated. Use 'model_filters.conditions' and 'target_filters.conditions'. Reports the same filters, with the two kinds interleaved and told apart by 'field_type'.
     """
 
-    id: typing.Optional[str] = None
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Model sync ID
+    """
+
     identities: typing.Optional[ModelSyncIdentities] = pydantic.Field(default=None)
     """
-    Identity mappings for the sync and the strategy combining them.
+    Identity mappings for the sync and the strategy combining them
     """
 
     identity: typing.Optional[Identity] = pydantic.Field(default=None)
@@ -47,31 +71,90 @@ class ModelSyncV5Response(UniversalBaseModel):
     Deprecated. Use 'identities'. Reports the first identity mapping only.
     """
 
-    mode: typing.Optional[ModelsyncSyncTargetMode] = None
-    model_filters: typing.Optional[ModelFilters] = None
-    model_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    mode: typing.Optional[ModelsyncSyncTargetMode] = pydantic.Field(default=None)
     """
-    Model IDs used in the sync.
+    How source records are written to the target
     """
 
-    name: typing.Optional[str] = None
-    only_enrich_updates: typing.Optional[bool] = None
-    organization_id: typing.Optional[str] = None
-    override_fields: typing.Optional[typing.List[OverrideField]] = None
-    overrides: typing.Optional[typing.List[Override]] = None
-    policies: typing.Optional[typing.List[str]] = None
+    model_filters: typing.Optional[ModelFilters] = pydantic.Field(default=None)
+    """
+    Filters narrowing the records read from the source
+    """
+
+    model_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Model IDs used in the sync
+    """
+
+    name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the model sync
+    """
+
+    only_enrich_updates: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether only changes to the base models cause a record to sync, rather than changes to enrichment models
+    """
+
+    organization_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ID of the organization the sync belongs to
+    """
+
+    override_fields: typing.Optional[typing.List[OverrideField]] = pydantic.Field(default=None)
+    """
+    Target fields which are set to a fixed value for every record
+    """
+
+    overrides: typing.Optional[typing.List[Override]] = pydantic.Field(default=None)
+    """
+    Conditional value replacement for fields
+    """
+
+    policies: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Permissions policy IDs applied to the sync
+    """
+
     problems: typing.Optional[typing.List[ModelSyncProblem]] = pydantic.Field(default=None)
     """
     Parts of this configuration which could not be resolved when it was read. The configuration is reported unchanged, references included, so it can be corrected and written back; this property is ignored on input.
     """
 
-    schedule: typing.Optional[Schedule] = None
-    skip_initial_backfill: typing.Optional[bool] = None
-    sync_all_records: typing.Optional[bool] = None
-    target: typing.Optional[ModelSyncV5Target] = None
-    target_filters: typing.Optional[TargetFilters] = None
-    updated_at: typing.Optional[dt.datetime] = None
-    updated_by: typing.Optional[OutputActor] = None
+    schedule: typing.Optional[Schedule] = pydantic.Field(default=None)
+    """
+    Sync schedule. Schedule times are interpreted in UTC.
+    """
+
+    skip_initial_backfill: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the initial backfill of records is skipped, so only records seen after the sync is enabled are synced
+    """
+
+    sync_all_records: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether to sync all records from the source, regardless of whether they have changed since the previous execution
+    """
+
+    target: typing.Optional[ModelSyncV5Target] = pydantic.Field(default=None)
+    """
+    Sync destination configuration
+    """
+
+    target_filters: typing.Optional[TargetFilters] = pydantic.Field(default=None)
+    """
+    Filters narrowing the records written to the destination
+    """
+
+    updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the sync was last updated
+    """
+
+    updated_by: typing.Optional[OutputActor] = pydantic.Field(default=None)
+    """
+    Actor that most recently updated the sync
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

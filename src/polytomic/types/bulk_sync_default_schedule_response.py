@@ -12,47 +12,58 @@ from .schedule_frequency import ScheduleFrequency
 class BulkSyncDefaultScheduleResponse(UniversalBaseModel):
     created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Timestamp the schedule was created.
+    Timestamp the schedule was created
     """
 
-    created_by: typing.Optional[OutputActor] = None
+    created_by: typing.Optional[OutputActor] = pydantic.Field(default=None)
+    """
+    Actor that created the schedule
+    """
+
     day_of_month: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Day of the month (1-31) for monthly schedules.
+    Day of the month for custom and builder schedules
     """
 
     day_of_week: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Day of the week for weekly schedules.
+    Day of the week, 0 (Sunday) to 6 (Saturday), for weekly schedules; a cron day-of-week field for custom and builder schedules
     """
 
-    frequency: ScheduleFrequency
+    frequency: ScheduleFrequency = pydantic.Field()
+    """
+    How often the sync runs on this schedule: manual, continuous, hourly, daily, weekly, custom, or builder
+    """
+
     hour: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Hour of the day (0-23, in UTC) the schedule fires.
+    Hour of the day (0-23, in UTC) for daily, weekly, custom, and builder schedules
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the schedule.
+    Unique identifier of the schedule
     """
 
     minute: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Minute of the hour (0-59) the schedule fires.
+    Minute of the hour (0-59) for hourly, daily, weekly, custom, and builder schedules
     """
 
     month: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Month of the year (1-12) for yearly schedules.
+    Month of the year for custom and builder schedules
     """
 
     updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Timestamp the schedule was last updated.
+    Timestamp the schedule was last updated
     """
 
-    updated_by: typing.Optional[OutputActor] = None
+    updated_by: typing.Optional[OutputActor] = pydantic.Field(default=None)
+    """
+    Actor that most recently updated the schedule
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

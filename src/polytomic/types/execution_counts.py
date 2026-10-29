@@ -7,13 +7,40 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class ExecutionCounts(UniversalBaseModel):
-    delete: typing.Optional[int] = None
-    error: typing.Optional[int] = None
-    insert: typing.Optional[int] = None
-    total: typing.Optional[int] = None
-    update: typing.Optional[int] = None
-    upserts: typing.Optional[int] = None
-    warnings: typing.Optional[int] = None
+    delete: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Records deleted
+    """
+
+    error: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Records that failed with an error
+    """
+
+    insert: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Records inserted
+    """
+
+    total: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Records the execution processed
+    """
+
+    update: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Records updated
+    """
+
+    upserts: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Records upserted
+    """
+
+    warnings: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Warnings raised during the execution
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -8,8 +8,15 @@ from .time_duration import TimeDuration
 
 
 class SchemaOperationIdempotency(UniversalBaseModel):
-    retention_ns: typing.Optional[TimeDuration] = None
-    scope: typing.Optional[str] = None
+    retention_ns: typing.Optional[TimeDuration] = pydantic.Field(default=None)
+    """
+    Deduplication window in nanoseconds
+    """
+
+    scope: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Where idempotency keys must be unique
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

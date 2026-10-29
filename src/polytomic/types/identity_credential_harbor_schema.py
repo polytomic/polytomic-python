@@ -14,12 +14,12 @@ class IdentityCredentialHarborSchema(UniversalBaseModel):
 
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Organization-provided summary of the Harbor.
+    Organization-provided summary of the Harbor
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Immutable Harbor ID.
+    Immutable Harbor ID
     """
 
     mcp_server_url: typing.Optional[str] = pydantic.Field(default=None)
@@ -29,7 +29,7 @@ class IdentityCredentialHarborSchema(UniversalBaseModel):
 
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Current Harbor display name.
+    Current Harbor display name
     """
 
     if IS_PYDANTIC_V2:

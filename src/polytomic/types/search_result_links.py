@@ -7,12 +7,35 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class SearchResultLinks(UniversalBaseModel):
-    bulk_sync: typing.Optional[str] = None
-    connection: typing.Optional[str] = None
-    model: typing.Optional[str] = None
-    model_sync: typing.Optional[str] = None
-    source_connection: typing.Optional[str] = None
-    target_connection: typing.Optional[str] = None
+    bulk_sync: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    API path of the bulk sync
+    """
+
+    connection: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    API path of the connection
+    """
+
+    model: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    API path of the model
+    """
+
+    model_sync: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    API path of the model sync
+    """
+
+    source_connection: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    API path of the source connection
+    """
+
+    target_connection: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    API path of the target connection
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -7,8 +7,19 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class CloseHarborSessionEnvelopeData(UniversalBaseModel):
-    session_id: typing.Optional[str] = None
-    status: typing.Optional[str] = None
+    """
+    The closed session
+    """
+
+    session_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Harbor session ID
+    """
+
+    status: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Session status after the request
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -28,10 +28,14 @@ class TargetResponse(UniversalBaseModel):
 
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Human-readable name of the target object.
+    Human-readable name of the target object
     """
 
-    properties: typing.Optional[SyncDestinationProperties] = None
+    properties: typing.Optional[SyncDestinationProperties] = pydantic.Field(default=None)
+    """
+    Capability flags describing how the target behaves; controls which sync options are valid for this target
+    """
+
     refreshed_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
     Timestamp the target's cached schema was last refreshed. Zero for targets that do not have a cached schema (including not-yet-created targets).

@@ -9,16 +9,24 @@ from .supported_bulk_mode import SupportedBulkMode
 
 
 class BulkSyncDest(UniversalBaseModel):
-    configuration: typing.Optional[typing.Dict[str, typing.Any]] = None
-    modes: typing.Optional[typing.List[SupportedBulkMode]] = None
+    configuration: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
+    """
+    Destination configuration options this connection accepts, keyed by option name
+    """
+
+    modes: typing.Optional[typing.List[SupportedBulkMode]] = pydantic.Field(default=None)
+    """
+    Bulk sync modes this destination supports
+    """
+
     supported_resync_modes: typing.Optional[typing.List[BulkResyncMode]] = pydantic.Field(default=None)
     """
-    Resync modes supported by this destination (refetch, resync, rebuild).
+    Resync modes supported by this destination (refetch, resync, rebuild)
     """
 
     supports_history_mode: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if this destination can maintain a companion history table per schema (history_enabled) in replicate mode.
+    True if this destination can maintain a companion history table per schema (history_enabled) in replicate mode
     """
 
     if IS_PYDANTIC_V2:

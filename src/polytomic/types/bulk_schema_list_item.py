@@ -25,22 +25,22 @@ class BulkSchemaListItem(UniversalBaseModel):
 
     enabled: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether this schema is included in sync runs.
+    Whether this schema is included in sync runs
     """
 
     history_enabled: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether a companion history table is maintained beside this schema's output, recording every version observed on successive runs.
+    Whether a companion history table is maintained beside this schema's output, recording every version observed on successive runs
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Source-side schema identifier (e.g. object name for SaaS sources, schema.table for databases).
+    Source-side schema identifier (e.g. object name for SaaS sources, schema.table for databases)
     """
 
     output_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Effective name of the object written to the destination after any configured naming rules are applied.
+    Effective name of the object written to the destination after any configured naming rules are applied
     """
 
     partition_key: typing.Optional[str] = pydantic.Field(default=None)

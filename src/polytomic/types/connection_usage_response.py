@@ -15,11 +15,11 @@ class ConnectionUsageResponse(UniversalBaseModel):
         FieldMetadata(alias="bySync"),
         pydantic.Field(
             alias="bySync",
-            description="Per-sync breakdown of API calls spent against this connection in the last 24 hours, sorted by total calls descending.",
+            description="Per-sync breakdown of API calls spent against this connection in the last 24 hours, sorted by total calls descending",
         ),
     ] = None
     """
-    Per-sync breakdown of API calls spent against this connection in the last 24 hours, sorted by total calls descending.
+    Per-sync breakdown of API calls spent against this connection in the last 24 hours, sorted by total calls descending
     """
 
     calls_last24h: typing_extensions.Annotated[
@@ -27,20 +27,20 @@ class ConnectionUsageResponse(UniversalBaseModel):
         FieldMetadata(alias="callsLast24h"),
         pydantic.Field(
             alias="callsLast24h",
-            description="Total backend API calls made through this connection over the last 24 hours, or null if the backend does not report usage.",
+            description="Total backend API calls made through this connection over the last 24 hours, or null if the backend does not report usage",
         ),
     ] = None
     """
-    Total backend API calls made through this connection over the last 24 hours, or null if the backend does not report usage.
+    Total backend API calls made through this connection over the last 24 hours, or null if the backend does not report usage
     """
 
     connection_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="connectionId"),
-        pydantic.Field(alias="connectionId", description="Unique identifier of the connection the usage applies to."),
+        pydantic.Field(alias="connectionId", description="Unique identifier of the connection the usage applies to"),
     ] = None
     """
-    Unique identifier of the connection the usage applies to.
+    Unique identifier of the connection the usage applies to
     """
 
     reports_sync_stats: typing_extensions.Annotated[

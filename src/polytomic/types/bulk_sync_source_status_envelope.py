@@ -8,7 +8,10 @@ from .bulk_sync_source_status import BulkSyncSourceStatus
 
 
 class BulkSyncSourceStatusEnvelope(UniversalBaseModel):
-    data: typing.Optional[BulkSyncSourceStatus] = None
+    data: typing.Optional[BulkSyncSourceStatus] = pydantic.Field(default=None)
+    """
+    Schema cache status of the connection
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -9,32 +9,75 @@ from .harbor_action_execution_response_status import HarborActionExecutionRespon
 
 
 class HarborActionExecutionResponse(UniversalBaseModel):
-    connection_id: typing.Optional[str] = None
+    connection_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Connection ID of the action
+    """
+
     credential_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Original credential attribution, including when another credential submits a duplicate.
+    Original credential attribution, including when another credential submits a duplicate
     """
 
-    deadline_at: typing.Optional[dt.datetime] = None
-    execution_id: typing.Optional[str] = None
-    failure_category: typing.Optional[str] = None
+    deadline_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When an unfinished execution becomes unknown
+    """
+
+    execution_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Action execution ID
+    """
+
+    failure_category: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Category of a failed or unknown outcome
+    """
+
     field_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    Submitted field names only, never their values.
+    Submitted field names only, never their values
     """
 
-    finished_at: typing.Optional[dt.datetime] = None
-    lookup_field_id: typing.Optional[str] = None
-    operation_id: typing.Optional[str] = None
+    finished_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the execution reached its final status
+    """
+
+    lookup_field_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Lookup field ID used to find the target record
+    """
+
+    operation_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Operation ID of the action
+    """
+
     recovery_required: typing.Optional[bool] = pydantic.Field(default=None)
     """
     True when receipt persistence was interrupted or uncertain. Inspect status; this response does not confirm durable acceptance or completion.
     """
 
-    schema_id: typing.Optional[str] = None
-    started_at: typing.Optional[dt.datetime] = None
-    status: typing.Optional[HarborActionExecutionResponseStatus] = None
-    status_path: typing.Optional[str] = None
+    schema_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Schema ID of the action
+    """
+
+    started_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the execution started
+    """
+
+    status: typing.Optional[HarborActionExecutionResponseStatus] = pydantic.Field(default=None)
+    """
+    Current execution status
+    """
+
+    status_path: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    API path for reading this execution receipt
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

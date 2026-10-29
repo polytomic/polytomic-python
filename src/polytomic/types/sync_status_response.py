@@ -9,9 +9,20 @@ from .get_execution_response_schema import GetExecutionResponseSchema
 
 
 class SyncStatusResponse(UniversalBaseModel):
-    current_execution: typing.Optional[GetExecutionResponseSchema] = None
-    last_execution: typing.Optional[GetExecutionResponseSchema] = None
-    next_execution_time: typing.Optional[dt.datetime] = None
+    current_execution: typing.Optional[GetExecutionResponseSchema] = pydantic.Field(default=None)
+    """
+    The execution in progress
+    """
+
+    last_execution: typing.Optional[GetExecutionResponseSchema] = pydantic.Field(default=None)
+    """
+    The most recent finished execution
+    """
+
+    next_execution_time: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the sync is next scheduled to run
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

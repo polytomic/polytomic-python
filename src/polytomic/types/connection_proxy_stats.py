@@ -15,11 +15,11 @@ class ConnectionProxyStats(UniversalBaseModel):
         FieldMetadata(alias="callsLast24h"),
         pydantic.Field(
             alias="callsLast24h",
-            description="Total backend API calls made through this connection (including non-proxy calls) over the last 24 hours.",
+            description="Total backend API calls made through this connection (including non-proxy calls) over the last 24 hours",
         ),
     ] = None
     """
-    Total backend API calls made through this connection (including non-proxy calls) over the last 24 hours.
+    Total backend API calls made through this connection (including non-proxy calls) over the last 24 hours
     """
 
     last_proxy_call_at: typing_extensions.Annotated[
@@ -27,53 +27,53 @@ class ConnectionProxyStats(UniversalBaseModel):
         FieldMetadata(alias="lastProxyCallAt"),
         pydantic.Field(
             alias="lastProxyCallAt",
-            description="Timestamp of the most recent proxy call, or null if none have occurred.",
+            description="Timestamp of the most recent proxy call, or null if none have occurred",
         ),
     ] = None
     """
-    Timestamp of the most recent proxy call, or null if none have occurred.
+    Timestamp of the most recent proxy call, or null if none have occurred
     """
 
     proxy2xx_last24h: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="proxy2xxLast24h"),
         pydantic.Field(
-            alias="proxy2xxLast24h", description="Proxy calls that returned a 2xx status in the last 24 hours."
+            alias="proxy2xxLast24h", description="Proxy calls that returned a 2xx status in the last 24 hours"
         ),
     ] = None
     """
-    Proxy calls that returned a 2xx status in the last 24 hours.
+    Proxy calls that returned a 2xx status in the last 24 hours
     """
 
     proxy4xx_last24h: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="proxy4xxLast24h"),
         pydantic.Field(
-            alias="proxy4xxLast24h", description="Proxy calls that returned a 4xx status in the last 24 hours."
+            alias="proxy4xxLast24h", description="Proxy calls that returned a 4xx status in the last 24 hours"
         ),
     ] = None
     """
-    Proxy calls that returned a 4xx status in the last 24 hours.
+    Proxy calls that returned a 4xx status in the last 24 hours
     """
 
     proxy5xx_last24h: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="proxy5xxLast24h"),
         pydantic.Field(
-            alias="proxy5xxLast24h", description="Proxy calls that returned a 5xx status in the last 24 hours."
+            alias="proxy5xxLast24h", description="Proxy calls that returned a 5xx status in the last 24 hours"
         ),
     ] = None
     """
-    Proxy calls that returned a 5xx status in the last 24 hours.
+    Proxy calls that returned a 5xx status in the last 24 hours
     """
 
     proxy_calls_last24h: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="proxyCallsLast24h"),
-        pydantic.Field(alias="proxyCallsLast24h", description="Proxy calls made in the last 24 hours."),
+        pydantic.Field(alias="proxyCallsLast24h", description="Proxy calls made in the last 24 hours"),
     ] = None
     """
-    Proxy calls made in the last 24 hours.
+    Proxy calls made in the last 24 hours
     """
 
     if IS_PYDANTIC_V2:

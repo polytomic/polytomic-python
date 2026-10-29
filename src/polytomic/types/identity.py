@@ -9,11 +9,30 @@ from .source import Source
 
 
 class Identity(UniversalBaseModel):
-    function: SchemaIdentityFunction
-    new_field: typing.Optional[bool] = None
-    remote_field_type_id: typing.Optional[str] = None
-    source: Source
-    target: str
+    function: SchemaIdentityFunction = pydantic.Field()
+    """
+    Function used to match source and destination values
+    """
+
+    new_field: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether Polytomic creates the identity field in the destination
+    """
+
+    remote_field_type_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Destination field type to use when Polytomic creates the identity field
+    """
+
+    source: Source = pydantic.Field()
+    """
+    Model field matched against the destination
+    """
+
+    target: str = pydantic.Field()
+    """
+    Destination field ID matched against the source field
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

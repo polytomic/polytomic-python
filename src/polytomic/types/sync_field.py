@@ -10,7 +10,7 @@ from .source import Source
 class SyncField(UniversalBaseModel):
     encryption_enabled: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether the field should be encrypted.
+    Whether the field should be encrypted
     """
 
     new: typing.Optional[bool] = pydantic.Field(default=None)
@@ -23,7 +23,11 @@ class SyncField(UniversalBaseModel):
     Value to set in the target field; a mapping with an override value and no source is stored as an override field.
     """
 
-    source: typing.Optional[Source] = None
+    source: typing.Optional[Source] = pydantic.Field(default=None)
+    """
+    Source field to sync from. Required if 'override_value' is not provided.
+    """
+
     sync_mode: typing.Optional[str] = pydantic.Field(default=None)
     """
     Sync mode for the field; defaults to 'updateOrCreate'. If set to 'create', the field will not be synced if it already has a value. This is not supported by all backends.
@@ -31,7 +35,7 @@ class SyncField(UniversalBaseModel):
 
     target: str = pydantic.Field()
     """
-    Target field ID the source field value will be written to.
+    Target field ID the source field value will be written to
     """
 
     if IS_PYDANTIC_V2:

@@ -8,7 +8,10 @@ from .harbor_context_version_response import HarborContextVersionResponse
 
 
 class HarborContextVersionEnvelope(UniversalBaseModel):
-    data: typing.Optional[HarborContextVersionResponse] = None
+    data: typing.Optional[HarborContextVersionResponse] = pydantic.Field(default=None)
+    """
+    The context version
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

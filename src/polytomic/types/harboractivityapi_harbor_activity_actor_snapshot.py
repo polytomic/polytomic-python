@@ -7,10 +7,25 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class HarboractivityapiHarborActivityActorSnapshot(UniversalBaseModel):
-    display_name: typing.Optional[str] = None
-    email: typing.Optional[str] = None
-    id: typing.Optional[str] = None
-    type: typing.Optional[str] = None
+    display_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Actor display name when the event was recorded
+    """
+
+    email: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Actor email when the event was recorded
+    """
+
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ID of the actor, credential, or profile
+    """
+
+    type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Actor type
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

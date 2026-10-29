@@ -12,18 +12,18 @@ from .operation_search_result import OperationSearchResult
 class SearchOperationsResponse(UniversalBaseModel):
     results: typing.Optional[typing.List[OperationSearchResult]] = pydantic.Field(default=None)
     """
-    Ranked results in the same order as the input queries.
+    Ranked results in the same order as the input queries
     """
 
     source_sha256: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="sourceSha256"),
         pydantic.Field(
-            alias="sourceSha256", description="SHA-256 digest of the OpenAPI-derived operation catalog source."
+            alias="sourceSha256", description="SHA-256 digest of the OpenAPI-derived operation catalog source"
         ),
     ] = None
     """
-    SHA-256 digest of the OpenAPI-derived operation catalog source.
+    SHA-256 digest of the OpenAPI-derived operation catalog source
     """
 
     if IS_PYDANTIC_V2:

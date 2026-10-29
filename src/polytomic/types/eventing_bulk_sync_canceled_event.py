@@ -7,12 +7,35 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class EventingBulkSyncCanceledEvent(UniversalBaseModel):
-    destination_connection_id: typing.Optional[str] = None
-    execution_id: typing.Optional[str] = None
-    organization_id: typing.Optional[str] = None
-    source_connection_id: typing.Optional[str] = None
-    sync_id: typing.Optional[str] = None
-    sync_name: typing.Optional[str] = None
+    destination_connection_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Destination connection ID
+    """
+
+    execution_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Execution ID
+    """
+
+    organization_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Organization ID
+    """
+
+    source_connection_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Source connection ID
+    """
+
+    sync_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Bulk sync ID
+    """
+
+    sync_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the bulk sync
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

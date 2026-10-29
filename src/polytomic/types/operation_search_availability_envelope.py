@@ -8,7 +8,10 @@ from .operation_search_availability_envelope_data import OperationSearchAvailabi
 
 
 class OperationSearchAvailabilityEnvelope(UniversalBaseModel):
-    data: typing.Optional[OperationSearchAvailabilityEnvelopeData] = None
+    data: typing.Optional[OperationSearchAvailabilityEnvelopeData] = pydantic.Field(default=None)
+    """
+    Operation search availability
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

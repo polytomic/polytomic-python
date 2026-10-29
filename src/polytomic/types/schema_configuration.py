@@ -10,27 +10,51 @@ from .schema_configuration_fields_item import SchemaConfigurationFieldsItem
 
 
 class SchemaConfiguration(UniversalBaseModel):
-    data_cutoff_timestamp: typing.Optional[dt.datetime] = None
+    data_cutoff_timestamp: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    Per-schema cutoff; source records older than this are excluded
+    """
+
     disable_data_cutoff: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether data cutoff is disabled for this schema.
+    Whether data cutoff is disabled for this schema
     """
 
     enabled: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether the schema is enabled for syncing.
+    Whether the schema is enabled for syncing
     """
 
-    fields: typing.Optional[typing.List[SchemaConfigurationFieldsItem]] = None
-    filters: typing.Optional[typing.List[BulkFilter]] = None
+    fields: typing.Optional[typing.List[SchemaConfigurationFieldsItem]] = pydantic.Field(default=None)
+    """
+    Field IDs or field configurations for this schema; an empty list enables every field
+    """
+
+    filters: typing.Optional[typing.List[BulkFilter]] = pydantic.Field(default=None)
+    """
+    Filters applied to records read from this schema
+    """
+
     history_enabled: typing.Optional[bool] = pydantic.Field(default=None)
     """
     Whether a companion history table is maintained beside this schema's output, recording every version observed on successive runs. Requires a replicate-mode sync to a destination reporting supports_history_mode. Omit to keep the current value.
     """
 
-    id: typing.Optional[str] = None
-    partition_key: typing.Optional[str] = None
-    tracking_field: typing.Optional[str] = None
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Source schema ID
+    """
+
+    partition_key: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Source field used to partition rows in the destination
+    """
+
+    tracking_field: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Source field used to detect changes between incremental runs
+    """
+
     user_output_name: typing.Optional[str] = pydantic.Field(default=None)
     """
     User-specified override for the destination object name. Omit to keep the current value; send an empty string to clear it.

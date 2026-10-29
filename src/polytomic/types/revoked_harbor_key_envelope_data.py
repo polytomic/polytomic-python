@@ -7,9 +7,13 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class RevokedHarborKeyEnvelopeData(UniversalBaseModel):
+    """
+    The revoked credential
+    """
+
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the revoked credential.
+    Unique identifier of the revoked credential
     """
 
     if IS_PYDANTIC_V2:

@@ -12,7 +12,7 @@ from .operation_match import OperationMatch
 class OperationSearchResult(UniversalBaseModel):
     matches: typing.Optional[typing.List[OperationMatch]] = pydantic.Field(default=None)
     """
-    Operations ranked by probability of being the single best choice for this task; empty when no match wins.
+    Operations ranked by probability of being the single best choice for this task; empty when no match wins
     """
 
     no_match_probability: typing_extensions.Annotated[
@@ -20,16 +20,16 @@ class OperationSearchResult(UniversalBaseModel):
         FieldMetadata(alias="noMatchProbability"),
         pydantic.Field(
             alias="noMatchProbability",
-            description="Relative probability that none of the documented operations is the best choice.",
+            description="Relative probability that none of the documented operations is the best choice",
         ),
     ] = None
     """
-    Relative probability that none of the documented operations is the best choice.
+    Relative probability that none of the documented operations is the best choice
     """
 
     query: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The trimmed input task.
+    The trimmed input task
     """
 
     if IS_PYDANTIC_V2:

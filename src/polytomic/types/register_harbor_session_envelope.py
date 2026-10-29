@@ -8,7 +8,10 @@ from .register_harbor_session_response import RegisterHarborSessionResponse
 
 
 class RegisterHarborSessionEnvelope(UniversalBaseModel):
-    data: typing.Optional[RegisterHarborSessionResponse] = None
+    data: typing.Optional[RegisterHarborSessionResponse] = pydantic.Field(default=None)
+    """
+    The registered session
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

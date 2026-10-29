@@ -9,12 +9,12 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class EntityRelationship(UniversalBaseModel):
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    UUID of the related resource.
+    UUID of the related resource
     """
 
     path: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Canonical REST path of the related resource.
+    Canonical REST path of the related resource
     """
 
     if IS_PYDANTIC_V2:

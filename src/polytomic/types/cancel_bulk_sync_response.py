@@ -7,7 +7,10 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class CancelBulkSyncResponse(UniversalBaseModel):
-    message: typing.Optional[str] = None
+    message: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Outcome of the request, such as Cancellation requested or No active execution to cancel
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

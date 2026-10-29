@@ -8,9 +8,20 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class BulkSyncSourceStatus(UniversalBaseModel):
-    cache_status: typing.Optional[str] = None
-    last_refresh_finished: typing.Optional[dt.datetime] = None
-    last_refresh_started: typing.Optional[dt.datetime] = None
+    cache_status: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    State of the connection schema cache: uninitialized, initializing, cached, refreshing or errors
+    """
+
+    last_refresh_finished: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the most recent schema refresh finished
+    """
+
+    last_refresh_started: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the most recent schema refresh started
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -10,8 +10,16 @@ from .model_field import ModelField
 
 
 class Enrichment(UniversalBaseModel):
-    configuration: typing.Optional[EnricherConfiguration] = None
-    connection_id: typing.Optional[str] = None
+    configuration: typing.Optional[EnricherConfiguration] = pydantic.Field(default=None)
+    """
+    Enricher configuration
+    """
+
+    connection_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Connection ID of the enrichment source
+    """
+
     enricher_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Must be provided to update an existing enrichment
@@ -22,7 +30,10 @@ class Enrichment(UniversalBaseModel):
     If not provided, all fields will be enabled.
     """
 
-    mappings: typing.Optional[EnricherMapping] = None
+    mappings: typing.Optional[EnricherMapping] = pydantic.Field(default=None)
+    """
+    Mappings from model fields to enricher input fields
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

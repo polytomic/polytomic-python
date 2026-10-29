@@ -33,7 +33,7 @@ class ErrorHandlingClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the model sync.
+            Unique identifier of the model sync
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -48,7 +48,7 @@ class ErrorHandlingClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.model_sync.error_handling.get(
@@ -75,7 +75,7 @@ class ErrorHandlingClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the model sync.
+            Unique identifier of the model sync
 
         auto_retry_record_errors : typing.Optional[bool]
             Whether records that fail are automatically retried on the next run. Omit to leave unchanged.
@@ -104,7 +104,7 @@ class ErrorHandlingClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.model_sync.error_handling.update(
@@ -147,7 +147,7 @@ class AsyncErrorHandlingClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the model sync.
+            Unique identifier of the model sync
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -164,7 +164,7 @@ class AsyncErrorHandlingClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -197,7 +197,7 @@ class AsyncErrorHandlingClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the model sync.
+            Unique identifier of the model sync
 
         auto_retry_record_errors : typing.Optional[bool]
             Whether records that fail are automatically retried on the next run. Omit to leave unchanged.
@@ -228,7 +228,7 @@ class AsyncErrorHandlingClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

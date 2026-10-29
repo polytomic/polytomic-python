@@ -8,16 +8,44 @@ from .search_match_mapping_kind import SearchMatchMappingKind
 
 
 class SearchMatchMapping(UniversalBaseModel):
-    kind: SearchMatchMappingKind
-    source_field_id: typing.Optional[str] = None
-    source_field_label: typing.Optional[str] = None
-    source_field_name: typing.Optional[str] = None
-    source_model_id: typing.Optional[str] = None
-    source_model_name: typing.Optional[str] = None
-    target_field_id: str
+    kind: SearchMatchMappingKind = pydantic.Field()
+    """
+    Kind of saved mapping
+    """
+
+    source_field_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Field ID of the mapped source field
+    """
+
+    source_field_label: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Label of the mapped source field
+    """
+
+    source_field_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Source name of the mapped source field
+    """
+
+    source_model_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Model ID of the mapped source field
+    """
+
+    source_model_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the model that owns the mapped source field
+    """
+
+    target_field_id: str = pydantic.Field()
+    """
+    Target field ID the source field maps to
+    """
+
     target_field_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Target field name from stored schema metadata, when available.
+    Target field name from stored schema metadata, when available
     """
 
     if IS_PYDANTIC_V2:

@@ -8,7 +8,10 @@ from .harbor_action_configuration_operation_response import HarborActionConfigur
 
 
 class HarborActionConfigurationOperationsEnvelope(UniversalBaseModel):
-    data: typing.Optional[typing.List[HarborActionConfigurationOperationResponse]] = None
+    data: typing.Optional[typing.List[HarborActionConfigurationOperationResponse]] = pydantic.Field(default=None)
+    """
+    Operations available for the action schema
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -35,7 +35,7 @@ class RawErrorHandlingClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -121,7 +121,7 @@ class RawErrorHandlingClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         ingestion_failure_threshold : typing.Optional[int]
             How far behind ingestion may fall before a terminal execution is failed, in the unit this sync's source reports: seconds for a source carrying event timestamps, outstanding items for a queue-backed source such as S3. Send 0 to clear this sync's own threshold, after which a source reporting seconds follows the deployment-wide default and a queue-backed source is left unchecked. Omit to leave unchanged.
@@ -234,7 +234,7 @@ class AsyncRawErrorHandlingClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -320,7 +320,7 @@ class AsyncRawErrorHandlingClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         ingestion_failure_threshold : typing.Optional[int]
             How far behind ingestion may fall before a terminal execution is failed, in the unit this sync's source reports: seconds for a source carrying event timestamps, outstanding items for a queue-backed source such as S3. Send 0 to clear this sync's own threshold, after which a source reporting seconds follows the deployment-wide default and a queue-backed source is left unchecked. Omit to leave unchanged.

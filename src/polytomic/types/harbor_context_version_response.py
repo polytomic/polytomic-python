@@ -10,27 +10,27 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class HarborContextVersionResponse(UniversalBaseModel):
     change_note: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Optional note supplied when this version was published.
+    Optional note supplied when this version was published
     """
 
     content: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Complete plain-text content captured in this version.
+    Complete plain-text content captured in this version
     """
 
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Description captured in this version.
+    Description captured in this version
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of this published version.
+    Unique identifier of this published version
     """
 
     published_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When this version was published.
+    When this version was published
     """
 
     published_by: typing.Optional[str] = pydantic.Field(default=None)
@@ -40,17 +40,17 @@ class HarborContextVersionResponse(UniversalBaseModel):
 
     published_by_type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Type of actor that published this version.
+    Type of actor that published this version
     """
 
     title: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Title captured in this version.
+    Title captured in this version
     """
 
     version: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Monotonic version number within the context document.
+    Monotonic version number within the context document
     """
 
     if IS_PYDANTIC_V2:

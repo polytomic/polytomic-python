@@ -8,14 +8,45 @@ from .eventing_bulk_sync_schedule import EventingBulkSyncSchedule
 
 
 class EventingBulkSyncCompletedWithErrorEvent(UniversalBaseModel):
-    destination_connection_id: typing.Optional[str] = None
-    execution_id: typing.Optional[str] = None
-    organization_id: typing.Optional[str] = None
-    schedule: typing.Optional[EventingBulkSyncSchedule] = None
-    source_connection_id: typing.Optional[str] = None
-    sync_id: typing.Optional[str] = None
-    sync_name: typing.Optional[str] = None
-    trigger_source: typing.Optional[str] = None
+    destination_connection_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Destination connection ID
+    """
+
+    execution_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Execution ID
+    """
+
+    organization_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Organization ID
+    """
+
+    schedule: typing.Optional[EventingBulkSyncSchedule] = pydantic.Field(default=None)
+    """
+    Schedule that started the execution
+    """
+
+    source_connection_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Source connection ID
+    """
+
+    sync_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Bulk sync ID
+    """
+
+    sync_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the bulk sync
+    """
+
+    trigger_source: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    What started the execution
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

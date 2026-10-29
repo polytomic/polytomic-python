@@ -10,14 +10,26 @@ from .bulk_filter import BulkFilter
 
 
 class BulkSchema(UniversalBaseModel):
-    data_cutoff_timestamp: typing.Optional[dt.datetime] = None
-    destination_history_output_name: typing.Optional[str] = pydantic.Field(default=None)
+    data_cutoff_timestamp: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Name of the companion history table. Present only when history is enabled on a destination that supports it.
+    Records older than this timestamp are excluded from sync runs.
     """
 
-    disable_data_cutoff: typing.Optional[bool] = None
-    enabled: typing.Optional[bool] = None
+    destination_history_output_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the companion history table. Present only when history is enabled on a destination that supports it. This value is computed and ignored on input.
+    """
+
+    disable_data_cutoff: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    When true, the sync ignores any configured data_cutoff_timestamp for this schema.
+    """
+
+    enabled: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether this schema is included in sync runs
+    """
+
     fields: typing.Optional[typing.List[BulkField]] = pydantic.Field(default=None)
     """
     fields is not populated on the list endpoint and will be removed in a future version; retrieve individual schemas for fields.
@@ -33,11 +45,30 @@ class BulkSchema(UniversalBaseModel):
     Whether a companion history table is maintained beside this schema's output, recording every version observed on successive runs. Requires a replicate-mode sync to a destination reporting supports_history_mode. Always present in responses; when patching, omit it to keep the current value.
     """
 
-    id: typing.Optional[str] = None
-    output_name: typing.Optional[str] = None
-    partition_key: typing.Optional[str] = None
-    tracking_field: typing.Optional[str] = None
-    user_output_name: typing.Optional[str] = None
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Source-side schema identifier
+    """
+
+    output_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the object written to the destination. This value is computed and ignored on input; set user_output_name to rename the object.
+    """
+
+    partition_key: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Source field used to partition rows when writing to the destination
+    """
+
+    tracking_field: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Source field used to detect changes between incremental sync runs
+    """
+
+    user_output_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    User-specified override for the destination object name
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

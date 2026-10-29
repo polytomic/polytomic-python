@@ -65,7 +65,7 @@ class RawSharedConnectionsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the parent connection whose shared copies should be listed.
+            Unique identifier of the parent connection whose shared copies should be listed
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -185,10 +185,10 @@ class RawSharedConnectionsClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization that owns the parent connection.
+            Unique identifier of the organization that owns the parent connection
 
         connection_id : str
-            Unique identifier of the parent connection whose shared copies should be listed.
+            Unique identifier of the parent connection whose shared copies should be listed
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -286,13 +286,13 @@ class RawSharedConnectionsClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization that owns the parent connection.
+            Unique identifier of the organization that owns the parent connection
 
         connection_id : str
-            Unique identifier of the parent connection to share.
+            Unique identifier of the parent connection to share
 
         child_organization_id : str
-            Unique identifier of the child organization that should receive the shared connection.
+            Unique identifier of the child organization that should receive the shared connection
 
         name : typing.Optional[str]
             Optional name for the shared copy. Defaults to the parent connection name.
@@ -420,7 +420,7 @@ class AsyncRawSharedConnectionsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the parent connection whose shared copies should be listed.
+            Unique identifier of the parent connection whose shared copies should be listed
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -540,10 +540,10 @@ class AsyncRawSharedConnectionsClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization that owns the parent connection.
+            Unique identifier of the organization that owns the parent connection
 
         connection_id : str
-            Unique identifier of the parent connection whose shared copies should be listed.
+            Unique identifier of the parent connection whose shared copies should be listed
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -641,13 +641,13 @@ class AsyncRawSharedConnectionsClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization that owns the parent connection.
+            Unique identifier of the organization that owns the parent connection
 
         connection_id : str
-            Unique identifier of the parent connection to share.
+            Unique identifier of the parent connection to share
 
         child_organization_id : str
-            Unique identifier of the child organization that should receive the shared connection.
+            Unique identifier of the child organization that should receive the shared connection
 
         name : typing.Optional[str]
             Optional name for the shared copy. Defaults to the parent connection name.

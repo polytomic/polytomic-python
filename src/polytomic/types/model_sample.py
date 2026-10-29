@@ -8,8 +8,15 @@ from .sample_record import SampleRecord
 
 
 class ModelSample(UniversalBaseModel):
-    records: typing.Optional[typing.List[SampleRecord]] = None
-    warnings: typing.Optional[typing.List[str]] = None
+    records: typing.Optional[typing.List[SampleRecord]] = pydantic.Field(default=None)
+    """
+    Up to ten records sampled from the model
+    """
+
+    warnings: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Warnings raised while enriching the sampled records
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

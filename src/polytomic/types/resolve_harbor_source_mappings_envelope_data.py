@@ -8,14 +8,18 @@ from .harbor_source_mapping_response import HarborSourceMappingResponse
 
 
 class ResolveHarborSourceMappingsEnvelopeData(UniversalBaseModel):
+    """
+    The resolved source mappings
+    """
+
     backing_connection_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Connection the resolved names belong to.
+    Connection the resolved names belong to
     """
 
     sources: typing.Optional[typing.List[HarborSourceMappingResponse]] = pydantic.Field(default=None)
     """
-    One result per requested source table, in request order.
+    One result per requested source table, in request order
     """
 
     if IS_PYDANTIC_V2:

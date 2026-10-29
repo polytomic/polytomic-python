@@ -85,7 +85,7 @@ class EntitiesClient:
         Parameters
         ----------
         search : str
-            Search term matched, by word prefix, against models, model fields, model syncs, bulk syncs, and connections in the caller's organization.
+            Search term matched, by word prefix, against models, model fields, model syncs, bulk syncs, and connections in the caller's organization
 
         limit : typing.Optional[int]
             Maximum number of results to return across all result types. Defaults to 50 and cannot exceed 100.
@@ -103,7 +103,7 @@ class EntitiesClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.entities.search(
@@ -167,7 +167,7 @@ class EntitiesClient:
         Parameters
         ----------
         id : str
-            UUID of the entity to resolve.
+            UUID of the entity to resolve
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -182,7 +182,7 @@ class EntitiesClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.entities.get(
@@ -244,7 +244,7 @@ class EntitiesClient:
         Parameters
         ----------
         id : str
-            UUID of the entity to resolve.
+            UUID of the entity to resolve
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -259,7 +259,7 @@ class EntitiesClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.entities.get_for_partner(
@@ -346,7 +346,7 @@ class AsyncEntitiesClient:
         Parameters
         ----------
         search : str
-            Search term matched, by word prefix, against models, model fields, model syncs, bulk syncs, and connections in the caller's organization.
+            Search term matched, by word prefix, against models, model fields, model syncs, bulk syncs, and connections in the caller's organization
 
         limit : typing.Optional[int]
             Maximum number of results to return across all result types. Defaults to 50 and cannot exceed 100.
@@ -366,7 +366,7 @@ class AsyncEntitiesClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -436,7 +436,7 @@ class AsyncEntitiesClient:
         Parameters
         ----------
         id : str
-            UUID of the entity to resolve.
+            UUID of the entity to resolve
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -453,7 +453,7 @@ class AsyncEntitiesClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -521,7 +521,7 @@ class AsyncEntitiesClient:
         Parameters
         ----------
         id : str
-            UUID of the entity to resolve.
+            UUID of the entity to resolve
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -538,7 +538,7 @@ class AsyncEntitiesClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

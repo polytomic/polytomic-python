@@ -9,13 +9,29 @@ from .search_result_links import SearchResultLinks
 
 
 class ConnectionSearchHit(UniversalBaseModel):
-    connection_id: str
-    connection_name: str
-    connection_type: str
-    links: SearchResultLinks
+    connection_id: str = pydantic.Field()
+    """
+    Connection ID
+    """
+
+    connection_name: str = pydantic.Field()
+    """
+    Connection name
+    """
+
+    connection_type: str = pydantic.Field()
+    """
+    Connection type
+    """
+
+    links: SearchResultLinks = pydantic.Field()
+    """
+    API path of the connection
+    """
+
     matches: typing.Optional[typing.List[SearchMatch]] = pydantic.Field(default=None)
     """
-    Contributing attributes grouped by saved mapping context, with one group for resource metadata.
+    Contributing attributes grouped by saved mapping context, with one group for resource metadata
     """
 
     if IS_PYDANTIC_V2:

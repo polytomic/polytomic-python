@@ -8,7 +8,10 @@ from .bulk_sync_response import BulkSyncResponse
 
 
 class BulkSyncListEnvelope(UniversalBaseModel):
-    data: typing.Optional[typing.List[BulkSyncResponse]] = None
+    data: typing.Optional[typing.List[BulkSyncResponse]] = pydantic.Field(default=None)
+    """
+    Bulk syncs matching the filters
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

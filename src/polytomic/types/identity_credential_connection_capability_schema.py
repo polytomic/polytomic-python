@@ -9,7 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class IdentityCredentialConnectionCapabilitySchema(UniversalBaseModel):
     connection_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    Connection IDs enabled for this capability.
+    Connection IDs enabled for this capability
     """
 
     if IS_PYDANTIC_V2:

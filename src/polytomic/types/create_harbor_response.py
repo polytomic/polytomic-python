@@ -9,8 +9,15 @@ from .harbor_response import HarborResponse
 
 
 class CreateHarborResponse(UniversalBaseModel):
-    api_key: typing.Optional[HarborApiKeyCreatedResponse] = None
-    harbor: typing.Optional[HarborResponse] = None
+    api_key: typing.Optional[HarborApiKeyCreatedResponse] = pydantic.Field(default=None)
+    """
+    New plaintext credential. Omitted when credential generation is disabled.
+    """
+
+    harbor: typing.Optional[HarborResponse] = pydantic.Field(default=None)
+    """
+    Created Harbor
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

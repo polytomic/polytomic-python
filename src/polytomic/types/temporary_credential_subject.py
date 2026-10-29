@@ -11,7 +11,7 @@ from .temporary_credential_subject_type import TemporaryCredentialSubjectType
 class TemporaryCredentialSubject(UniversalBaseModel):
     harbor_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Target Harbor for a Harbor credential.
+    Target Harbor for a Harbor credential
     """
 
     mode: typing.Optional[TemporaryCredentialSubjectMode] = pydantic.Field(default=None)

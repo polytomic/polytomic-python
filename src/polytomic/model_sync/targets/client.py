@@ -81,7 +81,7 @@ class TargetsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         target : typing.Optional[str]
             Identifier of the target object (e.g. schema.table for a database destination, object name for a SaaS destination). Required unless properties is supplied.
@@ -105,7 +105,7 @@ class TargetsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.model_sync.targets.get_target_fields(
@@ -150,6 +150,7 @@ class TargetsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         include_target_creation_values : typing.Optional[bool]
             When true, inline the valid values for each enum target-creation property in the response. Skips the separate call to retrieve property values.
@@ -167,7 +168,7 @@ class TargetsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.model_sync.targets.list(
@@ -220,8 +221,10 @@ class TargetsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         property : str
+            Target-creation property ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -236,7 +239,7 @@ class TargetsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.model_sync.targets.get_create_property(
@@ -319,7 +322,7 @@ class AsyncTargetsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         target : typing.Optional[str]
             Identifier of the target object (e.g. schema.table for a database destination, object name for a SaaS destination). Required unless properties is supplied.
@@ -345,7 +348,7 @@ class AsyncTargetsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -396,6 +399,7 @@ class AsyncTargetsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         include_target_creation_values : typing.Optional[bool]
             When true, inline the valid values for each enum target-creation property in the response. Skips the separate call to retrieve property values.
@@ -415,7 +419,7 @@ class AsyncTargetsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -474,8 +478,10 @@ class AsyncTargetsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         property : str
+            Target-creation property ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -492,7 +498,7 @@ class AsyncTargetsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

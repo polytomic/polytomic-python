@@ -53,7 +53,7 @@ class UsersClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.users.list_current_org_users()
@@ -79,7 +79,7 @@ class UsersClient:
         Parameters
         ----------
         email : str
-            Email address used to sign the user in and receive notifications.
+            Email address used to sign the user in and receive notifications
 
         role : typing.Optional[str]
             Deprecated legacy role name. Use role_ids instead; setting both role and role_ids in the same request is rejected.
@@ -102,7 +102,7 @@ class UsersClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.users.create_current_org_user(
@@ -123,7 +123,7 @@ class UsersClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the user.
+            Unique identifier of the user
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -138,7 +138,7 @@ class UsersClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.users.get_current_org_user(
@@ -166,7 +166,7 @@ class UsersClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the user to update.
+            Unique identifier of the user to update
 
         role : typing.Optional[str]
             Deprecated legacy role name. Use role_ids instead.
@@ -189,7 +189,7 @@ class UsersClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.users.update_current_org_user(
@@ -218,7 +218,7 @@ class UsersClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the user.
+            Unique identifier of the user
 
         idempotency_key : typing.Optional[str]
 
@@ -235,7 +235,7 @@ class UsersClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.users.delete_current_org_user(
@@ -260,7 +260,7 @@ class UsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization whose users should be listed.
+            Unique identifier of the organization whose users should be listed
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -275,7 +275,7 @@ class UsersClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.users.list(
@@ -308,10 +308,10 @@ class UsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         email : str
-            Email address used to sign the user in and receive notifications.
+            Email address used to sign the user in and receive notifications
 
         role : typing.Optional[str]
             Deprecated legacy role name. Use role_ids instead; setting both role and role_ids in the same request is rejected.
@@ -334,7 +334,7 @@ class UsersClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.users.create(
@@ -363,10 +363,10 @@ class UsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         id : str
-            Unique identifier of the user.
+            Unique identifier of the user
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -381,7 +381,7 @@ class UsersClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.users.get(
@@ -416,13 +416,13 @@ class UsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         id : str
-            Unique identifier of the user to update.
+            Unique identifier of the user to update
 
         email : str
-            Email address used to sign the user in and receive notifications.
+            Email address used to sign the user in and receive notifications
 
         role : typing.Optional[str]
             Deprecated legacy role name. Use role_ids instead; setting both role and role_ids in the same request is rejected.
@@ -445,7 +445,7 @@ class UsersClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.users.update(
@@ -487,10 +487,10 @@ class UsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         id : str
-            Unique identifier of the user.
+            Unique identifier of the user
 
         idempotency_key : typing.Optional[str]
 
@@ -507,7 +507,7 @@ class UsersClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.users.delete(
@@ -538,10 +538,10 @@ class UsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         id : str
-            Unique identifier of the user the key will be issued for.
+            Unique identifier of the user the key will be issued for
 
         force : typing.Optional[bool]
             If true, revoke any existing API key for the user before creating a new one.
@@ -561,7 +561,7 @@ class UsersClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.users.create_api_key(
@@ -616,7 +616,7 @@ class AsyncUsersClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -648,7 +648,7 @@ class AsyncUsersClient:
         Parameters
         ----------
         email : str
-            Email address used to sign the user in and receive notifications.
+            Email address used to sign the user in and receive notifications
 
         role : typing.Optional[str]
             Deprecated legacy role name. Use role_ids instead; setting both role and role_ids in the same request is rejected.
@@ -673,7 +673,7 @@ class AsyncUsersClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -700,7 +700,7 @@ class AsyncUsersClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the user.
+            Unique identifier of the user
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -717,7 +717,7 @@ class AsyncUsersClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -751,7 +751,7 @@ class AsyncUsersClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the user to update.
+            Unique identifier of the user to update
 
         role : typing.Optional[str]
             Deprecated legacy role name. Use role_ids instead.
@@ -776,7 +776,7 @@ class AsyncUsersClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -811,7 +811,7 @@ class AsyncUsersClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the user.
+            Unique identifier of the user
 
         idempotency_key : typing.Optional[str]
 
@@ -830,7 +830,7 @@ class AsyncUsersClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -861,7 +861,7 @@ class AsyncUsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization whose users should be listed.
+            Unique identifier of the organization whose users should be listed
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -878,7 +878,7 @@ class AsyncUsersClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -917,10 +917,10 @@ class AsyncUsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         email : str
-            Email address used to sign the user in and receive notifications.
+            Email address used to sign the user in and receive notifications
 
         role : typing.Optional[str]
             Deprecated legacy role name. Use role_ids instead; setting both role and role_ids in the same request is rejected.
@@ -945,7 +945,7 @@ class AsyncUsersClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -982,10 +982,10 @@ class AsyncUsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         id : str
-            Unique identifier of the user.
+            Unique identifier of the user
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1002,7 +1002,7 @@ class AsyncUsersClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1043,13 +1043,13 @@ class AsyncUsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         id : str
-            Unique identifier of the user to update.
+            Unique identifier of the user to update
 
         email : str
-            Email address used to sign the user in and receive notifications.
+            Email address used to sign the user in and receive notifications
 
         role : typing.Optional[str]
             Deprecated legacy role name. Use role_ids instead; setting both role and role_ids in the same request is rejected.
@@ -1074,7 +1074,7 @@ class AsyncUsersClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1122,10 +1122,10 @@ class AsyncUsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         id : str
-            Unique identifier of the user.
+            Unique identifier of the user
 
         idempotency_key : typing.Optional[str]
 
@@ -1144,7 +1144,7 @@ class AsyncUsersClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1181,10 +1181,10 @@ class AsyncUsersClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization the user belongs to.
+            Unique identifier of the organization the user belongs to
 
         id : str
-            Unique identifier of the user the key will be issued for.
+            Unique identifier of the user the key will be issued for
 
         force : typing.Optional[bool]
             If true, revoke any existing API key for the user before creating a new one.
@@ -1206,7 +1206,7 @@ class AsyncUsersClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

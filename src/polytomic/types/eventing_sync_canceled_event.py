@@ -8,12 +8,35 @@ from .util_execution_status import UtilExecutionStatus
 
 
 class EventingSyncCanceledEvent(UniversalBaseModel):
-    execution_id: typing.Optional[str] = None
-    organization_id: typing.Optional[str] = None
-    status: typing.Optional[UtilExecutionStatus] = None
-    sync_id: typing.Optional[str] = None
-    sync_name: typing.Optional[str] = None
-    target_connection_id: typing.Optional[str] = None
+    execution_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Execution ID
+    """
+
+    organization_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Organization ID
+    """
+
+    status: typing.Optional[UtilExecutionStatus] = pydantic.Field(default=None)
+    """
+    Status of the execution
+    """
+
+    sync_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Model sync ID
+    """
+
+    sync_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the model sync
+    """
+
+    target_connection_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Destination connection ID
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -7,7 +7,10 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class EventingSyncSchedule(UniversalBaseModel):
-    frequency: typing.Optional[str] = None
+    frequency: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Frequency of the schedule
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

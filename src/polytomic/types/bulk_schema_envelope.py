@@ -8,7 +8,10 @@ from .bulk_schema import BulkSchema
 
 
 class BulkSchemaEnvelope(UniversalBaseModel):
-    data: typing.Optional[BulkSchema] = None
+    data: typing.Optional[BulkSchema] = pydantic.Field(default=None)
+    """
+    The bulk sync schema
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -10,17 +10,17 @@ from .supported_mode import SupportedMode
 class TargetObject(UniversalBaseModel):
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The identifier of the target object.
+    The identifier of the target object
     """
 
     modes: typing.Optional[typing.List[SupportedMode]] = pydantic.Field(default=None)
     """
-    The supported sync modes and their properties for the target object.
+    The supported sync modes and their properties for the target object
     """
 
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The name of the target object.
+    The name of the target object
     """
 
     if IS_PYDANTIC_V2:

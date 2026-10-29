@@ -44,7 +44,7 @@ class RawJobsClient:
             Job type. One of: createmodel, updatemodel, previewmodel, samplemodel, exportlogs, connectionproxy.
 
         id : str
-            Unique identifier of the job (usually returned by whichever endpoint started the job).
+            Unique identifier of the job (usually returned by whichever endpoint started the job)
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -142,7 +142,7 @@ class AsyncRawJobsClient:
             Job type. One of: createmodel, updatemodel, previewmodel, samplemodel, exportlogs, connectionproxy.
 
         id : str
-            Unique identifier of the job (usually returned by whichever endpoint started the job).
+            Unique identifier of the job (usually returned by whichever endpoint started the job)
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

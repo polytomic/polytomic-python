@@ -14,7 +14,7 @@ class BulkSyncErrorHandling(UniversalBaseModel):
 
     subscribers: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    Email addresses notified when this sync fails.
+    Email addresses notified when this sync fails
     """
 
     if IS_PYDANTIC_V2:

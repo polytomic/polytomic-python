@@ -10,17 +10,17 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class HarborApiKeyCreatedResponse(UniversalBaseModel):
     created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the credential was created.
+    When the credential was created
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the credential.
+    Unique identifier of the credential
     """
 
     mode: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Credential authorization mode.
+    Credential authorization mode
     """
 
     value: typing.Optional[str] = pydantic.Field(default=None)

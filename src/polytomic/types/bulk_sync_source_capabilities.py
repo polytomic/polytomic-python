@@ -12,7 +12,10 @@ class BulkSyncSourceCapabilities(UniversalBaseModel):
     When true, the portion of a schema ID before its last dot is that schema's namespace.
     """
 
-    supports_tracking_fields: typing.Optional[bool] = None
+    supports_tracking_fields: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the source supports a tracking field for detecting changes between sync runs
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

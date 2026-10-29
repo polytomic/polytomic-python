@@ -33,7 +33,7 @@ class ErrorHandlingClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -48,7 +48,7 @@ class ErrorHandlingClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.error_handling.get(
@@ -73,7 +73,7 @@ class ErrorHandlingClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         ingestion_failure_threshold : typing.Optional[int]
             How far behind ingestion may fall before a terminal execution is failed, in the unit this sync's source reports: seconds for a source carrying event timestamps, outstanding items for a queue-backed source such as S3. Send 0 to clear this sync's own threshold, after which a source reporting seconds follows the deployment-wide default and a queue-backed source is left unchecked. Omit to leave unchanged.
@@ -96,7 +96,7 @@ class ErrorHandlingClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.error_handling.update(
@@ -137,7 +137,7 @@ class AsyncErrorHandlingClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -154,7 +154,7 @@ class AsyncErrorHandlingClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -185,7 +185,7 @@ class AsyncErrorHandlingClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         ingestion_failure_threshold : typing.Optional[int]
             How far behind ingestion may fall before a terminal execution is failed, in the unit this sync's source reports: seconds for a source carrying event timestamps, outstanding items for a queue-backed source such as S3. Send 0 to clear this sync's own threshold, after which a source reporting seconds follows the deployment-wide default and a queue-backed source is left unchecked. Omit to leave unchanged.
@@ -210,7 +210,7 @@ class AsyncErrorHandlingClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

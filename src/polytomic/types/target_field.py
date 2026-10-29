@@ -12,22 +12,22 @@ from .supported_filter_function import SupportedFilterFunction
 class TargetField(UniversalBaseModel):
     association: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if this field is an association (foreign key) to another object rather than a value column.
+    True if this field is an association (foreign key) to another object rather than a value column
     """
 
     createable: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if this field can be written when creating a new record.
+    True if this field can be written when creating a new record
     """
 
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Description of the field, when the backend provides one.
+    Description of the field, when the backend provides one
     """
 
     encryptable: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if this field supports field-level encryption.
+    True if this field supports field-level encryption
     """
 
     filter_functions: typing.Optional[typing.List[SupportedFilterFunction]] = pydantic.Field(default=None)
@@ -37,7 +37,7 @@ class TargetField(UniversalBaseModel):
 
     filterable: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if this field can be used in a target filter.
+    True if this field can be used in a target filter
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
@@ -47,7 +47,7 @@ class TargetField(UniversalBaseModel):
 
     identity_functions: typing.Optional[typing.List[IdentityFunction]] = pydantic.Field(default=None)
     """
-    Identity match functions supported when this field is used as the sync identity (e.g. exact match, hashed match).
+    Identity match functions supported when this field is used as the sync identity (e.g. exact match, hashed match)
     """
 
     multiple_associations: typing.Optional[bool] = pydantic.Field(default=None)
@@ -57,32 +57,32 @@ class TargetField(UniversalBaseModel):
 
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Human-readable name of the field.
+    Human-readable name of the field
     """
 
     required: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if a model sync must map a value to this field for records to be accepted.
+    True if a model sync must map a value to this field for records to be accepted
     """
 
     source_type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Native type reported by the destination system.
+    Native type reported by the destination system
     """
 
     supports_identity: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if this field may be used as the identity (match key) for syncs that require one.
+    True if this field may be used as the identity (match key) for syncs that require one
     """
 
     type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Polytomic-normalized type used when mapping values to this field.
+    Polytomic-normalized type used when mapping values to this field
     """
 
     updateable: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if this field can be written when updating an existing record.
+    True if this field can be written when updating an existing record
     """
 
     values: typing.Optional[typing.List[PickValue]] = pydantic.Field(default=None)

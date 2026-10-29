@@ -8,7 +8,10 @@ from .create_shared_connection_response_schema import CreateSharedConnectionResp
 
 
 class CreateSharedConnectionResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[CreateSharedConnectionResponseSchema] = None
+    data: typing.Optional[CreateSharedConnectionResponseSchema] = pydantic.Field(default=None)
+    """
+    The shared connection
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -7,16 +7,55 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class RecordviewCapabilities(UniversalBaseModel):
-    connection_id: typing.Optional[str] = None
-    default_field_policy: typing.Optional[str] = None
-    default_ttl_seconds: typing.Optional[int] = None
-    lookup_key_field: typing.Optional[str] = None
-    max_ttl_seconds: typing.Optional[int] = None
-    reason: typing.Optional[str] = None
-    schema_id: typing.Optional[str] = None
-    supported: typing.Optional[bool] = None
-    supports_live_refresh: typing.Optional[bool] = None
-    supports_snapshot: typing.Optional[bool] = None
+    connection_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Connection ID
+    """
+
+    default_field_policy: typing.Optional[typing.Literal["all_readable_top_level"]] = pydantic.Field(default=None)
+    """
+    Which fields a link shows when none are selected
+    """
+
+    default_ttl_seconds: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Seconds until a link expires when no expiration is given
+    """
+
+    lookup_key_field: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Primary key field that links look records up by
+    """
+
+    max_ttl_seconds: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Longest allowed link lifetime in seconds
+    """
+
+    reason: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Why record view links are unsupported for this schema
+    """
+
+    schema_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Schema ID
+    """
+
+    supported: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether record view links can be created for this schema
+    """
+
+    supports_live_refresh: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether links refresh the record when viewed
+    """
+
+    supports_snapshot: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether links show a snapshot of the record taken at creation
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

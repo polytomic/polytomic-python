@@ -10,37 +10,37 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class HarborUserResponse(UniversalBaseModel):
     created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the user was invited.
+    When the user was invited
     """
 
     email: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Email address used to sign in.
+    Email address used to sign in
     """
 
     harbor_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    Harbors assigned to this user.
+    Harbors assigned to this user
     """
 
     harbor_only: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether the account is restricted to assigned Harbors.
+    Whether the account is restricted to assigned Harbors
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the user.
+    Unique identifier of the user
     """
 
     organization_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Organization the user belongs to.
+    Organization the user belongs to
     """
 
     status: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Current account status.
+    Current account status
     """
 
     if IS_PYDANTIC_V2:

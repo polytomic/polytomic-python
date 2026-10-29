@@ -7,10 +7,25 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class SchemaAssociation(UniversalBaseModel):
-    id: typing.Optional[str] = None
-    name: typing.Optional[str] = None
-    reference_to: typing.Optional[typing.List[str]] = None
-    referenced_field: typing.Optional[str] = None
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Association ID
+    """
+
+    name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Association name
+    """
+
+    reference_to: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Schema IDs the field references
+    """
+
+    referenced_field: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Field in the referenced schema that the field matches
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -8,7 +8,10 @@ from .bulk_sync_execution_status import BulkSyncExecutionStatus
 
 
 class ListBulkSyncExecutionsStatusEnvelope(UniversalBaseModel):
-    data: typing.Optional[typing.List[BulkSyncExecutionStatus]] = None
+    data: typing.Optional[typing.List[BulkSyncExecutionStatus]] = pydantic.Field(default=None)
+    """
+    Execution status for each requested bulk sync
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

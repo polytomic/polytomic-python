@@ -9,17 +9,17 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class SearchMatchSchema(UniversalBaseModel):
     output_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Configured destination output name, when available.
+    Configured destination output name, when available
     """
 
     schema_id: str = pydantic.Field()
     """
-    Saved source schema ID.
+    Saved source schema ID
     """
 
     schema_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Source schema display name from stored metadata, when available.
+    Source schema display name from stored metadata, when available
     """
 
     if IS_PYDANTIC_V2:

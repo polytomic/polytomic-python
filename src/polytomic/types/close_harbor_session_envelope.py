@@ -8,7 +8,10 @@ from .close_harbor_session_envelope_data import CloseHarborSessionEnvelopeData
 
 
 class CloseHarborSessionEnvelope(UniversalBaseModel):
-    data: typing.Optional[CloseHarborSessionEnvelopeData] = None
+    data: typing.Optional[CloseHarborSessionEnvelopeData] = pydantic.Field(default=None)
+    """
+    The closed session
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -11,23 +11,27 @@ from .event_payload import EventPayload
 class Event(UniversalBaseModel):
     created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Timestamp the event was emitted.
+    Timestamp the event was emitted
     """
 
-    event: typing.Optional[EventPayload] = None
+    event: typing.Optional[EventPayload] = pydantic.Field(default=None)
+    """
+    Event payload. Shape depends on the event type.
+    """
+
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the event.
+    Unique identifier of the event
     """
 
     organization_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Organization the event belongs to.
+    Organization the event belongs to
     """
 
     type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Event type identifier.
+    Event type identifier
     """
 
     if IS_PYDANTIC_V2:

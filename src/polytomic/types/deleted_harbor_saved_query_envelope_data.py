@@ -7,9 +7,13 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class DeletedHarborSavedQueryEnvelopeData(UniversalBaseModel):
+    """
+    The archived saved query
+    """
+
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Stable identifier of the archived saved query.
+    Stable identifier of the archived saved query
     """
 
     if IS_PYDANTIC_V2:

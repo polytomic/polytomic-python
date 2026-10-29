@@ -56,7 +56,7 @@ class OrganizationClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.organization.get_current()
@@ -85,7 +85,7 @@ class OrganizationClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.organization.get_record_logging()
@@ -108,7 +108,7 @@ class OrganizationClient:
         Parameters
         ----------
         enabled : bool
-            Whether record logging is enabled for the organization.
+            Whether record logging is enabled for the organization
 
         delivery_connection_id : typing.Optional[str]
             Blobstorage connection that receives record logs after each model sync execution. Omit or send null to deliver nowhere; this field is replaced, not merged.
@@ -131,7 +131,7 @@ class OrganizationClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.organization.update_record_logging(
@@ -176,7 +176,7 @@ class OrganizationClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.organization.list()
@@ -212,19 +212,19 @@ class OrganizationClient:
             Human-readable name of the organization. Must be unique across the partner account.
 
         client_id : typing.Optional[str]
-            OIDC client ID issued by the identity provider.
+            OIDC client ID issued by the identity provider
 
         client_secret : typing.Optional[str]
             OIDC client secret issued by the identity provider. Write-only; never returned in responses.
 
         issuer : typing.Optional[str]
-            OIDC issuer URL for organizations using OpenID Connect single sign-on.
+            OIDC issuer URL for organizations using OpenID Connect single sign-on
 
         sso_domain : typing.Optional[str]
-            Email domain used to match users to this organization during SSO sign-in.
+            Email domain used to match users to this organization during SSO sign-in
 
         sso_org_id : typing.Optional[str]
-            WorkOS organization identifier linking this organization to its SAML/SSO configuration.
+            WorkOS organization identifier linking this organization to its SAML/SSO configuration
 
         idempotency_key : typing.Optional[str]
 
@@ -241,7 +241,7 @@ class OrganizationClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.organization.create(
@@ -273,7 +273,7 @@ class OrganizationClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the organization.
+            Unique identifier of the organization
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -288,7 +288,7 @@ class OrganizationClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.organization.get(
@@ -324,25 +324,25 @@ class OrganizationClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the organization to update.
+            Unique identifier of the organization to update
 
         name : str
             Human-readable name of the organization. Must be unique across the partner account.
 
         client_id : typing.Optional[str]
-            OIDC client ID issued by the identity provider.
+            OIDC client ID issued by the identity provider
 
         client_secret : typing.Optional[str]
             OIDC client secret issued by the identity provider. Write-only; never returned in responses.
 
         issuer : typing.Optional[str]
-            OIDC issuer URL for organizations using OpenID Connect single sign-on.
+            OIDC issuer URL for organizations using OpenID Connect single sign-on
 
         sso_domain : typing.Optional[str]
-            Email domain used to match users to this organization during SSO sign-in.
+            Email domain used to match users to this organization during SSO sign-in
 
         sso_org_id : typing.Optional[str]
-            WorkOS organization identifier linking this organization to its SAML/SSO configuration.
+            WorkOS organization identifier linking this organization to its SAML/SSO configuration
 
         idempotency_key : typing.Optional[str]
 
@@ -359,7 +359,7 @@ class OrganizationClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.organization.update(
@@ -395,7 +395,7 @@ class OrganizationClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the organization.
+            Unique identifier of the organization
 
         idempotency_key : typing.Optional[str]
 
@@ -411,7 +411,7 @@ class OrganizationClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.organization.delete(
@@ -467,7 +467,7 @@ class AsyncOrganizationClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -504,7 +504,7 @@ class AsyncOrganizationClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -533,7 +533,7 @@ class AsyncOrganizationClient:
         Parameters
         ----------
         enabled : bool
-            Whether record logging is enabled for the organization.
+            Whether record logging is enabled for the organization
 
         delivery_connection_id : typing.Optional[str]
             Blobstorage connection that receives record logs after each model sync execution. Omit or send null to deliver nowhere; this field is replaced, not merged.
@@ -558,7 +558,7 @@ class AsyncOrganizationClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -611,7 +611,7 @@ class AsyncOrganizationClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -653,19 +653,19 @@ class AsyncOrganizationClient:
             Human-readable name of the organization. Must be unique across the partner account.
 
         client_id : typing.Optional[str]
-            OIDC client ID issued by the identity provider.
+            OIDC client ID issued by the identity provider
 
         client_secret : typing.Optional[str]
             OIDC client secret issued by the identity provider. Write-only; never returned in responses.
 
         issuer : typing.Optional[str]
-            OIDC issuer URL for organizations using OpenID Connect single sign-on.
+            OIDC issuer URL for organizations using OpenID Connect single sign-on
 
         sso_domain : typing.Optional[str]
-            Email domain used to match users to this organization during SSO sign-in.
+            Email domain used to match users to this organization during SSO sign-in
 
         sso_org_id : typing.Optional[str]
-            WorkOS organization identifier linking this organization to its SAML/SSO configuration.
+            WorkOS organization identifier linking this organization to its SAML/SSO configuration
 
         idempotency_key : typing.Optional[str]
 
@@ -684,7 +684,7 @@ class AsyncOrganizationClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -722,7 +722,7 @@ class AsyncOrganizationClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the organization.
+            Unique identifier of the organization
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -739,7 +739,7 @@ class AsyncOrganizationClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -781,25 +781,25 @@ class AsyncOrganizationClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the organization to update.
+            Unique identifier of the organization to update
 
         name : str
             Human-readable name of the organization. Must be unique across the partner account.
 
         client_id : typing.Optional[str]
-            OIDC client ID issued by the identity provider.
+            OIDC client ID issued by the identity provider
 
         client_secret : typing.Optional[str]
             OIDC client secret issued by the identity provider. Write-only; never returned in responses.
 
         issuer : typing.Optional[str]
-            OIDC issuer URL for organizations using OpenID Connect single sign-on.
+            OIDC issuer URL for organizations using OpenID Connect single sign-on
 
         sso_domain : typing.Optional[str]
-            Email domain used to match users to this organization during SSO sign-in.
+            Email domain used to match users to this organization during SSO sign-in
 
         sso_org_id : typing.Optional[str]
-            WorkOS organization identifier linking this organization to its SAML/SSO configuration.
+            WorkOS organization identifier linking this organization to its SAML/SSO configuration
 
         idempotency_key : typing.Optional[str]
 
@@ -818,7 +818,7 @@ class AsyncOrganizationClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -860,7 +860,7 @@ class AsyncOrganizationClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the organization.
+            Unique identifier of the organization
 
         idempotency_key : typing.Optional[str]
 
@@ -878,7 +878,7 @@ class AsyncOrganizationClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

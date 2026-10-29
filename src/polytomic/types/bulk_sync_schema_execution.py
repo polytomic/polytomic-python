@@ -11,24 +11,69 @@ from .bulk_schema_execution_status import BulkSchemaExecutionStatus
 
 
 class BulkSyncSchemaExecution(UniversalBaseModel):
-    completed_at: typing.Optional[dt.datetime] = None
-    created_at: typing.Optional[dt.datetime] = None
-    error_count: typing.Optional[int] = None
-    output_name: typing.Optional[str] = None
-    record_count: typing.Optional[int] = None
-    schema_: typing_extensions.Annotated[
-        typing.Optional[str], FieldMetadata(alias="schema"), pydantic.Field(alias="schema")
-    ] = None
-    started_at: typing.Optional[dt.datetime] = None
-    status: typing.Optional[BulkSchemaExecutionStatus] = None
-    status_message: typing.Optional[str] = None
-    updated_at: typing.Optional[dt.datetime] = None
-    version: typing.Optional[str] = pydantic.Field(default=None)
+    completed_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Polytomic version which last ran this schema execution.
+    When the schema execution finished
     """
 
-    warning_count: typing.Optional[int] = None
+    created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the schema execution was created
+    """
+
+    error_count: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Number of errors for this schema
+    """
+
+    output_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the destination object the schema was written to, set only once the schema execution completes
+    """
+
+    record_count: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Number of records processed for this schema
+    """
+
+    schema_: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="schema"),
+        pydantic.Field(alias="schema", description="Source schema ID"),
+    ] = None
+    """
+    Source schema ID
+    """
+
+    started_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the schema execution started
+    """
+
+    status: typing.Optional[BulkSchemaExecutionStatus] = pydantic.Field(default=None)
+    """
+    Status of the schema execution
+    """
+
+    status_message: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Detail about the schema execution's status, such as an error message
+    """
+
+    updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the schema execution was last updated
+    """
+
+    version: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Polytomic version which last ran this schema execution
+    """
+
+    warning_count: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Number of warnings for this schema
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -8,8 +8,15 @@ from .execution_console_log_entry import ExecutionConsoleLogEntry
 
 
 class ExecutionConsoleLogsResponse(UniversalBaseModel):
-    entries: typing.Optional[typing.List[ExecutionConsoleLogEntry]] = None
-    next_cursor: typing.Optional[str] = None
+    entries: typing.Optional[typing.List[ExecutionConsoleLogEntry]] = pydantic.Field(default=None)
+    """
+    Console log entries on this page
+    """
+
+    next_cursor: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Cursor to pass as after to fetch newer entries; omitted when no entries are returned
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

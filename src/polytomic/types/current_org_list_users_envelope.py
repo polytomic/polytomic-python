@@ -8,7 +8,10 @@ from .current_org_user_response import CurrentOrgUserResponse
 
 
 class CurrentOrgListUsersEnvelope(UniversalBaseModel):
-    data: typing.Optional[typing.List[CurrentOrgUserResponse]] = None
+    data: typing.Optional[typing.List[CurrentOrgUserResponse]] = pydantic.Field(default=None)
+    """
+    Users in the organization
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

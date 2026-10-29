@@ -14,22 +14,21 @@ class HarborKeyResponse(UniversalBaseModel):
         typing.Optional[int],
         FieldMetadata(alias="calls_last_24_hours"),
         pydantic.Field(
-            alias="calls_last_24_hours",
-            description="Recorded API calls made with this credential in the last 24 hours.",
+            alias="calls_last_24_hours", description="Recorded API calls made with this credential in the last 24 hours"
         ),
     ] = None
     """
-    Recorded API calls made with this credential in the last 24 hours.
+    Recorded API calls made with this credential in the last 24 hours
     """
 
     client_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    OAuth client that issued this credential, when applicable.
+    OAuth client that issued this credential, when applicable
     """
 
     created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the credential was created.
+    When the credential was created
     """
 
     expires_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
@@ -39,7 +38,7 @@ class HarborKeyResponse(UniversalBaseModel):
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the credential.
+    Unique identifier of the credential
     """
 
     key_hint: typing.Optional[str] = pydantic.Field(default=None)
@@ -49,7 +48,7 @@ class HarborKeyResponse(UniversalBaseModel):
 
     mode: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Credential authorization mode.
+    Credential authorization mode
     """
 
     if IS_PYDANTIC_V2:

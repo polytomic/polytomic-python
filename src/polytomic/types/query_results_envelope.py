@@ -9,8 +9,15 @@ from .run_query_result import RunQueryResult
 
 
 class QueryResultsEnvelope(UniversalBaseModel):
-    data: typing.Optional[RunQueryResult] = None
-    links: typing.Optional[RunQueryPagination] = None
+    data: typing.Optional[RunQueryResult] = pydantic.Field(default=None)
+    """
+    The query and its results for this page
+    """
+
+    links: typing.Optional[RunQueryPagination] = pydantic.Field(default=None)
+    """
+    Links to adjacent pages of results
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

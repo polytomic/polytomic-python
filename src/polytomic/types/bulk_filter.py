@@ -10,11 +10,18 @@ from .filter_function import FilterFunction
 class BulkFilter(UniversalBaseModel):
     field_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Schema field ID to filter on.
+    Schema field ID to filter on
     """
 
-    function: FilterFunction
-    value: typing.Optional[typing.Any] = None
+    function: FilterFunction = pydantic.Field()
+    """
+    Comparison function applied to the field
+    """
+
+    value: typing.Optional[typing.Any] = pydantic.Field(default=None)
+    """
+    Value the function compares the field against
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

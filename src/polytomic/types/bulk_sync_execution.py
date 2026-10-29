@@ -12,28 +12,95 @@ from .bulk_sync_schema_execution import BulkSyncSchemaExecution
 
 
 class BulkSyncExecution(UniversalBaseModel):
-    completed_at: typing.Optional[dt.datetime] = None
-    created_at: typing.Optional[dt.datetime] = None
-    error_count: typing.Optional[int] = None
-    fetch_mode: typing.Optional[BulkFetchMode] = None
-    id: typing.Optional[str] = None
-    is_partial: typing.Optional[bool] = None
-    is_resync: typing.Optional[bool] = None
-    is_test: typing.Optional[bool] = None
-    output_disposition: typing.Optional[BulkOutputDisposition] = None
-    record_count: typing.Optional[int] = None
-    schemas: typing.Optional[typing.List[BulkSyncSchemaExecution]] = None
-    started_at: typing.Optional[dt.datetime] = None
-    status: typing.Optional[BulkExecutionStatus] = None
-    status_message: typing.Optional[str] = None
-    type: typing.Optional[str] = None
-    updated_at: typing.Optional[dt.datetime] = None
-    version: typing.Optional[str] = pydantic.Field(default=None)
+    completed_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Polytomic version which last ran this execution.
+    When the execution finished
     """
 
-    warning_count: typing.Optional[int] = None
+    created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the execution was created
+    """
+
+    error_count: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Total errors across all schemas
+    """
+
+    fetch_mode: typing.Optional[BulkFetchMode] = pydantic.Field(default=None)
+    """
+    Selective fetch mode the execution runs with
+    """
+
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Bulk sync execution ID
+    """
+
+    is_partial: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the execution syncs only a selected subset of schemas
+    """
+
+    is_resync: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the execution is a resync
+    """
+
+    is_test: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the execution is a test execution
+    """
+
+    output_disposition: typing.Optional[BulkOutputDisposition] = pydantic.Field(default=None)
+    """
+    How the destination was handled during this execution (retain, truncate, rebuild)
+    """
+
+    record_count: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Total records processed across all schemas
+    """
+
+    schemas: typing.Optional[typing.List[BulkSyncSchemaExecution]] = pydantic.Field(default=None)
+    """
+    Per-schema executions within this execution
+    """
+
+    started_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the execution started
+    """
+
+    status: typing.Optional[BulkExecutionStatus] = pydantic.Field(default=None)
+    """
+    Status of the execution
+    """
+
+    status_message: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Detail about the execution's status, such as an error message
+    """
+
+    type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    What triggered the execution
+    """
+
+    updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the execution was last updated
+    """
+
+    version: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Polytomic version which last ran this execution
+    """
+
+    warning_count: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Total warnings across all schemas
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

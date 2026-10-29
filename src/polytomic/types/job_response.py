@@ -10,12 +10,12 @@ from .work_task_status import WorkTaskStatus
 class JobResponse(UniversalBaseModel):
     error: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Error message if the job failed.
+    Error message if the job failed
     """
 
     job_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Identifier of the job.
+    Identifier of the job
     """
 
     result: typing.Optional[typing.Any] = pydantic.Field(default=None)
@@ -23,7 +23,11 @@ class JobResponse(UniversalBaseModel):
     Job result. Shape depends on the job type; only populated once status is done.
     """
 
-    status: typing.Optional[WorkTaskStatus] = None
+    status: typing.Optional[WorkTaskStatus] = pydantic.Field(default=None)
+    """
+    Current execution status of the job (e.g. running, done, failed)
+    """
+
     type: typing.Optional[str] = pydantic.Field(default=None)
     """
     Job type. Matches the type used to fetch the job.

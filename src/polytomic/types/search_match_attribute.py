@@ -9,17 +9,17 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class SearchMatchAttribute(UniversalBaseModel):
     attribute: str = pydantic.Field()
     """
-    Indexed attribute that matched a query term.
+    Indexed attribute that matched a query term
     """
 
     terms: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    Unique normalized query terms matching word prefixes in this value.
+    Unique normalized query terms matching word prefixes in this value
     """
 
     value: str = pydantic.Field()
     """
-    Original indexed string, before tokenization and case normalization.
+    Original indexed string, before tokenization and case normalization
     """
 
     if IS_PYDANTIC_V2:

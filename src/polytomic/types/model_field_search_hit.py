@@ -9,24 +9,55 @@ from .search_result_links import SearchResultLinks
 
 
 class ModelFieldSearchHit(UniversalBaseModel):
-    field_id: str
-    field_label: str
+    field_id: str = pydantic.Field()
+    """
+    Model field ID
+    """
+
+    field_label: str = pydantic.Field()
+    """
+    Model field label
+    """
+
     field_name: str = pydantic.Field()
     """
-    Source or technical field name.
+    Source or technical field name
     """
 
-    links: SearchResultLinks
+    links: SearchResultLinks = pydantic.Field()
+    """
+    API paths of the field's model and its connection
+    """
+
     matches: typing.Optional[typing.List[SearchMatch]] = pydantic.Field(default=None)
     """
-    Contributing attributes grouped by saved mapping context, with one group for resource metadata.
+    Contributing attributes grouped by saved mapping context, with one group for resource metadata
     """
 
-    model_connection_id: str
-    model_connection_name: str
-    model_connection_type: str
-    model_id: str
-    model_name: str
+    model_connection_id: str = pydantic.Field()
+    """
+    Connection ID of the field's model
+    """
+
+    model_connection_name: str = pydantic.Field()
+    """
+    Name of the connection of the field's model
+    """
+
+    model_connection_type: str = pydantic.Field()
+    """
+    Connection type of the connection of the field's model
+    """
+
+    model_id: str = pydantic.Field()
+    """
+    Model ID of the field's model
+    """
+
+    model_name: str = pydantic.Field()
+    """
+    Name of the field's model
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

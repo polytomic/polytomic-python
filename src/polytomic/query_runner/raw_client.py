@@ -55,14 +55,16 @@ class RawQueryRunnerClient:
         Parameters
         ----------
         connection_id : str
-            Unique identifier of the connection to run the query against.
+            Unique identifier of the connection to run the query against
 
         query : typing.Optional[str]
-            The query to execute against the connection.
+            The query to execute against the connection
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         idempotency_key : typing.Optional[str]
 
@@ -214,14 +216,16 @@ class RawQueryRunnerClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the query task, as returned by POST /api/connections/{connection_id}/query.
+            Unique identifier of the query task, as returned by POST /api/connections/{connection_id}/query
 
         page : typing.Optional[str]
-            Opaque pagination token returned in the links.next or links.previous URL of the previous response.
+            Opaque pagination token returned in the links.next or links.previous URL of the previous response
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -367,14 +371,16 @@ class AsyncRawQueryRunnerClient:
         Parameters
         ----------
         connection_id : str
-            Unique identifier of the connection to run the query against.
+            Unique identifier of the connection to run the query against
 
         query : typing.Optional[str]
-            The query to execute against the connection.
+            The query to execute against the connection
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         idempotency_key : typing.Optional[str]
 
@@ -526,14 +532,16 @@ class AsyncRawQueryRunnerClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the query task, as returned by POST /api/connections/{connection_id}/query.
+            Unique identifier of the query task, as returned by POST /api/connections/{connection_id}/query
 
         page : typing.Optional[str]
-            Opaque pagination token returned in the links.next or links.previous URL of the previous response.
+            Opaque pagination token returned in the links.next or links.previous URL of the previous response
 
         polytomic_harbor_session : typing.Optional[str]
+            Harbor session token; when supplied, the session must be active and bound to this credential and Harbor.
 
         polytomic_activity_request_id : typing.Optional[str]
+            New nonzero UUID for each request, required for scoped credentials; a reused value is rejected.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

@@ -87,12 +87,13 @@ class RawProxyClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection to proxy the request through.
+            Unique identifier of the connection to proxy the request through
 
         request : ConnectionProxyCall
+            Details of the upstream HTTP request to perform
 
         async_ : typing.Optional[bool]
-            When true, submits a GET request for asynchronous execution and returns a job handle instead of a synchronous upstream response.
+            When true, submits a GET request for asynchronous execution and returns a job handle instead of a synchronous upstream response
 
         idempotency_key : typing.Optional[str]
 
@@ -260,7 +261,7 @@ class RawProxyClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose proxy contract should be returned.
+            Unique identifier of the connection whose proxy contract should be returned
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -367,7 +368,7 @@ class RawProxyClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose proxy settings should be returned.
+            Unique identifier of the connection whose proxy settings should be returned
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -462,10 +463,10 @@ class RawProxyClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose proxy settings should be updated.
+            Unique identifier of the connection whose proxy settings should be updated
 
         enabled : bool
-            Whether the connection can be used through the Connection Proxy API.
+            Whether the connection can be used through the Connection Proxy API
 
         idempotency_key : typing.Optional[str]
 
@@ -626,12 +627,13 @@ class AsyncRawProxyClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection to proxy the request through.
+            Unique identifier of the connection to proxy the request through
 
         request : ConnectionProxyCall
+            Details of the upstream HTTP request to perform
 
         async_ : typing.Optional[bool]
-            When true, submits a GET request for asynchronous execution and returns a job handle instead of a synchronous upstream response.
+            When true, submits a GET request for asynchronous execution and returns a job handle instead of a synchronous upstream response
 
         idempotency_key : typing.Optional[str]
 
@@ -799,7 +801,7 @@ class AsyncRawProxyClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose proxy contract should be returned.
+            Unique identifier of the connection whose proxy contract should be returned
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -906,7 +908,7 @@ class AsyncRawProxyClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose proxy settings should be returned.
+            Unique identifier of the connection whose proxy settings should be returned
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1001,10 +1003,10 @@ class AsyncRawProxyClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose proxy settings should be updated.
+            Unique identifier of the connection whose proxy settings should be updated
 
         enabled : bool
-            Whether the connection can be used through the Connection Proxy API.
+            Whether the connection can be used through the Connection Proxy API
 
         idempotency_key : typing.Optional[str]
 

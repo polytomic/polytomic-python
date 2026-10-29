@@ -9,8 +9,15 @@ from .job_response import JobResponse
 
 
 class ExportSyncLogsEnvelope(UniversalBaseModel):
-    data: typing.Optional[ExportSyncLogsResponse] = None
-    job: typing.Optional[JobResponse] = None
+    data: typing.Optional[ExportSyncLogsResponse] = pydantic.Field(default=None)
+    """
+    The exported log archive, with an empty url while the export job runs
+    """
+
+    job: typing.Optional[JobResponse] = pydantic.Field(default=None)
+    """
+    Export job to poll, present while the log archive is being prepared
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

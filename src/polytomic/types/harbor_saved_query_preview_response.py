@@ -9,7 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class HarborSavedQueryPreviewResponse(UniversalBaseModel):
     columns: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    Ordered preview column names.
+    Ordered preview column names
     """
 
     rows: typing.Optional[typing.List[typing.Dict[str, typing.Any]]] = pydantic.Field(default=None)
@@ -19,7 +19,7 @@ class HarborSavedQueryPreviewResponse(UniversalBaseModel):
 
     truncated: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether validation stopped at the row or serialized-size bound.
+    Whether validation stopped at the row or serialized-size bound
     """
 
     if IS_PYDANTIC_V2:

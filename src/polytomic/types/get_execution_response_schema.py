@@ -10,17 +10,49 @@ from .util_execution_status import UtilExecutionStatus
 
 
 class GetExecutionResponseSchema(UniversalBaseModel):
-    completed_at: typing.Optional[dt.datetime] = None
-    counts: typing.Optional[ExecutionCounts] = None
-    created_at: typing.Optional[dt.datetime] = None
-    errors: typing.Optional[typing.List[str]] = None
-    id: typing.Optional[str] = None
-    started_at: typing.Optional[dt.datetime] = None
-    status: typing.Optional[UtilExecutionStatus] = None
-    type: typing.Optional[str] = None
+    completed_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the execution completed
+    """
+
+    counts: typing.Optional[ExecutionCounts] = pydantic.Field(default=None)
+    """
+    Record counts for the execution
+    """
+
+    created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the execution was created
+    """
+
+    errors: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Execution errors not tied to a specific record
+    """
+
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Execution ID
+    """
+
+    started_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the execution started
+    """
+
+    status: typing.Optional[UtilExecutionStatus] = pydantic.Field(default=None)
+    """
+    Status of the execution
+    """
+
+    type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    What triggered the execution
+    """
+
     version: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Polytomic version which last ran this execution.
+    Polytomic version which last ran this execution
     """
 
     if IS_PYDANTIC_V2:

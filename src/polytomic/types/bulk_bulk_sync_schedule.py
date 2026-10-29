@@ -14,46 +14,140 @@ from .schedule_frequency import ScheduleFrequency
 
 class BulkBulkSyncSchedule(UniversalBaseModel):
     created_at: typing_extensions.Annotated[
-        typing.Optional[dt.datetime], FieldMetadata(alias="createdAt"), pydantic.Field(alias="createdAt")
+        typing.Optional[dt.datetime],
+        FieldMetadata(alias="createdAt"),
+        pydantic.Field(alias="createdAt", description="Timestamp the schedule was created"),
     ] = None
+    """
+    Timestamp the schedule was created
+    """
+
     created_by: typing_extensions.Annotated[
-        typing.Optional[str], FieldMetadata(alias="createdBy"), pydantic.Field(alias="createdBy")
+        typing.Optional[str],
+        FieldMetadata(alias="createdBy"),
+        pydantic.Field(alias="createdBy", description="ID of the actor that created the schedule"),
     ] = None
+    """
+    ID of the actor that created the schedule
+    """
+
     day_of_month: typing_extensions.Annotated[
-        typing.Optional[str], FieldMetadata(alias="dayOfMonth"), pydantic.Field(alias="dayOfMonth")
+        typing.Optional[str],
+        FieldMetadata(alias="dayOfMonth"),
+        pydantic.Field(alias="dayOfMonth", description="Day of the month for custom and builder schedules"),
     ] = None
+    """
+    Day of the month for custom and builder schedules
+    """
+
     day_of_week: typing_extensions.Annotated[
-        typing.Optional[str], FieldMetadata(alias="dayOfWeek"), pydantic.Field(alias="dayOfWeek")
+        typing.Optional[str],
+        FieldMetadata(alias="dayOfWeek"),
+        pydantic.Field(alias="dayOfWeek", description="Day of the week for weekly, custom, and builder schedules"),
     ] = None
+    """
+    Day of the week for weekly, custom, and builder schedules
+    """
+
     deleted_at: typing_extensions.Annotated[
-        typing.Optional[dt.datetime], FieldMetadata(alias="deletedAt"), pydantic.Field(alias="deletedAt")
+        typing.Optional[dt.datetime],
+        FieldMetadata(alias="deletedAt"),
+        pydantic.Field(alias="deletedAt", description="Timestamp the schedule was deleted"),
     ] = None
+    """
+    Timestamp the schedule was deleted
+    """
+
     deleted_by: typing_extensions.Annotated[
-        typing.Optional[str], FieldMetadata(alias="deletedBy"), pydantic.Field(alias="deletedBy")
+        typing.Optional[str],
+        FieldMetadata(alias="deletedBy"),
+        pydantic.Field(alias="deletedBy", description="ID of the actor that deleted the schedule"),
     ] = None
-    frequency: ScheduleFrequency
-    hour: typing.Optional[str] = None
+    """
+    ID of the actor that deleted the schedule
+    """
+
+    frequency: ScheduleFrequency = pydantic.Field()
+    """
+    How often the sync runs on this schedule
+    """
+
+    hour: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Hour of the day, in UTC, for daily, weekly, custom, and builder schedules
+    """
+
     is_default: typing_extensions.Annotated[
-        typing.Optional[bool], FieldMetadata(alias="isDefault"), pydantic.Field(alias="isDefault")
+        typing.Optional[bool],
+        FieldMetadata(alias="isDefault"),
+        pydantic.Field(alias="isDefault", description="Whether this is the bulk sync's default schedule"),
     ] = None
-    minute: typing.Optional[str] = None
-    month: typing.Optional[str] = None
-    schemas: typing.Optional[typing.List[str]] = None
+    """
+    Whether this is the bulk sync's default schedule
+    """
+
+    minute: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Minute of the hour for hourly, daily, weekly, custom, and builder schedules
+    """
+
+    month: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Month of the year for custom and builder schedules
+    """
+
+    schemas: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Schema IDs this schedule applies to; empty means all schemas
+    """
+
     selective_mode: typing_extensions.Annotated[
-        typing.Optional[BulkSelectiveMode], FieldMetadata(alias="selectiveMode"), pydantic.Field(alias="selectiveMode")
+        typing.Optional[BulkSelectiveMode],
+        FieldMetadata(alias="selectiveMode"),
+        pydantic.Field(
+            alias="selectiveMode",
+            description="Whether this schedule runs a full fetch, only incremental fields, or only non-incremental fields",
+        ),
     ] = None
+    """
+    Whether this schedule runs a full fetch, only incremental fields, or only non-incremental fields
+    """
+
     sync_id: typing_extensions.Annotated[
-        typing.Optional[str], FieldMetadata(alias="syncId"), pydantic.Field(alias="syncId")
+        typing.Optional[str], FieldMetadata(alias="syncId"), pydantic.Field(alias="syncId", description="Bulk sync ID")
     ] = None
+    """
+    Bulk sync ID
+    """
+
     sync_mode: typing_extensions.Annotated[
-        typing.Optional[BulkScheduleSyncMode], FieldMetadata(alias="syncMode"), pydantic.Field(alias="syncMode")
+        typing.Optional[BulkScheduleSyncMode],
+        FieldMetadata(alias="syncMode"),
+        pydantic.Field(
+            alias="syncMode", description="Controls how the destination is handled when this schedule executes"
+        ),
     ] = None
+    """
+    Controls how the destination is handled when this schedule executes
+    """
+
     updated_at: typing_extensions.Annotated[
-        typing.Optional[dt.datetime], FieldMetadata(alias="updatedAt"), pydantic.Field(alias="updatedAt")
+        typing.Optional[dt.datetime],
+        FieldMetadata(alias="updatedAt"),
+        pydantic.Field(alias="updatedAt", description="Timestamp the schedule was last updated"),
     ] = None
+    """
+    Timestamp the schedule was last updated
+    """
+
     updated_by: typing_extensions.Annotated[
-        typing.Optional[str], FieldMetadata(alias="updatedBy"), pydantic.Field(alias="updatedBy")
+        typing.Optional[str],
+        FieldMetadata(alias="updatedBy"),
+        pydantic.Field(alias="updatedBy", description="ID of the actor that most recently updated the schedule"),
     ] = None
+    """
+    ID of the actor that most recently updated the schedule
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -9,12 +9,12 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class LogsIndexEntry(UniversalBaseModel):
     count: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Number of records reported for this log type across all segment files.
+    Number of records reported for this log type across all segment files
     """
 
     url: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Endpoint that returns signed URLs for this log type's segment files.
+    Endpoint that returns signed URLs for this log type's segment files
     """
 
     if IS_PYDANTIC_V2:

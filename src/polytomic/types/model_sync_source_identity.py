@@ -8,10 +8,14 @@ from .source import Source
 
 
 class ModelSyncSourceIdentity(UniversalBaseModel):
-    source: Source
+    source: Source = pydantic.Field()
+    """
+    Model field holding the value, named the same way as an identity mapping's source
+    """
+
     value: str = pydantic.Field()
     """
-    Value the field must hold.
+    Value the field must hold
     """
 
     if IS_PYDANTIC_V2:

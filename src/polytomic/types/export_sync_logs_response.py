@@ -9,7 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class ExportSyncLogsResponse(UniversalBaseModel):
     url: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Signed URL to download the exported log archive.
+    Signed URL to download the exported log archive
     """
 
     if IS_PYDANTIC_V2:

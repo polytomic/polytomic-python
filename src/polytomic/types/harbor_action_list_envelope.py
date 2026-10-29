@@ -9,8 +9,15 @@ from .harbor_action_summary import HarborActionSummary
 
 
 class HarborActionListEnvelope(UniversalBaseModel):
-    data: typing.Optional[typing.List[HarborActionSummary]] = None
-    pagination: typing.Optional[HarborActionListEnvelopePagination] = None
+    data: typing.Optional[typing.List[HarborActionSummary]] = pydantic.Field(default=None)
+    """
+    Configured actions on this page
+    """
+
+    pagination: typing.Optional[HarborActionListEnvelopePagination] = pydantic.Field(default=None)
+    """
+    Pagination details for the next page
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

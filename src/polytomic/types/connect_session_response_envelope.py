@@ -8,7 +8,10 @@ from .connect_session_response import ConnectSessionResponse
 
 
 class ConnectSessionResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[ConnectSessionResponse] = None
+    data: typing.Optional[ConnectSessionResponse] = pydantic.Field(default=None)
+    """
+    The Connect session
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

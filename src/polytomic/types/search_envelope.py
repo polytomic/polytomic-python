@@ -9,8 +9,15 @@ from .search_result_metadata import SearchResultMetadata
 
 
 class SearchEnvelope(UniversalBaseModel):
-    data: typing.Optional[typing.List[SearchResultItem]] = None
-    metadata: typing.Optional[SearchResultMetadata] = None
+    data: typing.Optional[typing.List[SearchResultItem]] = pydantic.Field(default=None)
+    """
+    Matching resources, ordered by type and name
+    """
+
+    metadata: typing.Optional[SearchResultMetadata] = pydantic.Field(default=None)
+    """
+    Truncation and completeness details for the results
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -59,7 +59,7 @@ class RawSchemasClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         filters : typing.Optional[typing.Dict[str, typing.Optional[str]]]
             Optional filters applied to the returned schemas. Supports enabled=true to return only enabled schemas and enabled=false to return only disabled schemas.
@@ -132,7 +132,16 @@ class RawSchemasClient:
 
         Within each provided schema, omitting `fields` enables all available fields on
         that schema. To control which fields are enabled, include the `fields` array
-        with explicit `enabled` values for each field.
+        with explicit `enabled` values for each field. Primary-key fields stay enabled
+        while their schema is enabled, even when the request sets `enabled: false` for
+        them.
+
+        `output_name` and `destination_history_output_name` on a schema, and
+        `output_name` on a field, are computed by Polytomic and ignored on input. Set
+        `user_output_name` to rename a destination object or field.
+
+        The response contains every schema on the bulk sync after the update, not only
+        the schemas included in the request.
 
         > 📘 To replace a single schema's configuration in full (clearing any fields you
         > omit), use
@@ -142,7 +151,7 @@ class RawSchemasClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         schemas : typing.Optional[typing.Sequence[BulkSchema]]
             Schemas to patch. Schemas are matched by id; only schemas present in this list are updated.
@@ -257,10 +266,10 @@ class RawSchemasClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         schema_id : str
-            Source-side schema identifier.
+            Source-side schema identifier
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -337,6 +346,8 @@ class RawSchemasClient:
 
         Omitting `fields` enables all available fields on the schema. To control which
         fields are enabled, include the `fields` array with explicit `enabled` values.
+        Primary-key fields stay enabled while the schema is enabled, even when the
+        request sets `enabled: false` for them.
 
         > 📘 To update multiple schemas in a single request without affecting others,
         > use the partial-update endpoint
@@ -346,10 +357,10 @@ class RawSchemasClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         schema_id : str
-            Source-side schema identifier.
+            Source-side schema identifier
 
         data_cutoff_timestamp : typing.Optional[dt.datetime]
             Per-schema cutoff. Records older than this timestamp are excluded from sync runs.
@@ -358,24 +369,25 @@ class RawSchemasClient:
             When true, the sync ignores any configured data_cutoff_timestamp for this schema.
 
         enabled : typing.Optional[bool]
-            Whether this schema is included in sync runs.
+            Whether this schema is included in sync runs
 
         fields : typing.Optional[typing.Sequence[UpdateBulkField]]
             Field-level configuration. Supplying an empty list enables every field discovered on the source.
 
         filters : typing.Optional[typing.Sequence[BulkFilter]]
-            Row-level filters applied when reading from the source.
+            Row-level filters applied when reading from the source
 
         history_enabled : typing.Optional[bool]
             Whether a companion history table is maintained beside this schema's output. Requires a replicate-mode sync to a destination reporting supports_history_mode. Omit to keep the current value.
 
         partition_key : typing.Optional[str]
-            Source field used to partition rows when writing to the destination.
+            Source field used to partition rows when writing to the destination
 
         tracking_field : typing.Optional[str]
-            Source field used to detect changes between incremental sync runs.
+            Source field used to detect changes between incremental sync runs
 
         user_output_name : typing.Optional[str]
+            User-specified override for the destination object name
 
         idempotency_key : typing.Optional[str]
 
@@ -500,10 +512,10 @@ class RawSchemasClient:
         Parameters
         ----------
         id : str
-            The bulk sync ID.
+            The bulk sync ID
 
         schema_id : str
-            The schema ID to cancel for the bulk sync.
+            The schema ID to cancel for the bulk sync
 
         idempotency_key : typing.Optional[str]
 
@@ -619,7 +631,7 @@ class AsyncRawSchemasClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         filters : typing.Optional[typing.Dict[str, typing.Optional[str]]]
             Optional filters applied to the returned schemas. Supports enabled=true to return only enabled schemas and enabled=false to return only disabled schemas.
@@ -692,7 +704,16 @@ class AsyncRawSchemasClient:
 
         Within each provided schema, omitting `fields` enables all available fields on
         that schema. To control which fields are enabled, include the `fields` array
-        with explicit `enabled` values for each field.
+        with explicit `enabled` values for each field. Primary-key fields stay enabled
+        while their schema is enabled, even when the request sets `enabled: false` for
+        them.
+
+        `output_name` and `destination_history_output_name` on a schema, and
+        `output_name` on a field, are computed by Polytomic and ignored on input. Set
+        `user_output_name` to rename a destination object or field.
+
+        The response contains every schema on the bulk sync after the update, not only
+        the schemas included in the request.
 
         > 📘 To replace a single schema's configuration in full (clearing any fields you
         > omit), use
@@ -702,7 +723,7 @@ class AsyncRawSchemasClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         schemas : typing.Optional[typing.Sequence[BulkSchema]]
             Schemas to patch. Schemas are matched by id; only schemas present in this list are updated.
@@ -817,10 +838,10 @@ class AsyncRawSchemasClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         schema_id : str
-            Source-side schema identifier.
+            Source-side schema identifier
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -897,6 +918,8 @@ class AsyncRawSchemasClient:
 
         Omitting `fields` enables all available fields on the schema. To control which
         fields are enabled, include the `fields` array with explicit `enabled` values.
+        Primary-key fields stay enabled while the schema is enabled, even when the
+        request sets `enabled: false` for them.
 
         > 📘 To update multiple schemas in a single request without affecting others,
         > use the partial-update endpoint
@@ -906,10 +929,10 @@ class AsyncRawSchemasClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         schema_id : str
-            Source-side schema identifier.
+            Source-side schema identifier
 
         data_cutoff_timestamp : typing.Optional[dt.datetime]
             Per-schema cutoff. Records older than this timestamp are excluded from sync runs.
@@ -918,24 +941,25 @@ class AsyncRawSchemasClient:
             When true, the sync ignores any configured data_cutoff_timestamp for this schema.
 
         enabled : typing.Optional[bool]
-            Whether this schema is included in sync runs.
+            Whether this schema is included in sync runs
 
         fields : typing.Optional[typing.Sequence[UpdateBulkField]]
             Field-level configuration. Supplying an empty list enables every field discovered on the source.
 
         filters : typing.Optional[typing.Sequence[BulkFilter]]
-            Row-level filters applied when reading from the source.
+            Row-level filters applied when reading from the source
 
         history_enabled : typing.Optional[bool]
             Whether a companion history table is maintained beside this schema's output. Requires a replicate-mode sync to a destination reporting supports_history_mode. Omit to keep the current value.
 
         partition_key : typing.Optional[str]
-            Source field used to partition rows when writing to the destination.
+            Source field used to partition rows when writing to the destination
 
         tracking_field : typing.Optional[str]
-            Source field used to detect changes between incremental sync runs.
+            Source field used to detect changes between incremental sync runs
 
         user_output_name : typing.Optional[str]
+            User-specified override for the destination object name
 
         idempotency_key : typing.Optional[str]
 
@@ -1060,10 +1084,10 @@ class AsyncRawSchemasClient:
         Parameters
         ----------
         id : str
-            The bulk sync ID.
+            The bulk sync ID
 
         schema_id : str
-            The schema ID to cancel for the bulk sync.
+            The schema ID to cancel for the bulk sync
 
         idempotency_key : typing.Optional[str]
 

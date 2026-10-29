@@ -8,12 +8,35 @@ from .bulk_sync_target_mode import BulkSyncTargetMode
 
 
 class SupportedBulkMode(UniversalBaseModel):
-    description: typing.Optional[str] = None
-    id: typing.Optional[BulkSyncTargetMode] = None
-    label: typing.Optional[str] = None
-    requires_identity: typing.Optional[bool] = None
-    supports_field_sync_mode: typing.Optional[bool] = None
-    supports_target_filters: typing.Optional[bool] = None
+    description: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Description of the mode
+    """
+
+    id: typing.Optional[BulkSyncTargetMode] = pydantic.Field(default=None)
+    """
+    Bulk sync mode identifier
+    """
+
+    label: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Human-readable label for the mode
+    """
+
+    requires_identity: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Deprecated; always false for bulk sync modes
+    """
+
+    supports_field_sync_mode: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Deprecated; always false for bulk sync modes
+    """
+
+    supports_target_filters: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Deprecated; always false for bulk sync modes
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

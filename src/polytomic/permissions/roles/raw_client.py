@@ -111,6 +111,7 @@ class RawRolesClient:
         name : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         idempotency_key : typing.Optional[str]
 
@@ -214,6 +215,7 @@ class RawRolesClient:
         Parameters
         ----------
         id : str
+            Role ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -282,10 +284,12 @@ class RawRolesClient:
         Parameters
         ----------
         id : str
+            Role ID
 
         name : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         idempotency_key : typing.Optional[str]
 
@@ -399,6 +403,7 @@ class RawRolesClient:
         Parameters
         ----------
         id : str
+            Role ID
 
         idempotency_key : typing.Optional[str]
 
@@ -555,6 +560,7 @@ class AsyncRawRolesClient:
         name : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         idempotency_key : typing.Optional[str]
 
@@ -658,6 +664,7 @@ class AsyncRawRolesClient:
         Parameters
         ----------
         id : str
+            Role ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -726,10 +733,12 @@ class AsyncRawRolesClient:
         Parameters
         ----------
         id : str
+            Role ID
 
         name : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         idempotency_key : typing.Optional[str]
 
@@ -843,6 +852,7 @@ class AsyncRawRolesClient:
         Parameters
         ----------
         id : str
+            Role ID
 
         idempotency_key : typing.Optional[str]
 

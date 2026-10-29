@@ -117,6 +117,7 @@ class RawWebhooksClient:
         secret : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         idempotency_key : typing.Optional[str]
 
@@ -213,6 +214,7 @@ class RawWebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -284,12 +286,14 @@ class RawWebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         endpoint : str
 
         secret : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         idempotency_key : typing.Optional[str]
 
@@ -396,6 +400,7 @@ class RawWebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         idempotency_key : typing.Optional[str]
 
@@ -475,11 +480,13 @@ class RawWebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         success : typing.Optional[bool]
             Filter by delivery result.
 
         event_id : typing.Optional[str]
+            Return only attempts to deliver this event.
 
         start : typing.Optional[dt.datetime]
             Include attempts at or after this time.
@@ -488,7 +495,7 @@ class RawWebhooksClient:
             Include attempts before this time.
 
         page_token : typing.Optional[str]
-            Token from the previous page.
+            Token from the previous page
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -613,6 +620,7 @@ class RawWebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         idempotency_key : typing.Optional[str]
 
@@ -711,6 +719,7 @@ class RawWebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         idempotency_key : typing.Optional[str]
 
@@ -879,6 +888,7 @@ class AsyncRawWebhooksClient:
         secret : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         idempotency_key : typing.Optional[str]
 
@@ -977,6 +987,7 @@ class AsyncRawWebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1048,12 +1059,14 @@ class AsyncRawWebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         endpoint : str
 
         secret : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         idempotency_key : typing.Optional[str]
 
@@ -1160,6 +1173,7 @@ class AsyncRawWebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         idempotency_key : typing.Optional[str]
 
@@ -1239,11 +1253,13 @@ class AsyncRawWebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         success : typing.Optional[bool]
             Filter by delivery result.
 
         event_id : typing.Optional[str]
+            Return only attempts to deliver this event.
 
         start : typing.Optional[dt.datetime]
             Include attempts at or after this time.
@@ -1252,7 +1268,7 @@ class AsyncRawWebhooksClient:
             Include attempts before this time.
 
         page_token : typing.Optional[str]
-            Token from the previous page.
+            Token from the previous page
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1377,6 +1393,7 @@ class AsyncRawWebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         idempotency_key : typing.Optional[str]
 
@@ -1475,6 +1492,7 @@ class AsyncRawWebhooksClient:
         Parameters
         ----------
         id : str
+            Webhook ID
 
         idempotency_key : typing.Optional[str]
 

@@ -8,7 +8,10 @@ from .execution_log_response import ExecutionLogResponse
 
 
 class ExecutionLogsResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[ExecutionLogResponse] = None
+    data: typing.Optional[ExecutionLogResponse] = pydantic.Field(default=None)
+    """
+    Signed URLs for the execution log files
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

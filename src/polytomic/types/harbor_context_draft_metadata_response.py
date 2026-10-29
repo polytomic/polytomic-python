@@ -15,7 +15,7 @@ class HarborContextDraftMetadataResponse(UniversalBaseModel):
 
     change_note: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Optional note copied to the published version on promotion.
+    Optional note copied to the published version on promotion
     """
 
     context_id: typing.Optional[str] = pydantic.Field(default=None)
@@ -25,7 +25,7 @@ class HarborContextDraftMetadataResponse(UniversalBaseModel):
 
     created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the draft was created.
+    When the draft was created
     """
 
     created_by: typing.Optional[str] = pydantic.Field(default=None)
@@ -35,27 +35,27 @@ class HarborContextDraftMetadataResponse(UniversalBaseModel):
 
     created_by_type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Type of actor that created the draft.
+    Type of actor that created the draft
     """
 
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Draft description.
+    Draft description
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the mutable draft.
+    Unique identifier of the mutable draft
     """
 
     title: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Draft title.
+    Draft title
     """
 
     updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the draft was most recently replaced.
+    When the draft was most recently replaced
     """
 
     updated_by: typing.Optional[str] = pydantic.Field(default=None)
@@ -65,7 +65,7 @@ class HarborContextDraftMetadataResponse(UniversalBaseModel):
 
     updated_by_type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Type of actor that most recently replaced the draft.
+    Type of actor that most recently replaced the draft
     """
 
     if IS_PYDANTIC_V2:

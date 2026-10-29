@@ -8,7 +8,10 @@ from .create_record_view_link_response import CreateRecordViewLinkResponse
 
 
 class CreateRecordViewLinkEnvelope(UniversalBaseModel):
-    data: typing.Optional[CreateRecordViewLinkResponse] = None
+    data: typing.Optional[CreateRecordViewLinkResponse] = pydantic.Field(default=None)
+    """
+    The created record-view link
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

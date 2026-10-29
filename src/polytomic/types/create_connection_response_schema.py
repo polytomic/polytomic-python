@@ -10,18 +10,18 @@ from .connection_type_schema import ConnectionTypeSchema
 class CreateConnectionResponseSchema(UniversalBaseModel):
     auth_code: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Code to enter in order to complete connection authentication.
+    Code to enter in order to complete connection authentication
     """
 
     auth_url: typing.Optional[str] = pydantic.Field(default=None)
     """
-    URL to visit to complete connection authentication.
+    URL to visit to complete connection authentication
     """
 
     configuration: typing.Optional[typing.Dict[str, typing.Any]] = None
     healthcheck_interval: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Interval for connection health checking.
+    Interval for connection health checking
     """
 
     id: typing.Optional[str] = None

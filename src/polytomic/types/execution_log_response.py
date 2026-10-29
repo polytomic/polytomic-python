@@ -8,8 +8,15 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class ExecutionLogResponse(UniversalBaseModel):
-    expires: typing.Optional[dt.datetime] = None
-    urls: typing.Optional[typing.List[str]] = None
+    expires: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the signed URLs expire
+    """
+
+    urls: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Signed URLs for the execution log files of the requested type
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

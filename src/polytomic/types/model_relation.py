@@ -11,9 +11,18 @@ from .model_relation_to import ModelRelationTo
 
 class ModelRelation(UniversalBaseModel):
     from_: typing_extensions.Annotated[
-        typing.Optional[str], FieldMetadata(alias="from"), pydantic.Field(alias="from")
+        typing.Optional[str],
+        FieldMetadata(alias="from"),
+        pydantic.Field(alias="from", description="Source field name on this model"),
     ] = None
-    to: typing.Optional[ModelRelationTo] = None
+    """
+    Source field name on this model
+    """
+
+    to: typing.Optional[ModelRelationTo] = pydantic.Field(default=None)
+    """
+    Field on the related model
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

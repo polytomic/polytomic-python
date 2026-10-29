@@ -8,7 +8,10 @@ from .execution_console_logs_response import ExecutionConsoleLogsResponse
 
 
 class ExecutionConsoleLogsResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[ExecutionConsoleLogsResponse] = None
+    data: typing.Optional[ExecutionConsoleLogsResponse] = pydantic.Field(default=None)
+    """
+    Console log entries and the cursor for newer entries
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

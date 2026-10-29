@@ -9,22 +9,22 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class SyncErrorHandling(UniversalBaseModel):
     auto_retry_record_errors: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether records that fail are automatically retried on the next run.
+    Whether records that fail are automatically retried on the next run
     """
 
     notify_on_record_errors: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether subscribers are notified when individual records fail, in addition to whole-sync failures.
+    Whether subscribers are notified when individual records fail, in addition to whole-sync failures
     """
 
     subscribers: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    Email addresses notified when this sync fails.
+    Email addresses notified when this sync fails
     """
 
     warning_notifications: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether subscribers are notified when the sync completes with warnings.
+    Whether subscribers are notified when the sync completes with warnings
     """
 
     if IS_PYDANTIC_V2:

@@ -10,7 +10,7 @@ from .harbor_action_configuration_response import HarborActionConfigurationRespo
 class HarborActionConfigurationEnvelope(UniversalBaseModel):
     data: typing.Optional[typing.List[HarborActionConfigurationResponse]] = pydantic.Field(default=None)
     """
-    All configured action Connections after this request.
+    All configured action Connections after this request
     """
 
     if IS_PYDANTIC_V2:

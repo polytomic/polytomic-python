@@ -8,8 +8,15 @@ from .identity_credential_connection_capability_schema import IdentityCredential
 
 
 class IdentityCredentialCapabilitiesSchema(UniversalBaseModel):
-    query: typing.Optional[IdentityCredentialConnectionCapabilitySchema] = None
-    schemas: typing.Optional[IdentityCredentialConnectionCapabilitySchema] = None
+    query: typing.Optional[IdentityCredentialConnectionCapabilitySchema] = pydantic.Field(default=None)
+    """
+    Connections this credential may query through the query runner
+    """
+
+    schemas: typing.Optional[IdentityCredentialConnectionCapabilitySchema] = pydantic.Field(default=None)
+    """
+    Connections this credential may inspect schemas for
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

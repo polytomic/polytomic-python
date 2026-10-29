@@ -9,10 +9,25 @@ from .schedule_frequency import ScheduleFrequency
 
 
 class ScheduleScheduleOption(UniversalBaseModel):
-    configuration: typing.Optional[JsonschemaForm] = None
-    description: typing.Optional[str] = None
-    frequency: typing.Optional[ScheduleFrequency] = None
-    label: typing.Optional[str] = None
+    configuration: typing.Optional[JsonschemaForm] = pydantic.Field(default=None)
+    """
+    Settings form for schedules of this type
+    """
+
+    description: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Description of the schedule option
+    """
+
+    frequency: typing.Optional[ScheduleFrequency] = pydantic.Field(default=None)
+    """
+    Schedule frequency
+    """
+
+    label: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Display name of the schedule option
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

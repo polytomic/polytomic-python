@@ -41,7 +41,7 @@ class RawSchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync whose schedules should be returned.
+            Unique identifier of the bulk sync whose schedules should be returned
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -133,9 +133,10 @@ class RawSchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync to add a schedule to.
+            Unique identifier of the bulk sync to add a schedule to
 
         schedule : BulkSyncScheduleApi
+            Bulk sync schedule. Schedule times are interpreted in UTC.
 
         idempotency_key : typing.Optional[str]
 
@@ -245,10 +246,10 @@ class RawSchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         schedule_id : str
-            Unique identifier of the schedule.
+            Unique identifier of the schedule
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -338,12 +339,13 @@ class RawSchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         schedule_id : str
-            Unique identifier of the schedule to update.
+            Unique identifier of the schedule to update
 
         schedule : BulkSyncScheduleApi
+            Bulk sync schedule. Schedule times are interpreted in UTC.
 
         idempotency_key : typing.Optional[str]
 
@@ -454,10 +456,10 @@ class RawSchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         schedule_id : str
-            Unique identifier of the schedule to delete.
+            Unique identifier of the schedule to delete
 
         idempotency_key : typing.Optional[str]
 
@@ -542,7 +544,7 @@ class AsyncRawSchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync whose schedules should be returned.
+            Unique identifier of the bulk sync whose schedules should be returned
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -634,9 +636,10 @@ class AsyncRawSchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync to add a schedule to.
+            Unique identifier of the bulk sync to add a schedule to
 
         schedule : BulkSyncScheduleApi
+            Bulk sync schedule. Schedule times are interpreted in UTC.
 
         idempotency_key : typing.Optional[str]
 
@@ -746,10 +749,10 @@ class AsyncRawSchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         schedule_id : str
-            Unique identifier of the schedule.
+            Unique identifier of the schedule
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -839,12 +842,13 @@ class AsyncRawSchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         schedule_id : str
-            Unique identifier of the schedule to update.
+            Unique identifier of the schedule to update
 
         schedule : BulkSyncScheduleApi
+            Bulk sync schedule. Schedule times are interpreted in UTC.
 
         idempotency_key : typing.Optional[str]
 
@@ -955,10 +959,10 @@ class AsyncRawSchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         schedule_id : str
-            Unique identifier of the schedule to delete.
+            Unique identifier of the schedule to delete
 
         idempotency_key : typing.Optional[str]
 

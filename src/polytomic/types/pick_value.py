@@ -12,8 +12,15 @@ class PickValue(UniversalBaseModel):
     Field IDs and internal values required for this option to apply. All entries must match. Omitted for independent options.
     """
 
-    label: typing.Optional[str] = None
-    value: typing.Optional[str] = None
+    label: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Display label of the option
+    """
+
+    value: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Value of the option
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

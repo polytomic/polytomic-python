@@ -8,7 +8,10 @@ from .bulk_sync_error_handling import BulkSyncErrorHandling
 
 
 class BulkSyncErrorHandlingEnvelope(UniversalBaseModel):
-    data: typing.Optional[BulkSyncErrorHandling] = None
+    data: typing.Optional[BulkSyncErrorHandling] = pydantic.Field(default=None)
+    """
+    Error handling settings for the bulk sync
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

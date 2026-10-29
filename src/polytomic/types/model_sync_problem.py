@@ -14,12 +14,12 @@ class ModelSyncProblem(UniversalBaseModel):
 
     message: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Description of the problem, suitable for showing to a person.
+    Description of the problem, suitable for showing to a person
     """
 
     path: typing.Optional[str] = pydantic.Field(default=None)
     """
-    JSON path of the part of this configuration the problem is about, relative to the sync object.
+    JSON path of the part of this configuration the problem is about, relative to the sync object
     """
 
     severity: typing.Optional[typing.Literal["error"]] = pydantic.Field(default=None)

@@ -8,7 +8,10 @@ from .start_sync_response_schema import StartSyncResponseSchema
 
 
 class StartSyncResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[StartSyncResponseSchema] = None
+    data: typing.Optional[StartSyncResponseSchema] = pydantic.Field(default=None)
+    """
+    The started execution
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

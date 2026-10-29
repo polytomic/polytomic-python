@@ -86,7 +86,7 @@ class RawEntitiesClient:
         Parameters
         ----------
         search : str
-            Search term matched, by word prefix, against models, model fields, model syncs, bulk syncs, and connections in the caller's organization.
+            Search term matched, by word prefix, against models, model fields, model syncs, bulk syncs, and connections in the caller's organization
 
         limit : typing.Optional[int]
             Maximum number of results to return across all result types. Defaults to 50 and cannot exceed 100.
@@ -241,7 +241,7 @@ class RawEntitiesClient:
         Parameters
         ----------
         id : str
-            UUID of the entity to resolve.
+            UUID of the entity to resolve
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -375,7 +375,7 @@ class RawEntitiesClient:
         Parameters
         ----------
         id : str
-            UUID of the entity to resolve.
+            UUID of the entity to resolve
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -512,7 +512,7 @@ class AsyncRawEntitiesClient:
         Parameters
         ----------
         search : str
-            Search term matched, by word prefix, against models, model fields, model syncs, bulk syncs, and connections in the caller's organization.
+            Search term matched, by word prefix, against models, model fields, model syncs, bulk syncs, and connections in the caller's organization
 
         limit : typing.Optional[int]
             Maximum number of results to return across all result types. Defaults to 50 and cannot exceed 100.
@@ -667,7 +667,7 @@ class AsyncRawEntitiesClient:
         Parameters
         ----------
         id : str
-            UUID of the entity to resolve.
+            UUID of the entity to resolve
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -801,7 +801,7 @@ class AsyncRawEntitiesClient:
         Parameters
         ----------
         id : str
-            UUID of the entity to resolve.
+            UUID of the entity to resolve
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

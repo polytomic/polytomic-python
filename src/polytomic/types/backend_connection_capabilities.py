@@ -7,11 +7,30 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class BackendConnectionCapabilities(UniversalBaseModel):
-    destination: bool
-    enrichment: bool
-    logging: bool
-    orchestration: bool
-    source: bool
+    destination: bool = pydantic.Field()
+    """
+    Whether the connection type can be a sync destination
+    """
+
+    enrichment: bool = pydantic.Field()
+    """
+    Whether the connection type can enrich models
+    """
+
+    logging: bool = pydantic.Field()
+    """
+    Whether the connection type can receive sync event logs
+    """
+
+    orchestration: bool = pydantic.Field()
+    """
+    Whether the connection type can schedule syncs
+    """
+
+    source: bool = pydantic.Field()
+    """
+    Whether the connection type can be a sync source
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

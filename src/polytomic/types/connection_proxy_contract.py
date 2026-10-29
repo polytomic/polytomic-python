@@ -12,10 +12,10 @@ class ConnectionProxyContract(UniversalBaseModel):
     allowed_methods: typing_extensions.Annotated[
         typing.Optional[typing.List[str]],
         FieldMetadata(alias="allowedMethods"),
-        pydantic.Field(alias="allowedMethods", description="HTTP methods the proxy accepts."),
+        pydantic.Field(alias="allowedMethods", description="HTTP methods the proxy accepts"),
     ] = None
     """
-    HTTP methods the proxy accepts.
+    HTTP methods the proxy accepts
     """
 
     blocked_request_headers: typing_extensions.Annotated[
@@ -23,11 +23,11 @@ class ConnectionProxyContract(UniversalBaseModel):
         FieldMetadata(alias="blockedRequestHeaders"),
         pydantic.Field(
             alias="blockedRequestHeaders",
-            description="Headers the proxy strips from caller-supplied requests before forwarding.",
+            description="Headers the proxy strips from caller-supplied requests before forwarding",
         ),
     ] = None
     """
-    Headers the proxy strips from caller-supplied requests before forwarding.
+    Headers the proxy strips from caller-supplied requests before forwarding
     """
 
     blocked_response_headers: typing_extensions.Annotated[
@@ -35,31 +35,31 @@ class ConnectionProxyContract(UniversalBaseModel):
         FieldMetadata(alias="blockedResponseHeaders"),
         pydantic.Field(
             alias="blockedResponseHeaders",
-            description="Headers the proxy strips from upstream responses before returning them.",
+            description="Headers the proxy strips from upstream responses before returning them",
         ),
     ] = None
     """
-    Headers the proxy strips from upstream responses before returning them.
+    Headers the proxy strips from upstream responses before returning them
     """
 
     body_types: typing_extensions.Annotated[
         typing.Optional[typing.List[str]],
         FieldMetadata(alias="bodyTypes"),
         pydantic.Field(
-            alias="bodyTypes", description="Supported JSON types for request.body (e.g. object, string, null)."
+            alias="bodyTypes", description="Supported JSON types for request.body (e.g. object, string, null)"
         ),
     ] = None
     """
-    Supported JSON types for request.body (e.g. object, string, null).
+    Supported JSON types for request.body (e.g. object, string, null)
     """
 
     max_request_body_bytes: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="maxRequestBodyBytes"),
-        pydantic.Field(alias="maxRequestBodyBytes", description="Maximum accepted request body size in bytes."),
+        pydantic.Field(alias="maxRequestBodyBytes", description="Maximum accepted request body size in bytes"),
     ] = None
     """
-    Maximum accepted request body size in bytes.
+    Maximum accepted request body size in bytes
     """
 
     max_response_body_bytes: typing_extensions.Annotated[
@@ -77,10 +77,10 @@ class ConnectionProxyContract(UniversalBaseModel):
     path_rule: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="pathRule"),
-        pydantic.Field(alias="pathRule", description="Rule the caller-supplied path must satisfy."),
+        pydantic.Field(alias="pathRule", description="Rule the caller-supplied path must satisfy"),
     ] = None
     """
-    Rule the caller-supplied path must satisfy.
+    Rule the caller-supplied path must satisfy
     """
 
     query_modes: typing_extensions.Annotated[
@@ -98,10 +98,10 @@ class ConnectionProxyContract(UniversalBaseModel):
     query_value_types: typing_extensions.Annotated[
         typing.Optional[typing.List[str]],
         FieldMetadata(alias="queryValueTypes"),
-        pydantic.Field(alias="queryValueTypes", description="Supported value types for request.query."),
+        pydantic.Field(alias="queryValueTypes", description="Supported value types for request.query"),
     ] = None
     """
-    Supported value types for request.query.
+    Supported value types for request.query
     """
 
     rate_limit_per_minute: typing_extensions.Annotated[
@@ -109,31 +109,31 @@ class ConnectionProxyContract(UniversalBaseModel):
         FieldMetadata(alias="rateLimitPerMinute"),
         pydantic.Field(
             alias="rateLimitPerMinute",
-            description="Maximum proxied requests per minute per connection before the proxy returns 429.",
+            description="Maximum proxied requests per minute per connection before the proxy returns 429",
         ),
     ] = None
     """
-    Maximum proxied requests per minute per connection before the proxy returns 429.
+    Maximum proxied requests per minute per connection before the proxy returns 429
     """
 
     raw_query_rule: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="rawQueryRule"),
         pydantic.Field(
-            alias="rawQueryRule", description="How request.rawQuery is appended and who is responsible for encoding."
+            alias="rawQueryRule", description="How request.rawQuery is appended and who is responsible for encoding"
         ),
     ] = None
     """
-    How request.rawQuery is appended and who is responsible for encoding.
+    How request.rawQuery is appended and who is responsible for encoding
     """
 
     timeout_ms: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="timeoutMs"),
-        pydantic.Field(alias="timeoutMs", description="Per-request timeout in milliseconds."),
+        pydantic.Field(alias="timeoutMs", description="Per-request timeout in milliseconds"),
     ] = None
     """
-    Per-request timeout in milliseconds.
+    Per-request timeout in milliseconds
     """
 
     if IS_PYDANTIC_V2:

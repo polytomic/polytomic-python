@@ -10,7 +10,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class HarborDatasetStatusResponse(UniversalBaseModel):
     error: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Latest raw execution error associated with the dataset, when present.
+    Latest raw execution error associated with the dataset, when present
     """
 
     last_success_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
@@ -20,7 +20,7 @@ class HarborDatasetStatusResponse(UniversalBaseModel):
 
     latest_status: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Raw status of the latest Polytomic execution that selected this dataset.
+    Raw status of the latest Polytomic execution that selected this dataset
     """
 
     if IS_PYDANTIC_V2:

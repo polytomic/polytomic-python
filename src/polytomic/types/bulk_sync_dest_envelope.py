@@ -8,7 +8,10 @@ from .bulk_sync_dest import BulkSyncDest
 
 
 class BulkSyncDestEnvelope(UniversalBaseModel):
-    data: typing.Optional[BulkSyncDest] = None
+    data: typing.Optional[BulkSyncDest] = pydantic.Field(default=None)
+    """
+    The connection's bulk sync destination capabilities
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

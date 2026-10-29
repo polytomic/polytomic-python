@@ -8,11 +8,19 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class RegisterHarborSessionResponse(UniversalBaseModel):
-    expires_at: typing.Optional[dt.datetime] = None
-    session_id: typing.Optional[str] = None
+    expires_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the session expires
+    """
+
+    session_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Harbor session ID
+    """
+
     token: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Opaque bearer token for subsequent governed requests.
+    Opaque bearer token for subsequent governed requests
     """
 
     if IS_PYDANTIC_V2:

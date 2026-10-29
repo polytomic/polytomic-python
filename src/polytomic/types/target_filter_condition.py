@@ -11,12 +11,12 @@ from .source import Source
 class TargetFilterCondition(UniversalBaseModel):
     field: str = pydantic.Field()
     """
-    Destination field this condition tests, identified the same way as a field mapping's target.
+    Destination field this condition tests, identified the same way as a field mapping's target
     """
 
     function: FilterFunction = pydantic.Field()
     """
-    Comparison this condition applies to the field's value.
+    Comparison this condition applies to the field's value
     """
 
     label: typing.Optional[str] = pydantic.Field(default=None)

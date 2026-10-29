@@ -8,7 +8,10 @@ from .model_response import ModelResponse
 
 
 class ModelListResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[typing.List[ModelResponse]] = None
+    data: typing.Optional[typing.List[ModelResponse]] = pydantic.Field(default=None)
+    """
+    Models in the organization
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

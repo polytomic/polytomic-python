@@ -8,7 +8,10 @@ from .record_logging_settings_response import RecordLoggingSettingsResponse
 
 
 class RecordLoggingSettingsEnvelope(UniversalBaseModel):
-    data: typing.Optional[RecordLoggingSettingsResponse] = None
+    data: typing.Optional[RecordLoggingSettingsResponse] = pydantic.Field(default=None)
+    """
+    The organization record logging settings
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

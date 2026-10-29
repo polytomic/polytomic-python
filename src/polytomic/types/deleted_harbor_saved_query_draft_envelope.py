@@ -8,7 +8,10 @@ from .deleted_harbor_saved_query_draft_envelope_data import DeletedHarborSavedQu
 
 
 class DeletedHarborSavedQueryDraftEnvelope(UniversalBaseModel):
-    data: typing.Optional[DeletedHarborSavedQueryDraftEnvelopeData] = None
+    data: typing.Optional[DeletedHarborSavedQueryDraftEnvelopeData] = pydantic.Field(default=None)
+    """
+    The discarded draft
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

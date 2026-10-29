@@ -8,7 +8,10 @@ from .sync_source_meta_response import SyncSourceMetaResponse
 
 
 class GetSyncSourceMetaEnvelope(UniversalBaseModel):
-    data: typing.Optional[SyncSourceMetaResponse] = None
+    data: typing.Optional[SyncSourceMetaResponse] = pydantic.Field(default=None)
+    """
+    Source configuration choices for the connection
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

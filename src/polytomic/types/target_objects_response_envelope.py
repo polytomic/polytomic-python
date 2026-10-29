@@ -9,8 +9,15 @@ from .target_object import TargetObject
 
 
 class TargetObjectsResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[typing.List[TargetObject]] = None
-    target_creation: typing.Optional[TargetCreator] = None
+    data: typing.Optional[typing.List[TargetObject]] = pydantic.Field(default=None)
+    """
+    Target objects available on the connection
+    """
+
+    target_creation: typing.Optional[TargetCreator] = pydantic.Field(default=None)
+    """
+    The target creation properties
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -18,7 +18,7 @@ class OverrideField(UniversalBaseModel):
 
     override_value: str = pydantic.Field()
     """
-    Value written to the target field for every record.
+    Value written to the target field for every record
     """
 
     sync_mode: typing.Optional[str] = pydantic.Field(default=None)
@@ -28,7 +28,7 @@ class OverrideField(UniversalBaseModel):
 
     target: str = pydantic.Field()
     """
-    Target field ID the value will be written to.
+    Target field ID the value will be written to
     """
 
     if IS_PYDANTIC_V2:

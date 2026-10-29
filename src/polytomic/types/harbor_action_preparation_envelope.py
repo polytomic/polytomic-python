@@ -8,7 +8,10 @@ from .harbor_action_preparation import HarborActionPreparation
 
 
 class HarborActionPreparationEnvelope(UniversalBaseModel):
-    data: typing.Optional[HarborActionPreparation] = None
+    data: typing.Optional[HarborActionPreparation] = pydantic.Field(default=None)
+    """
+    The prepared action
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -12,43 +12,47 @@ from .harbor_action_configuration_operation_response_effect import HarborActionC
 class HarborActionConfigurationOperationResponse(UniversalBaseModel):
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Operation description.
+    Operation description
     """
 
     effect: typing.Optional[HarborActionConfigurationOperationResponseEffect] = pydantic.Field(default=None)
     """
-    Whether the operation changes records or only reads them.
+    Whether the operation changes records or only reads them
     """
 
-    idempotency: typing.Optional[HarborActionConfigurationIdempotencyResponse] = None
+    idempotency: typing.Optional[HarborActionConfigurationIdempotencyResponse] = pydantic.Field(default=None)
+    """
+    Provider idempotency guarantees, when supported
+    """
+
     input_fields: typing.Optional[typing.List[HarborActionConfigurationFieldResponse]] = pydantic.Field(default=None)
     """
-    Fields you can grant for a mutating operation.
+    Fields you can grant for a mutating operation
     """
 
     lookup_fields: typing.Optional[typing.List[HarborActionConfigurationFieldResponse]] = pydantic.Field(default=None)
     """
-    Lookup fields supported by this operation.
+    Lookup fields supported by this operation
     """
 
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Operation name.
+    Operation name
     """
 
     operation_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Stable operation ID.
+    Stable operation ID
     """
 
     output_fields: typing.Optional[typing.List[HarborActionConfigurationFieldResponse]] = pydantic.Field(default=None)
     """
-    Fields you can grant for a read-only operation.
+    Fields you can grant for a read-only operation
     """
 
     schema_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Action schema ID.
+    Action schema ID
     """
 
     if IS_PYDANTIC_V2:

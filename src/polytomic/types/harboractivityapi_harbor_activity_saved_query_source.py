@@ -7,11 +7,30 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class HarboractivityapiHarborActivitySavedQuerySource(UniversalBaseModel):
-    id: typing.Optional[str] = None
-    name: typing.Optional[str] = None
-    name_truncated: typing.Optional[bool] = None
-    revision_id: typing.Optional[str] = None
-    version: typing.Optional[int] = None
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Saved query ID
+    """
+
+    name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Saved query name when the query was submitted
+    """
+
+    name_truncated: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the name snapshot was truncated
+    """
+
+    revision_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Saved query revision ID that was submitted
+    """
+
+    version: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Saved query version that was submitted
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

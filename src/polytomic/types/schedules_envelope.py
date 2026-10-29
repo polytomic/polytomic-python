@@ -8,7 +8,10 @@ from .bulk_bulk_sync_schedule import BulkBulkSyncSchedule
 
 
 class SchedulesEnvelope(UniversalBaseModel):
-    data: typing.Optional[typing.List[BulkBulkSyncSchedule]] = None
+    data: typing.Optional[typing.List[BulkBulkSyncSchedule]] = pydantic.Field(default=None)
+    """
+    Schedules configured on the bulk sync
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

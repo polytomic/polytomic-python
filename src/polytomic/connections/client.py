@@ -68,7 +68,7 @@ class ConnectionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.get_types()
@@ -92,7 +92,7 @@ class ConnectionsClient:
         Parameters
         ----------
         id : str
-            Connection type identifier (e.g. postgresql, salesforce, hubspot).
+            Connection type identifier (e.g. postgresql, salesforce, hubspot)
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -107,7 +107,7 @@ class ConnectionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.get_connection_type_schema(
@@ -142,6 +142,7 @@ class ConnectionsClient:
         Parameters
         ----------
         type : str
+            Connection type ID
 
         field : str
 
@@ -150,6 +151,7 @@ class ConnectionsClient:
         parameters : typing.Optional[typing.Dict[str, typing.Any]]
 
         query : typing.Optional[str]
+            Has no effect on the values returned.
 
         idempotency_key : typing.Optional[str]
 
@@ -166,7 +168,7 @@ class ConnectionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.get_type_parameter_values(
@@ -234,7 +236,7 @@ class ConnectionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.list()
@@ -278,14 +280,16 @@ class ConnectionsClient:
         type : str
 
         healthcheck_interval : typing.Optional[str]
-            Override interval for connection health checking.
+            Override interval for connection health checking
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policies : typing.Optional[typing.Sequence[str]]
+            Permissions policy IDs applied to the connection
 
         redirect_url : typing.Optional[str]
-            URL to redirect to after completing OAuth flow.
+            URL to redirect to after completing OAuth flow
 
         validate : typing.Optional[bool]
             Validate connection configuration.
@@ -305,7 +309,7 @@ class ConnectionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.create(
@@ -338,10 +342,10 @@ class ConnectionsClient:
         self,
         *,
         name: str,
-        redirect_url: str,
         connection: typing.Optional[str] = OMIT,
         dark: typing.Optional[bool] = OMIT,
         organization_id: typing.Optional[str] = OMIT,
+        redirect_url: typing.Optional[str] = OMIT,
         ttl: typing.Optional[int] = OMIT,
         type: typing.Optional[str] = OMIT,
         use_organization_name: typing.Optional[bool] = OMIT,
@@ -367,22 +371,23 @@ class ConnectionsClient:
         name : str
             Name of the new connection. Must be unique per organization.
 
-        redirect_url : str
-            URL to redirect to after connection is created.
-
         connection : typing.Optional[str]
-            The id of an existing connection to update.
+            The id of an existing connection to update
 
         dark : typing.Optional[bool]
-            Whether to use the dark theme for the Connect modal.
+            Whether to use the dark theme for the Connect modal
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
+
+        redirect_url : typing.Optional[str]
+            URL to redirect to after the hosted Connect flow finishes. Required for hosted Connect; omit it to mint a session for the embedded form (@polytomic/connect-react).
 
         ttl : typing.Optional[int]
             Connect session lifetime in seconds. Defaults to 300 and cannot exceed 604800.
 
         type : typing.Optional[str]
-            Connection type to create.
+            Connection type to create
 
         use_organization_name : typing.Optional[bool]
             Whether to display the target organization name instead of the partner name in the Connect modal. Defaults to false; organizations without a partner always display their organization name.
@@ -405,20 +410,19 @@ class ConnectionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.connect(
             name="Salesforce Connection",
-            redirect_url="redirect_url",
         )
         """
         _response = self._raw_client.connect(
             name=name,
-            redirect_url=redirect_url,
             connection=connection,
             dark=dark,
             organization_id=organization_id,
+            redirect_url=redirect_url,
             ttl=ttl,
             type=type,
             use_organization_name=use_organization_name,
@@ -453,7 +457,7 @@ class ConnectionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.get_connect_session()
@@ -487,10 +491,10 @@ class ConnectionsClient:
         Parameters
         ----------
         configuration : typing.Dict[str, typing.Any]
-            Connection configuration to test.
+            Connection configuration to test
 
         type : str
-            The type of connection to test.
+            The type of connection to test
 
         connection_id : typing.Optional[str]
             Optional existing connection ID to use as a base for testing. The provided configuration will be merged over the stored configuration for this connection before testing.
@@ -509,7 +513,7 @@ class ConnectionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.test_connection(
@@ -565,6 +569,7 @@ class ConnectionsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -579,7 +584,7 @@ class ConnectionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.get(
@@ -627,21 +632,25 @@ class ConnectionsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         configuration : typing.Dict[str, typing.Any]
 
         name : str
 
         healthcheck_interval : typing.Optional[str]
-            Override interval for connection health checking.
+            Override interval for connection health checking
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policies : typing.Optional[typing.Sequence[str]]
+            Permissions policy IDs applied to the connection. A non-empty list replaces the connection's policies and an empty or omitted list leaves them unchanged.
 
         reconnect : typing.Optional[bool]
 
         type : typing.Optional[str]
+            Ignored. A connection's type is fixed at creation.
 
         validate : typing.Optional[bool]
             Validate connection configuration.
@@ -661,7 +670,7 @@ class ConnectionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.update(
@@ -716,8 +725,10 @@ class ConnectionsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         force : typing.Optional[bool]
+            Delete the connection with the models and syncs that depend on it.
 
         idempotency_key : typing.Optional[str]
 
@@ -733,7 +744,7 @@ class ConnectionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.delete(
@@ -764,6 +775,7 @@ class ConnectionsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -778,7 +790,7 @@ class ConnectionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.get_parameter_values(
@@ -811,7 +823,7 @@ class ConnectionsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose API consumption should be returned.
+            Unique identifier of the connection whose API consumption should be returned
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -826,7 +838,7 @@ class ConnectionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.get_usage(
@@ -901,7 +913,7 @@ class AsyncConnectionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -931,7 +943,7 @@ class AsyncConnectionsClient:
         Parameters
         ----------
         id : str
-            Connection type identifier (e.g. postgresql, salesforce, hubspot).
+            Connection type identifier (e.g. postgresql, salesforce, hubspot)
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -948,7 +960,7 @@ class AsyncConnectionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -989,6 +1001,7 @@ class AsyncConnectionsClient:
         Parameters
         ----------
         type : str
+            Connection type ID
 
         field : str
 
@@ -997,6 +1010,7 @@ class AsyncConnectionsClient:
         parameters : typing.Optional[typing.Dict[str, typing.Any]]
 
         query : typing.Optional[str]
+            Has no effect on the values returned.
 
         idempotency_key : typing.Optional[str]
 
@@ -1015,7 +1029,7 @@ class AsyncConnectionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1091,7 +1105,7 @@ class AsyncConnectionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1141,14 +1155,16 @@ class AsyncConnectionsClient:
         type : str
 
         healthcheck_interval : typing.Optional[str]
-            Override interval for connection health checking.
+            Override interval for connection health checking
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policies : typing.Optional[typing.Sequence[str]]
+            Permissions policy IDs applied to the connection
 
         redirect_url : typing.Optional[str]
-            URL to redirect to after completing OAuth flow.
+            URL to redirect to after completing OAuth flow
 
         validate : typing.Optional[bool]
             Validate connection configuration.
@@ -1170,7 +1186,7 @@ class AsyncConnectionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1209,10 +1225,10 @@ class AsyncConnectionsClient:
         self,
         *,
         name: str,
-        redirect_url: str,
         connection: typing.Optional[str] = OMIT,
         dark: typing.Optional[bool] = OMIT,
         organization_id: typing.Optional[str] = OMIT,
+        redirect_url: typing.Optional[str] = OMIT,
         ttl: typing.Optional[int] = OMIT,
         type: typing.Optional[str] = OMIT,
         use_organization_name: typing.Optional[bool] = OMIT,
@@ -1238,22 +1254,23 @@ class AsyncConnectionsClient:
         name : str
             Name of the new connection. Must be unique per organization.
 
-        redirect_url : str
-            URL to redirect to after connection is created.
-
         connection : typing.Optional[str]
-            The id of an existing connection to update.
+            The id of an existing connection to update
 
         dark : typing.Optional[bool]
-            Whether to use the dark theme for the Connect modal.
+            Whether to use the dark theme for the Connect modal
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
+
+        redirect_url : typing.Optional[str]
+            URL to redirect to after the hosted Connect flow finishes. Required for hosted Connect; omit it to mint a session for the embedded form (@polytomic/connect-react).
 
         ttl : typing.Optional[int]
             Connect session lifetime in seconds. Defaults to 300 and cannot exceed 604800.
 
         type : typing.Optional[str]
-            Connection type to create.
+            Connection type to create
 
         use_organization_name : typing.Optional[bool]
             Whether to display the target organization name instead of the partner name in the Connect modal. Defaults to false; organizations without a partner always display their organization name.
@@ -1278,7 +1295,7 @@ class AsyncConnectionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1286,7 +1303,6 @@ class AsyncConnectionsClient:
         async def main() -> None:
             await client.connections.connect(
                 name="Salesforce Connection",
-                redirect_url="redirect_url",
             )
 
 
@@ -1294,10 +1310,10 @@ class AsyncConnectionsClient:
         """
         _response = await self._raw_client.connect(
             name=name,
-            redirect_url=redirect_url,
             connection=connection,
             dark=dark,
             organization_id=organization_id,
+            redirect_url=redirect_url,
             ttl=ttl,
             type=type,
             use_organization_name=use_organization_name,
@@ -1334,7 +1350,7 @@ class AsyncConnectionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1374,10 +1390,10 @@ class AsyncConnectionsClient:
         Parameters
         ----------
         configuration : typing.Dict[str, typing.Any]
-            Connection configuration to test.
+            Connection configuration to test
 
         type : str
-            The type of connection to test.
+            The type of connection to test
 
         connection_id : typing.Optional[str]
             Optional existing connection ID to use as a base for testing. The provided configuration will be merged over the stored configuration for this connection before testing.
@@ -1398,7 +1414,7 @@ class AsyncConnectionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1462,6 +1478,7 @@ class AsyncConnectionsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1478,7 +1495,7 @@ class AsyncConnectionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1532,21 +1549,25 @@ class AsyncConnectionsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         configuration : typing.Dict[str, typing.Any]
 
         name : str
 
         healthcheck_interval : typing.Optional[str]
-            Override interval for connection health checking.
+            Override interval for connection health checking
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policies : typing.Optional[typing.Sequence[str]]
+            Permissions policy IDs applied to the connection. A non-empty list replaces the connection's policies and an empty or omitted list leaves them unchanged.
 
         reconnect : typing.Optional[bool]
 
         type : typing.Optional[str]
+            Ignored. A connection's type is fixed at creation.
 
         validate : typing.Optional[bool]
             Validate connection configuration.
@@ -1568,7 +1589,7 @@ class AsyncConnectionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1629,8 +1650,10 @@ class AsyncConnectionsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         force : typing.Optional[bool]
+            Delete the connection with the models and syncs that depend on it.
 
         idempotency_key : typing.Optional[str]
 
@@ -1648,7 +1671,7 @@ class AsyncConnectionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1685,6 +1708,7 @@ class AsyncConnectionsClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1701,7 +1725,7 @@ class AsyncConnectionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1740,7 +1764,7 @@ class AsyncConnectionsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose API consumption should be returned.
+            Unique identifier of the connection whose API consumption should be returned
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1757,7 +1781,7 @@ class AsyncConnectionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

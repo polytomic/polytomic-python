@@ -13,15 +13,30 @@ class Override(UniversalBaseModel):
     Either `field` or `field_id` must be provided. If `field_id` is provided, `field` is ignored.
     """
 
-    field: typing.Optional[Source] = None
-    field_id: typing.Optional[str] = pydantic.Field(default=None)
+    field: typing.Optional[Source] = pydantic.Field(default=None)
     """
-    Field ID of the model field to override.
+    Model field whose value is overridden
     """
 
-    function: typing.Optional[FilterFunction] = None
-    override: typing.Optional[typing.Any] = None
-    value: typing.Optional[typing.Any] = None
+    field_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Field ID of the model field to override
+    """
+
+    function: typing.Optional[FilterFunction] = pydantic.Field(default=None)
+    """
+    Comparison that decides when the override applies
+    """
+
+    override: typing.Optional[typing.Any] = pydantic.Field(default=None)
+    """
+    Value written in place of the field value when the condition matches
+    """
+
+    value: typing.Optional[typing.Any] = pydantic.Field(default=None)
+    """
+    Value the field is compared against
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

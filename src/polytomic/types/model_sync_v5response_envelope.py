@@ -8,7 +8,10 @@ from .model_sync_v5response import ModelSyncV5Response
 
 
 class ModelSyncV5ResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[ModelSyncV5Response] = None
+    data: typing.Optional[ModelSyncV5Response] = pydantic.Field(default=None)
+    """
+    The model sync
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

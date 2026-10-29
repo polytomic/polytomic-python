@@ -9,12 +9,12 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class ConnectCardResponse(UniversalBaseModel):
     redirect_url: typing.Optional[str] = pydantic.Field(default=None)
     """
-    URL that opens the Polytomic Connect flow for creating or reconnecting a Connection.
+    URL that opens the hosted Polytomic Connect flow for creating or reconnecting a Connection. Empty when the request has no redirect_url.
     """
 
     token: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Token for the Polytomic Connect session.
+    Token for the Polytomic Connect session
     """
 
     if IS_PYDANTIC_V2:

@@ -8,7 +8,10 @@ from .execute_harbor_saved_query_envelope_data import ExecuteHarborSavedQueryEnv
 
 
 class ExecuteHarborSavedQueryEnvelope(UniversalBaseModel):
-    data: typing.Optional[ExecuteHarborSavedQueryEnvelopeData] = None
+    data: typing.Optional[ExecuteHarborSavedQueryEnvelopeData] = pydantic.Field(default=None)
+    """
+    The submitted query
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

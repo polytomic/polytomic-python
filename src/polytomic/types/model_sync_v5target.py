@@ -7,8 +7,16 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class ModelSyncV5Target(UniversalBaseModel):
-    configuration: typing.Optional[typing.Dict[str, typing.Any]] = None
-    connection_id: str
+    configuration: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
+    """
+    Destination-specific settings for the target object
+    """
+
+    connection_id: str = pydantic.Field()
+    """
+    Connection ID of the destination
+    """
+
     create: typing.Optional[typing.Dict[str, str]] = pydantic.Field(default=None)
     """
     Create a new target object with these properties.
@@ -21,10 +29,14 @@ class ModelSyncV5Target(UniversalBaseModel):
 
     new_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Name for a new target object.
+    Name for a new target object
     """
 
-    object: typing.Optional[str] = None
+    object: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Destination object the sync writes to
+    """
+
     search_values: typing.Optional[typing.Dict[str, typing.Any]] = None
 
     if IS_PYDANTIC_V2:

@@ -10,42 +10,42 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class HarborResponse(UniversalBaseModel):
     backing_connection_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Connection that provides the Harbor's queryable data store.
+    Connection that provides the Harbor's queryable data store
     """
 
     backing_mode: typing.Optional[str] = pydantic.Field(default=None)
     """
-    How the Harbor's queryable data store is provided.
+    How the Harbor's queryable data store is provided
     """
 
     created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the Harbor was created.
+    When the Harbor was created
     """
 
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Short description of the Harbor.
+    Short description of the Harbor
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the Harbor.
+    Unique identifier of the Harbor
     """
 
     mcp_server_url: typing.Optional[str] = pydantic.Field(default=None)
     """
-    MCP server URL for the Harbor.
+    MCP server URL for the Harbor
     """
 
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Human-readable Harbor name.
+    Human-readable Harbor name
     """
 
     organization_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Organization that owns the Harbor.
+    Organization that owns the Harbor
     """
 
     status: typing.Optional[str] = pydantic.Field(default=None)
@@ -55,7 +55,7 @@ class HarborResponse(UniversalBaseModel):
 
     updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the Harbor was last updated.
+    When the Harbor was last updated
     """
 
     if IS_PYDANTIC_V2:

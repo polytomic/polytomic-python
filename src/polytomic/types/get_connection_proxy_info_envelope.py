@@ -8,7 +8,10 @@ from .connection_proxy_info_response import ConnectionProxyInfoResponse
 
 
 class GetConnectionProxyInfoEnvelope(UniversalBaseModel):
-    data: typing.Optional[ConnectionProxyInfoResponse] = None
+    data: typing.Optional[ConnectionProxyInfoResponse] = pydantic.Field(default=None)
+    """
+    The connection proxy contract
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

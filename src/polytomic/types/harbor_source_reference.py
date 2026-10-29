@@ -9,7 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class HarborSourceReference(UniversalBaseModel):
     connection_id: str = pydantic.Field()
     """
-    Source Connection the documented table belongs to.
+    Source Connection the documented table belongs to: the bulk sync's source, or the model's Connection
     """
 
     fields: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
@@ -17,9 +17,14 @@ class HarborSourceReference(UniversalBaseModel):
     Source field identifiers to translate. Fields not listed are not returned.
     """
 
-    schema_id: str = pydantic.Field()
+    model_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Source schema identifier, exactly as source schema discovery reports it.
+    Model identifier for a table a model sync delivers. Fields are then model field identifiers. Exactly one of schema_id and model_id is required.
+    """
+
+    schema_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Source schema identifier, exactly as source schema discovery reports it, for a table a bulk sync delivers. Exactly one of schema_id and model_id is required.
     """
 
     if IS_PYDANTIC_V2:

@@ -7,10 +7,25 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class ModelModelFieldRequest(UniversalBaseModel):
-    example: typing.Optional[str] = None
-    label: str
-    name: str
-    type: str
+    example: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Example value of the field
+    """
+
+    label: str = pydantic.Field()
+    """
+    Display label of the field
+    """
+
+    name: str = pydantic.Field()
+    """
+    Name of the field
+    """
+
+    type: str = pydantic.Field()
+    """
+    Data type of the field
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -53,7 +53,7 @@ class PoliciesClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.permissions.policies.list()
@@ -83,6 +83,7 @@ class PoliciesClient:
         name : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policy_actions : typing.Optional[typing.Sequence[PolicyAction]]
 
@@ -101,7 +102,7 @@ class PoliciesClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.permissions.policies.create(
@@ -127,6 +128,7 @@ class PoliciesClient:
         Parameters
         ----------
         id : str
+            Policy ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -141,7 +143,7 @@ class PoliciesClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.permissions.policies.get(
@@ -173,10 +175,12 @@ class PoliciesClient:
         Parameters
         ----------
         id : str
+            Policy ID
 
         name : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policy_actions : typing.Optional[typing.Sequence[PolicyAction]]
 
@@ -195,7 +199,7 @@ class PoliciesClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.permissions.policies.update(
@@ -229,6 +233,7 @@ class PoliciesClient:
         Parameters
         ----------
         id : str
+            Policy ID
 
         idempotency_key : typing.Optional[str]
 
@@ -244,7 +249,7 @@ class PoliciesClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.permissions.policies.delete(
@@ -297,7 +302,7 @@ class AsyncPoliciesClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -333,6 +338,7 @@ class AsyncPoliciesClient:
         name : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policy_actions : typing.Optional[typing.Sequence[PolicyAction]]
 
@@ -353,7 +359,7 @@ class AsyncPoliciesClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -385,6 +391,7 @@ class AsyncPoliciesClient:
         Parameters
         ----------
         id : str
+            Policy ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -401,7 +408,7 @@ class AsyncPoliciesClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -439,10 +446,12 @@ class AsyncPoliciesClient:
         Parameters
         ----------
         id : str
+            Policy ID
 
         name : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policy_actions : typing.Optional[typing.Sequence[PolicyAction]]
 
@@ -463,7 +472,7 @@ class AsyncPoliciesClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -503,6 +512,7 @@ class AsyncPoliciesClient:
         Parameters
         ----------
         id : str
+            Policy ID
 
         idempotency_key : typing.Optional[str]
 
@@ -520,7 +530,7 @@ class AsyncPoliciesClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

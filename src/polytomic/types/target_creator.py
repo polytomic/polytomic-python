@@ -10,12 +10,12 @@ from .target_property_values import TargetPropertyValues
 class TargetCreator(UniversalBaseModel):
     properties: typing.Optional[typing.List[TargetPropertyValues]] = pydantic.Field(default=None)
     """
-    The properties that are required for target creation.
+    The properties that are required for target creation
     """
 
     supported: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if the connection supports target creation.
+    True if the connection supports target creation
     """
 
     if IS_PYDANTIC_V2:

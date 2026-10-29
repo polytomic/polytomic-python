@@ -14,13 +14,25 @@ from .search_match_schema import SearchMatchSchema
 class SearchMatch(UniversalBaseModel):
     attributes: typing.Optional[typing.List[SearchMatchAttribute]] = pydantic.Field(default=None)
     """
-    Indexed attributes contributing to this result, with matching query terms.
+    Indexed attributes contributing to this result, with matching query terms
     """
 
-    mapping: typing.Optional[SearchMatchMapping] = None
+    mapping: typing.Optional[SearchMatchMapping] = pydantic.Field(default=None)
+    """
+    Saved mapping context shared by these attributes; absent for resource metadata
+    """
+
     schema_: typing_extensions.Annotated[
-        typing.Optional[SearchMatchSchema], FieldMetadata(alias="schema"), pydantic.Field(alias="schema")
+        typing.Optional[SearchMatchSchema],
+        FieldMetadata(alias="schema"),
+        pydantic.Field(
+            alias="schema",
+            description="Enabled Bulk Sync schema context shared by these attributes; absent for resource metadata",
+        ),
     ] = None
+    """
+    Enabled Bulk Sync schema context shared by these attributes; absent for resource metadata
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

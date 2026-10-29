@@ -15,7 +15,7 @@ class RunQueryResult(UniversalBaseModel):
 
     error: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Error message if the query failed.
+    Error message if the query failed
     """
 
     expires: typing.Optional[str] = pydantic.Field(default=None)
@@ -35,10 +35,13 @@ class RunQueryResult(UniversalBaseModel):
 
     results: typing.Optional[typing.List[typing.Dict[str, typing.Any]]] = pydantic.Field(default=None)
     """
-    The query results, returned as an array of objects.
+    The query results, returned as an array of objects
     """
 
-    status: typing.Optional[QueryStatus] = None
+    status: typing.Optional[QueryStatus] = pydantic.Field(default=None)
+    """
+    Current query status. The terminal statuses are done, failed, and unknown. Unknown means execution started but its durable terminal result was lost or expired.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

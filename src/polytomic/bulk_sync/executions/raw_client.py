@@ -146,7 +146,7 @@ class RawExecutionsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         page_token : typing.Optional[str]
             Pagination cursor returned in the previous response. Omit on the first request.
@@ -227,10 +227,10 @@ class RawExecutionsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         exec_id : str
-            Unique identifier of the execution.
+            Unique identifier of the execution
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -299,10 +299,10 @@ class RawExecutionsClient:
         Parameters
         ----------
         id : str
-            The bulk sync ID.
+            The bulk sync ID
 
         exec_id : str
-            The execution ID to cancel.
+            The execution ID to cancel
 
         idempotency_key : typing.Optional[str]
 
@@ -393,8 +393,10 @@ class RawExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Bulk sync ID
 
         execution_id : str
+            Bulk sync execution ID
 
         limit : typing.Optional[int]
             Maximum number of entries to return. Values above the logger retention limit are capped to 50.
@@ -504,10 +506,10 @@ class RawExecutionsClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         execution_id : str
-            Unique identifier of the execution whose log files should be listed.
+            Unique identifier of the execution whose log files should be listed
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -583,10 +585,10 @@ class RawExecutionsClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         execution_id : str
-            Unique identifier of the execution whose logs should be exported.
+            Unique identifier of the execution whose logs should be exported
 
         notify : typing.Optional[bool]
             Send a notification to the user when the logs are ready for download.
@@ -684,11 +686,13 @@ class RawExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Bulk sync ID
 
         execution_id : str
+            Bulk sync execution ID
 
         schema_id : str
-            Schema identifier for schema-scoped console logs.
+            Schema identifier for schema-scoped console logs
 
         limit : typing.Optional[int]
             Maximum number of entries to return. Values above the logger retention limit are capped to 50.
@@ -795,9 +799,10 @@ class RawExecutionsClient:
         Parameters
         ----------
         connection_id : str
+            Connection ID
 
         sync_id : typing.Optional[str]
-            Optional bulk sync ID for sync-scoped ingestion logs.
+            Optional bulk sync ID for sync-scoped ingestion logs
 
         limit : typing.Optional[int]
             Maximum number of entries to return. Values above the logger retention limit are capped to 50.
@@ -1011,7 +1016,7 @@ class AsyncRawExecutionsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         page_token : typing.Optional[str]
             Pagination cursor returned in the previous response. Omit on the first request.
@@ -1092,10 +1097,10 @@ class AsyncRawExecutionsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         exec_id : str
-            Unique identifier of the execution.
+            Unique identifier of the execution
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1164,10 +1169,10 @@ class AsyncRawExecutionsClient:
         Parameters
         ----------
         id : str
-            The bulk sync ID.
+            The bulk sync ID
 
         exec_id : str
-            The execution ID to cancel.
+            The execution ID to cancel
 
         idempotency_key : typing.Optional[str]
 
@@ -1258,8 +1263,10 @@ class AsyncRawExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Bulk sync ID
 
         execution_id : str
+            Bulk sync execution ID
 
         limit : typing.Optional[int]
             Maximum number of entries to return. Values above the logger retention limit are capped to 50.
@@ -1369,10 +1376,10 @@ class AsyncRawExecutionsClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         execution_id : str
-            Unique identifier of the execution whose log files should be listed.
+            Unique identifier of the execution whose log files should be listed
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1448,10 +1455,10 @@ class AsyncRawExecutionsClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         execution_id : str
-            Unique identifier of the execution whose logs should be exported.
+            Unique identifier of the execution whose logs should be exported
 
         notify : typing.Optional[bool]
             Send a notification to the user when the logs are ready for download.
@@ -1549,11 +1556,13 @@ class AsyncRawExecutionsClient:
         Parameters
         ----------
         sync_id : str
+            Bulk sync ID
 
         execution_id : str
+            Bulk sync execution ID
 
         schema_id : str
-            Schema identifier for schema-scoped console logs.
+            Schema identifier for schema-scoped console logs
 
         limit : typing.Optional[int]
             Maximum number of entries to return. Values above the logger retention limit are capped to 50.
@@ -1660,9 +1669,10 @@ class AsyncRawExecutionsClient:
         Parameters
         ----------
         connection_id : str
+            Connection ID
 
         sync_id : typing.Optional[str]
-            Optional bulk sync ID for sync-scoped ingestion logs.
+            Optional bulk sync ID for sync-scoped ingestion logs
 
         limit : typing.Optional[int]
             Maximum number of entries to return. Values above the logger retention limit are capped to 50.

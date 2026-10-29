@@ -8,8 +8,15 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class HarborActionPreparation(UniversalBaseModel):
-    execution_id: typing.Optional[str] = None
-    expires_at: typing.Optional[dt.datetime] = None
+    execution_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Execution ID of the prepared action
+    """
+
+    expires_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the prepared action expires
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

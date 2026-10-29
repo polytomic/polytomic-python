@@ -8,7 +8,10 @@ from .target_response import TargetResponse
 
 
 class TargetResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[TargetResponse] = None
+    data: typing.Optional[TargetResponse] = pydantic.Field(default=None)
+    """
+    The target object and its fields
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

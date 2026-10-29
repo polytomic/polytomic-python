@@ -8,10 +8,14 @@ from .types_definition import TypesDefinition
 
 
 class UserFieldRequest(UniversalBaseModel):
-    definition: typing.Optional[TypesDefinition] = None
+    definition: typing.Optional[TypesDefinition] = pydantic.Field(default=None)
+    """
+    Detailed type of the field, such as "bigint" or ["decimal", {"precision": 10, "scale": 2}]; it must be consistent with type.
+    """
+
     example: typing.Optional[typing.Any] = pydantic.Field(default=None)
     """
-    Example value shown in the UI and used as a hint for downstream consumers.
+    Example value shown in the UI and used as a hint for downstream consumers
     """
 
     field_id: str = pydantic.Field()
@@ -21,7 +25,7 @@ class UserFieldRequest(UniversalBaseModel):
 
     label: str = pydantic.Field()
     """
-    Human-readable label shown to users selecting this field in the app.
+    Human-readable label shown to users selecting this field in the app
     """
 
     path: typing.Optional[str] = pydantic.Field(default=None)
@@ -31,7 +35,7 @@ class UserFieldRequest(UniversalBaseModel):
 
     type: str = pydantic.Field()
     """
-    One of: string, number, boolean, datetime, array, object, binary.
+    One of: string, number, boolean, datetime, array, object, binary
     """
 
     if IS_PYDANTIC_V2:

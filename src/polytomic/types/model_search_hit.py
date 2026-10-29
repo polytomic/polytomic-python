@@ -9,17 +9,40 @@ from .search_result_links import SearchResultLinks
 
 
 class ModelSearchHit(UniversalBaseModel):
-    links: SearchResultLinks
-    matches: typing.Optional[typing.List[SearchMatch]] = pydantic.Field(default=None)
+    links: SearchResultLinks = pydantic.Field()
     """
-    Contributing attributes grouped by saved mapping context, with one group for resource metadata.
+    API paths of the model and its connection
     """
 
-    model_connection_id: str
-    model_connection_name: str
-    model_connection_type: str
-    model_id: str
-    model_name: str
+    matches: typing.Optional[typing.List[SearchMatch]] = pydantic.Field(default=None)
+    """
+    Contributing attributes grouped by saved mapping context, with one group for resource metadata
+    """
+
+    model_connection_id: str = pydantic.Field()
+    """
+    Connection ID of the model
+    """
+
+    model_connection_name: str = pydantic.Field()
+    """
+    Name of the model's connection
+    """
+
+    model_connection_type: str = pydantic.Field()
+    """
+    Connection type of the model's connection
+    """
+
+    model_id: str = pydantic.Field()
+    """
+    Model ID
+    """
+
+    model_name: str = pydantic.Field()
+    """
+    Model name
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

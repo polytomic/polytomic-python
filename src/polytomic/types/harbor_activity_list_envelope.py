@@ -10,8 +10,15 @@ from .pagination_details import PaginationDetails
 
 
 class HarborActivityListEnvelope(UniversalBaseModel):
-    data: typing.Optional[typing.List["HarboractivityapiHarborActivityEvent"]] = None
-    pagination: typing.Optional[PaginationDetails] = None
+    data: typing.Optional[typing.List["HarboractivityapiHarborActivityEvent"]] = pydantic.Field(default=None)
+    """
+    Activity events on this page
+    """
+
+    pagination: typing.Optional[PaginationDetails] = pydantic.Field(default=None)
+    """
+    Pagination details for the next page
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

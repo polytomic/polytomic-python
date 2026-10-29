@@ -8,7 +8,10 @@ from .harbor_api_key_created_response import HarborApiKeyCreatedResponse
 
 
 class HarborKeyEnvelope(UniversalBaseModel):
-    data: typing.Optional[HarborApiKeyCreatedResponse] = None
+    data: typing.Optional[HarborApiKeyCreatedResponse] = pydantic.Field(default=None)
+    """
+    The created credential
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

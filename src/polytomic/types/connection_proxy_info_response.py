@@ -22,39 +22,62 @@ class ConnectionProxyInfoResponse(UniversalBaseModel):
     backend_type: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="backendType"),
-        pydantic.Field(alias="backendType", description="Connection backend identifier (e.g. hubspot, salesforce)."),
+        pydantic.Field(alias="backendType", description="Connection backend identifier (e.g. hubspot, salesforce)"),
     ] = None
     """
-    Connection backend identifier (e.g. hubspot, salesforce).
+    Connection backend identifier (e.g. hubspot, salesforce)
     """
 
     connection_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="connectionId"),
         pydantic.Field(
-            alias="connectionId", description="Unique identifier of the connection the proxy contract applies to."
+            alias="connectionId", description="Unique identifier of the connection the proxy contract applies to"
         ),
     ] = None
     """
-    Unique identifier of the connection the proxy contract applies to.
+    Unique identifier of the connection the proxy contract applies to
     """
 
     inherited_base: typing_extensions.Annotated[
         typing.Optional[ConnectionProxyInheritedBase],
         FieldMetadata(alias="inheritedBase"),
-        pydantic.Field(alias="inheritedBase"),
+        pydantic.Field(
+            alias="inheritedBase",
+            description="Base URL, query parameters, and headers that the proxy automatically applies to every outbound request. For connections that expose more than one API, this describes the default API.",
+        ),
     ] = None
+    """
+    Base URL, query parameters, and headers that the proxy automatically applies to every outbound request. For connections that expose more than one API, this describes the default API.
+    """
+
     merge_rules: typing_extensions.Annotated[
         typing.Optional[ConnectionProxyMergeRules],
         FieldMetadata(alias="mergeRules"),
-        pydantic.Field(alias="mergeRules"),
+        pydantic.Field(
+            alias="mergeRules",
+            description="Rules describing how inherited query parameters and headers are merged with caller-supplied values",
+        ),
     ] = None
+    """
+    Rules describing how inherited query parameters and headers are merged with caller-supplied values
+    """
+
     request_contract: typing_extensions.Annotated[
         typing.Optional[ConnectionProxyContract],
         FieldMetadata(alias="requestContract"),
-        pydantic.Field(alias="requestContract"),
+        pydantic.Field(
+            alias="requestContract", description="Allowed request shapes, limits, and rate limits enforced by the proxy"
+        ),
     ] = None
-    stats: typing.Optional[ConnectionProxyStats] = None
+    """
+    Allowed request shapes, limits, and rate limits enforced by the proxy
+    """
+
+    stats: typing.Optional[ConnectionProxyStats] = pydantic.Field(default=None)
+    """
+    Usage statistics for the connection over the last 24 hours
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

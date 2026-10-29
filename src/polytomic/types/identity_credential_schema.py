@@ -10,31 +10,39 @@ from .identity_credential_harbor_schema import IdentityCredentialHarborSchema
 
 
 class IdentityCredentialSchema(UniversalBaseModel):
-    api_key_profile: typing.Optional[IdentityCredentialApiKeyProfileSchema] = None
-    expires_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    api_key_profile: typing.Optional[IdentityCredentialApiKeyProfileSchema] = pydantic.Field(default=None)
     """
-    Provider expiry of a temporary API key.
+    Profile metadata and capabilities for profile-backed API keys
     """
 
-    harbor: typing.Optional[IdentityCredentialHarborSchema] = None
+    expires_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    Provider expiry of a temporary API key
+    """
+
+    harbor: typing.Optional[IdentityCredentialHarborSchema] = pydantic.Field(default=None)
+    """
+    Authoritative Harbor identity for credentials backed by a Harbor-owned profile
+    """
+
     method: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Authentication method used for the request.
+    Authentication method used for the request
     """
 
     mode: typing.Optional[str] = pydantic.Field(default=None)
     """
-    API key mode applied to the credential when available.
+    API key mode applied to the credential when available
     """
 
     oauth_client_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    OAuth client ID for OAuth-issued API keys.
+    OAuth client ID for OAuth-issued API keys
     """
 
     oauth_resource: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Protected resource URL this OAuth-issued credential is bound to.
+    Protected resource URL this OAuth-issued credential is bound to
     """
 
     if IS_PYDANTIC_V2:

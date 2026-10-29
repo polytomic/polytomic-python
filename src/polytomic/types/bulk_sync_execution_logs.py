@@ -13,10 +13,10 @@ class BulkSyncExecutionLogs(UniversalBaseModel):
     expires: typing_extensions.Annotated[
         typing.Optional[dt.datetime],
         FieldMetadata(alias="Expires"),
-        pydantic.Field(alias="Expires", description="Timestamp at which the signed URLs in URLs stop working."),
+        pydantic.Field(alias="Expires", description="Timestamp at which the signed URLs in URLs stop working"),
     ] = None
     """
-    Timestamp at which the signed URLs in URLs stop working.
+    Timestamp at which the signed URLs in URLs stop working
     """
 
     ur_ls: typing_extensions.Annotated[

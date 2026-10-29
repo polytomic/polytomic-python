@@ -8,7 +8,10 @@ from .resolve_harbor_source_mappings_envelope_data import ResolveHarborSourceMap
 
 
 class ResolveHarborSourceMappingsEnvelope(UniversalBaseModel):
-    data: typing.Optional[ResolveHarborSourceMappingsEnvelopeData] = None
+    data: typing.Optional[ResolveHarborSourceMappingsEnvelopeData] = pydantic.Field(default=None)
+    """
+    The resolved source mappings
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

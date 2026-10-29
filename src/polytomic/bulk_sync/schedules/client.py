@@ -38,7 +38,7 @@ class SchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync whose schedules should be returned.
+            Unique identifier of the bulk sync whose schedules should be returned
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -53,7 +53,7 @@ class SchedulesClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.schedules.list(
@@ -84,9 +84,10 @@ class SchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync to add a schedule to.
+            Unique identifier of the bulk sync to add a schedule to
 
         schedule : BulkSyncScheduleApi
+            Bulk sync schedule. Schedule times are interpreted in UTC.
 
         idempotency_key : typing.Optional[str]
 
@@ -103,7 +104,7 @@ class SchedulesClient:
         from polytomic import BulkSyncScheduleApi, Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.schedules.create(
@@ -134,10 +135,10 @@ class SchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         schedule_id : str
-            Unique identifier of the schedule.
+            Unique identifier of the schedule
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -152,7 +153,7 @@ class SchedulesClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.schedules.get(
@@ -182,12 +183,13 @@ class SchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         schedule_id : str
-            Unique identifier of the schedule to update.
+            Unique identifier of the schedule to update
 
         schedule : BulkSyncScheduleApi
+            Bulk sync schedule. Schedule times are interpreted in UTC.
 
         idempotency_key : typing.Optional[str]
 
@@ -204,7 +206,7 @@ class SchedulesClient:
         from polytomic import BulkSyncScheduleApi, Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.schedules.update(
@@ -237,10 +239,10 @@ class SchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         schedule_id : str
-            Unique identifier of the schedule to delete.
+            Unique identifier of the schedule to delete
 
         idempotency_key : typing.Optional[str]
 
@@ -256,7 +258,7 @@ class SchedulesClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.schedules.delete(
@@ -295,7 +297,7 @@ class AsyncSchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync whose schedules should be returned.
+            Unique identifier of the bulk sync whose schedules should be returned
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -312,7 +314,7 @@ class AsyncSchedulesClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -349,9 +351,10 @@ class AsyncSchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync to add a schedule to.
+            Unique identifier of the bulk sync to add a schedule to
 
         schedule : BulkSyncScheduleApi
+            Bulk sync schedule. Schedule times are interpreted in UTC.
 
         idempotency_key : typing.Optional[str]
 
@@ -370,7 +373,7 @@ class AsyncSchedulesClient:
         from polytomic import AsyncPolytomic, BulkSyncScheduleApi
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -407,10 +410,10 @@ class AsyncSchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         schedule_id : str
-            Unique identifier of the schedule.
+            Unique identifier of the schedule
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -427,7 +430,7 @@ class AsyncSchedulesClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -463,12 +466,13 @@ class AsyncSchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         schedule_id : str
-            Unique identifier of the schedule to update.
+            Unique identifier of the schedule to update
 
         schedule : BulkSyncScheduleApi
+            Bulk sync schedule. Schedule times are interpreted in UTC.
 
         idempotency_key : typing.Optional[str]
 
@@ -487,7 +491,7 @@ class AsyncSchedulesClient:
         from polytomic import AsyncPolytomic, BulkSyncScheduleApi
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -526,10 +530,10 @@ class AsyncSchedulesClient:
         Parameters
         ----------
         sync_id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         schedule_id : str
-            Unique identifier of the schedule to delete.
+            Unique identifier of the schedule to delete
 
         idempotency_key : typing.Optional[str]
 
@@ -547,7 +551,7 @@ class AsyncSchedulesClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

@@ -9,17 +9,17 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class HarborActionSourceConnectionResponse(UniversalBaseModel):
     connection_type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Connection backend type.
+    Connection backend type
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Eligible source Connection ID.
+    Eligible source Connection ID
     """
 
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Connection name.
+    Connection name
     """
 
     if IS_PYDANTIC_V2:

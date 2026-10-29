@@ -8,7 +8,10 @@ from .schema import Schema
 
 
 class HarborConnectionSchemaEnvelope(UniversalBaseModel):
-    data: typing.Optional[Schema] = None
+    data: typing.Optional[Schema] = pydantic.Field(default=None)
+    """
+    The schema
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

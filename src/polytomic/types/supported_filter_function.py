@@ -9,15 +9,19 @@ from .pick_value import PickValue
 
 
 class SupportedFilterFunction(UniversalBaseModel):
-    id: typing.Optional[FilterFunction] = None
+    id: typing.Optional[FilterFunction] = pydantic.Field(default=None)
+    """
+    Identifier of the comparison; use this value as a target filter condition's function.
+    """
+
     label: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Human-readable label for the comparison.
+    Human-readable label for the comparison
     """
 
     multi_value: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if this comparison takes a list of values rather than a single one.
+    True if this comparison takes a list of values rather than a single one
     """
 
     requires_value: typing.Optional[bool] = pydantic.Field(default=None)

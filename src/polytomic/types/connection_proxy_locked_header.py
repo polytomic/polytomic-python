@@ -9,12 +9,12 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class ConnectionProxyLockedHeader(UniversalBaseModel):
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Header name.
+    Header name
     """
 
     redacted: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True when the header value was redacted before returning it.
+    True when the header value was redacted before returning it
     """
 
     value: typing.Optional[str] = pydantic.Field(default=None)

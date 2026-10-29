@@ -17,7 +17,7 @@ class WebhookDelivery(UniversalBaseModel):
     id: typing.Optional[str] = None
     response_body: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Response content returned by the webhook endpoint.
+    Response content returned by the webhook endpoint
     """
 
     status_code: typing.Optional[int] = None

@@ -9,8 +9,15 @@ from .model_response import ModelResponse
 
 
 class ModelResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[ModelResponse] = None
-    job: typing.Optional[JobResponse] = None
+    data: typing.Optional[ModelResponse] = pydantic.Field(default=None)
+    """
+    The model
+    """
+
+    job: typing.Optional[JobResponse] = pydantic.Field(default=None)
+    """
+    Background job running the request when async is true
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

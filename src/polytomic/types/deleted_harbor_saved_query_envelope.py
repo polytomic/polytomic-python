@@ -8,7 +8,10 @@ from .deleted_harbor_saved_query_envelope_data import DeletedHarborSavedQueryEnv
 
 
 class DeletedHarborSavedQueryEnvelope(UniversalBaseModel):
-    data: typing.Optional[DeletedHarborSavedQueryEnvelopeData] = None
+    data: typing.Optional[DeletedHarborSavedQueryEnvelopeData] = pydantic.Field(default=None)
+    """
+    The archived saved query
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

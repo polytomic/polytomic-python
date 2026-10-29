@@ -8,7 +8,10 @@ from .harbor_response import HarborResponse
 
 
 class HarborEnvelope(UniversalBaseModel):
-    data: typing.Optional[HarborResponse] = None
+    data: typing.Optional[HarborResponse] = pydantic.Field(default=None)
+    """
+    The Harbor
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -58,10 +58,10 @@ class RawSchemasClient:
         Parameters
         ----------
         connection_id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         schema_id : str
-            Identifier of the schema the fields belong to.
+            Identifier of the schema the fields belong to
 
         fields : typing.Optional[typing.Sequence[UserFieldRequest]]
             Fields to create or update on the schema. Existing user-defined fields with the same field_id are replaced.
@@ -163,13 +163,13 @@ class RawSchemasClient:
         Parameters
         ----------
         connection_id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         schema_id : str
-            Identifier of the schema the field belongs to.
+            Identifier of the schema the field belongs to
 
         field_id : str
-            Identifier of the user-defined field to delete.
+            Identifier of the user-defined field to delete
 
         idempotency_key : typing.Optional[str]
 
@@ -257,21 +257,22 @@ class RawSchemasClient:
         Parameters
         ----------
         connection_id : str
-            Connection holding the schema.
+            Connection holding the schema
 
         schema_id : str
-            Schema identifier.
+            Schema identifier
 
         field_id : str
-            Field identifier within the schema.
+            Field identifier within the schema
 
         definition : typing.Optional[TypesDefinition]
+            Detailed type of the field, such as "bigint" or ["decimal", {"precision": 10, "scale": 2}]; it must be consistent with the field's type.
 
         example : typing.Optional[typing.Any]
-            Sample value surfaced in the UI.
+            Sample value surfaced in the UI
 
         label : typing.Optional[str]
-            Human-readable label for the field.
+            Human-readable label for the field
 
         path : typing.Optional[str]
             JSONPath used to extract the field from each source record; only meaningful for document-style backends. Pass an empty string to clear an existing path.
@@ -390,10 +391,10 @@ class RawSchemasClient:
         Parameters
         ----------
         connection_id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         schema_id : str
-            Identifier of the schema whose primary keys are being overridden.
+            Identifier of the schema whose primary keys are being overridden
 
         fields : typing.Optional[typing.Sequence[SchemaPrimaryKeyOverrideInput]]
             Ordered list of source fields that together form the primary key. Replaces any existing override; supply an empty list to clear.
@@ -489,10 +490,10 @@ class RawSchemasClient:
         Parameters
         ----------
         connection_id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         schema_id : str
-            Identifier of the schema whose primary key override should be cleared.
+            Identifier of the schema whose primary key override should be cleared
 
         idempotency_key : typing.Optional[str]
 
@@ -592,7 +593,7 @@ class RawSchemasClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose schema cache should be refreshed.
+            Unique identifier of the connection whose schema cache should be refreshed
 
         idempotency_key : typing.Optional[str]
 
@@ -685,7 +686,7 @@ class RawSchemasClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose schema cache status should be returned.
+            Unique identifier of the connection whose schema cache status should be returned
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -773,7 +774,7 @@ class RawSchemasClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         schema_id : str
             Identifier of the schema within the connection. Format depends on the connection type (e.g. schema.table for databases, object name for SaaS backends).
@@ -867,10 +868,10 @@ class RawSchemasClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         schema_id : str
-            Identifier of the schema within the connection.
+            Identifier of the schema within the connection
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -982,10 +983,10 @@ class AsyncRawSchemasClient:
         Parameters
         ----------
         connection_id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         schema_id : str
-            Identifier of the schema the fields belong to.
+            Identifier of the schema the fields belong to
 
         fields : typing.Optional[typing.Sequence[UserFieldRequest]]
             Fields to create or update on the schema. Existing user-defined fields with the same field_id are replaced.
@@ -1087,13 +1088,13 @@ class AsyncRawSchemasClient:
         Parameters
         ----------
         connection_id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         schema_id : str
-            Identifier of the schema the field belongs to.
+            Identifier of the schema the field belongs to
 
         field_id : str
-            Identifier of the user-defined field to delete.
+            Identifier of the user-defined field to delete
 
         idempotency_key : typing.Optional[str]
 
@@ -1181,21 +1182,22 @@ class AsyncRawSchemasClient:
         Parameters
         ----------
         connection_id : str
-            Connection holding the schema.
+            Connection holding the schema
 
         schema_id : str
-            Schema identifier.
+            Schema identifier
 
         field_id : str
-            Field identifier within the schema.
+            Field identifier within the schema
 
         definition : typing.Optional[TypesDefinition]
+            Detailed type of the field, such as "bigint" or ["decimal", {"precision": 10, "scale": 2}]; it must be consistent with the field's type.
 
         example : typing.Optional[typing.Any]
-            Sample value surfaced in the UI.
+            Sample value surfaced in the UI
 
         label : typing.Optional[str]
-            Human-readable label for the field.
+            Human-readable label for the field
 
         path : typing.Optional[str]
             JSONPath used to extract the field from each source record; only meaningful for document-style backends. Pass an empty string to clear an existing path.
@@ -1314,10 +1316,10 @@ class AsyncRawSchemasClient:
         Parameters
         ----------
         connection_id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         schema_id : str
-            Identifier of the schema whose primary keys are being overridden.
+            Identifier of the schema whose primary keys are being overridden
 
         fields : typing.Optional[typing.Sequence[SchemaPrimaryKeyOverrideInput]]
             Ordered list of source fields that together form the primary key. Replaces any existing override; supply an empty list to clear.
@@ -1413,10 +1415,10 @@ class AsyncRawSchemasClient:
         Parameters
         ----------
         connection_id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         schema_id : str
-            Identifier of the schema whose primary key override should be cleared.
+            Identifier of the schema whose primary key override should be cleared
 
         idempotency_key : typing.Optional[str]
 
@@ -1516,7 +1518,7 @@ class AsyncRawSchemasClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose schema cache should be refreshed.
+            Unique identifier of the connection whose schema cache should be refreshed
 
         idempotency_key : typing.Optional[str]
 
@@ -1609,7 +1611,7 @@ class AsyncRawSchemasClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose schema cache status should be returned.
+            Unique identifier of the connection whose schema cache status should be returned
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1697,7 +1699,7 @@ class AsyncRawSchemasClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         schema_id : str
             Identifier of the schema within the connection. Format depends on the connection type (e.g. schema.table for databases, object name for SaaS backends).
@@ -1791,10 +1793,10 @@ class AsyncRawSchemasClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         schema_id : str
-            Identifier of the schema within the connection.
+            Identifier of the schema within the connection
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

@@ -9,12 +9,12 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class HarborActionSchemaResponse(UniversalBaseModel):
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Stable action schema ID.
+    Stable action schema ID
     """
 
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Action schema name.
+    Action schema name
     """
 
     operations: typing.Optional[typing.List[str]] = pydantic.Field(default=None)

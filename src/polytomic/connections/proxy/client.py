@@ -82,12 +82,13 @@ class ProxyClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection to proxy the request through.
+            Unique identifier of the connection to proxy the request through
 
         request : ConnectionProxyCall
+            Details of the upstream HTTP request to perform
 
         async_ : typing.Optional[bool]
-            When true, submits a GET request for asynchronous execution and returns a job handle instead of a synchronous upstream response.
+            When true, submits a GET request for asynchronous execution and returns a job handle instead of a synchronous upstream response
 
         idempotency_key : typing.Optional[str]
 
@@ -104,7 +105,7 @@ class ProxyClient:
         from polytomic import ConnectionProxyCall, Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.proxy.execute_proxy(
@@ -149,7 +150,7 @@ class ProxyClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose proxy contract should be returned.
+            Unique identifier of the connection whose proxy contract should be returned
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -164,7 +165,7 @@ class ProxyClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.proxy.get_proxy_info(
@@ -188,7 +189,7 @@ class ProxyClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose proxy settings should be returned.
+            Unique identifier of the connection whose proxy settings should be returned
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -203,7 +204,7 @@ class ProxyClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.proxy.get_proxy_settings(
@@ -237,10 +238,10 @@ class ProxyClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose proxy settings should be updated.
+            Unique identifier of the connection whose proxy settings should be updated
 
         enabled : bool
-            Whether the connection can be used through the Connection Proxy API.
+            Whether the connection can be used through the Connection Proxy API
 
         idempotency_key : typing.Optional[str]
 
@@ -257,7 +258,7 @@ class ProxyClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.proxy.update_proxy_settings(
@@ -339,12 +340,13 @@ class AsyncProxyClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection to proxy the request through.
+            Unique identifier of the connection to proxy the request through
 
         request : ConnectionProxyCall
+            Details of the upstream HTTP request to perform
 
         async_ : typing.Optional[bool]
-            When true, submits a GET request for asynchronous execution and returns a job handle instead of a synchronous upstream response.
+            When true, submits a GET request for asynchronous execution and returns a job handle instead of a synchronous upstream response
 
         idempotency_key : typing.Optional[str]
 
@@ -363,7 +365,7 @@ class AsyncProxyClient:
         from polytomic import AsyncPolytomic, ConnectionProxyCall
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -414,7 +416,7 @@ class AsyncProxyClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose proxy contract should be returned.
+            Unique identifier of the connection whose proxy contract should be returned
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -431,7 +433,7 @@ class AsyncProxyClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -461,7 +463,7 @@ class AsyncProxyClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose proxy settings should be returned.
+            Unique identifier of the connection whose proxy settings should be returned
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -478,7 +480,7 @@ class AsyncProxyClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -518,10 +520,10 @@ class AsyncProxyClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection whose proxy settings should be updated.
+            Unique identifier of the connection whose proxy settings should be updated
 
         enabled : bool
-            Whether the connection can be used through the Connection Proxy API.
+            Whether the connection can be used through the Connection Proxy API
 
         idempotency_key : typing.Optional[str]
 
@@ -540,7 +542,7 @@ class AsyncProxyClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

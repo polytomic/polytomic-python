@@ -10,42 +10,42 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class HarborContextResponse(UniversalBaseModel):
     content: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Complete plain-text context content.
+    Complete plain-text context content
     """
 
     created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the context document was created.
+    When the context document was created
     """
 
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Short summary of the context document.
+    Short summary of the context document
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the context document.
+    Unique identifier of the context document
     """
 
     revision_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Exact immutable revision currently published for this context document.
+    Exact immutable revision currently published for this context document
     """
 
     title: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Human-readable context title.
+    Human-readable context title
     """
 
     updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the context document was last updated.
+    When the context document was last updated
     """
 
     version: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Current published version number of the context document.
+    Current published version number of the context document
     """
 
     if IS_PYDANTIC_V2:

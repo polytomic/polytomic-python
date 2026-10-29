@@ -7,10 +7,25 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class CompletionValue(UniversalBaseModel):
-    depends_on: typing.Optional[typing.Dict[str, str]] = None
-    label: typing.Optional[str] = None
-    path: typing.Optional[str] = None
-    value: typing.Optional[typing.Any] = None
+    depends_on: typing.Optional[typing.Dict[str, str]] = pydantic.Field(default=None)
+    """
+    Field IDs and values that must all match for this option to apply
+    """
+
+    label: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Display label of the option
+    """
+
+    path: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Dot-separated position of the option in a hierarchy
+    """
+
+    value: typing.Optional[typing.Any] = pydantic.Field(default=None)
+    """
+    Value to submit for this option
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

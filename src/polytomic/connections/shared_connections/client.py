@@ -65,7 +65,7 @@ class SharedConnectionsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the parent connection whose shared copies should be listed.
+            Unique identifier of the parent connection whose shared copies should be listed
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -80,7 +80,7 @@ class SharedConnectionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.shared_connections.list_shared_connections(
@@ -128,10 +128,10 @@ class SharedConnectionsClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization that owns the parent connection.
+            Unique identifier of the organization that owns the parent connection
 
         connection_id : str
-            Unique identifier of the parent connection whose shared copies should be listed.
+            Unique identifier of the parent connection whose shared copies should be listed
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -146,7 +146,7 @@ class SharedConnectionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.shared_connections.list_shared_connections_for_partner(
@@ -175,13 +175,13 @@ class SharedConnectionsClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization that owns the parent connection.
+            Unique identifier of the organization that owns the parent connection
 
         connection_id : str
-            Unique identifier of the parent connection to share.
+            Unique identifier of the parent connection to share
 
         child_organization_id : str
-            Unique identifier of the child organization that should receive the shared connection.
+            Unique identifier of the child organization that should receive the shared connection
 
         name : typing.Optional[str]
             Optional name for the shared copy. Defaults to the parent connection name.
@@ -201,7 +201,7 @@ class SharedConnectionsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.connections.shared_connections.create_shared_connection(
@@ -274,7 +274,7 @@ class AsyncSharedConnectionsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the parent connection whose shared copies should be listed.
+            Unique identifier of the parent connection whose shared copies should be listed
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -291,7 +291,7 @@ class AsyncSharedConnectionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -345,10 +345,10 @@ class AsyncSharedConnectionsClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization that owns the parent connection.
+            Unique identifier of the organization that owns the parent connection
 
         connection_id : str
-            Unique identifier of the parent connection whose shared copies should be listed.
+            Unique identifier of the parent connection whose shared copies should be listed
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -365,7 +365,7 @@ class AsyncSharedConnectionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -400,13 +400,13 @@ class AsyncSharedConnectionsClient:
         Parameters
         ----------
         org_id : str
-            Unique identifier of the organization that owns the parent connection.
+            Unique identifier of the organization that owns the parent connection
 
         connection_id : str
-            Unique identifier of the parent connection to share.
+            Unique identifier of the parent connection to share
 
         child_organization_id : str
-            Unique identifier of the child organization that should receive the shared connection.
+            Unique identifier of the child organization that should receive the shared connection
 
         name : typing.Optional[str]
             Optional name for the shared copy. Defaults to the parent connection name.
@@ -428,7 +428,7 @@ class AsyncSharedConnectionsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

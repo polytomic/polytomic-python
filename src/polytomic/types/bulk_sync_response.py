@@ -26,25 +26,41 @@ class BulkSyncResponse(UniversalBaseModel):
     Additional bulk sync schedules. Schedule times are interpreted in UTC.
     """
 
-    automatically_add_new_fields: typing.Optional[BulkDiscover] = None
-    automatically_add_new_objects: typing.Optional[BulkDiscover] = None
+    automatically_add_new_fields: typing.Optional[BulkDiscover] = pydantic.Field(default=None)
+    """
+    Whether Polytomic automatically enables newly discovered fields on existing objects
+    """
+
+    automatically_add_new_objects: typing.Optional[BulkDiscover] = pydantic.Field(default=None)
+    """
+    Whether Polytomic automatically enables newly discovered source objects
+    """
+
     concurrency_limit: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Per-sync concurrency limit override.
+    Per-sync concurrency limit override
     """
 
     created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Timestamp the sync was created.
+    Timestamp the sync was created
     """
 
-    created_by: typing.Optional[OutputActor] = None
+    created_by: typing.Optional[OutputActor] = pydantic.Field(default=None)
+    """
+    Actor that created the sync
+    """
+
     data_cutoff_timestamp: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
     Global cutoff applied across schemas; source records older than this timestamp are excluded.
     """
 
-    default_schedule: typing.Optional[BulkSyncDefaultScheduleResponse] = None
+    default_schedule: typing.Optional[BulkSyncDefaultScheduleResponse] = pydantic.Field(default=None)
+    """
+    The default bulk sync schedule. Null when no explicit default schedule is configured.
+    """
+
     destination_configuration: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
     """
     Destination-specific bulk sync configuration. e.g. output schema name, s3 file format, etc.
@@ -52,7 +68,7 @@ class BulkSyncResponse(UniversalBaseModel):
 
     destination_connection_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Connection rows are written to.
+    Connection rows are written to
     """
 
     disable_record_timestamps: typing.Optional[bool] = pydantic.Field(default=None)
@@ -62,29 +78,37 @@ class BulkSyncResponse(UniversalBaseModel):
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the bulk sync.
+    Unique identifier of the bulk sync
     """
 
-    mode: typing.Optional[BulkSyncTargetMode] = None
+    mode: typing.Optional[BulkSyncTargetMode] = pydantic.Field(default=None)
+    """
+    How source data is written to the destination
+    """
+
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Human-readable name of the bulk sync.
+    Human-readable name of the bulk sync
     """
 
-    normalize_names: typing.Optional[BulkNormalizeNames] = None
+    normalize_names: typing.Optional[BulkNormalizeNames] = pydantic.Field(default=None)
+    """
+    Whether destination object and field names are normalized
+    """
+
     organization_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Organization the sync belongs to.
+    Organization the sync belongs to
     """
 
     policies: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    List of permissions policies applied to the bulk sync.
+    List of permissions policies applied to the bulk sync
     """
 
     resync_concurrency_limit: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Per-sync resync concurrency limit override.
+    Per-sync resync concurrency limit override
     """
 
     source_configuration: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
@@ -94,15 +118,18 @@ class BulkSyncResponse(UniversalBaseModel):
 
     source_connection_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Connection rows are read from.
+    Connection rows are read from
     """
 
     updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Timestamp the sync was last updated.
+    Timestamp the sync was last updated
     """
 
-    updated_by: typing.Optional[OutputActor] = None
+    updated_by: typing.Optional[OutputActor] = pydantic.Field(default=None)
+    """
+    Actor that most recently updated the sync
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

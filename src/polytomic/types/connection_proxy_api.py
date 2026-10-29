@@ -12,22 +12,29 @@ from .connection_proxy_inherited_base import ConnectionProxyInheritedBase
 class ConnectionProxyApi(UniversalBaseModel):
     default: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True for the API used when request.api is omitted.
+    True for the API used when request.api is omitted
     """
 
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
-    What this API is for.
+    What this API is for
     """
 
     inherited_base: typing_extensions.Annotated[
         typing.Optional[ConnectionProxyInheritedBase],
         FieldMetadata(alias="inheritedBase"),
-        pydantic.Field(alias="inheritedBase"),
+        pydantic.Field(
+            alias="inheritedBase",
+            description="Base URL, query parameters, and headers that the proxy automatically applies to requests sent to this API",
+        ),
     ] = None
+    """
+    Base URL, query parameters, and headers that the proxy automatically applies to requests sent to this API
+    """
+
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Identifier to pass as request.api to call this API.
+    Identifier to pass as request.api to call this API
     """
 
     if IS_PYDANTIC_V2:

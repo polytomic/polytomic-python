@@ -11,7 +11,7 @@ from .source import Source
 class ModelFilterCondition(UniversalBaseModel):
     function: FilterFunction = pydantic.Field()
     """
-    Comparison this condition applies to the field's value.
+    Comparison this condition applies to the field's value
     """
 
     label: typing.Optional[str] = pydantic.Field(default=None)
@@ -21,7 +21,7 @@ class ModelFilterCondition(UniversalBaseModel):
 
     source: Source = pydantic.Field()
     """
-    Model field this condition tests, named the same way as a field mapping's source.
+    Model field this condition tests, named the same way as a field mapping's source
     """
 
     value: typing.Optional[typing.Any] = pydantic.Field(default=None)

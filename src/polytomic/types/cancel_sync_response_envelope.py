@@ -8,7 +8,10 @@ from .cancel_sync_response import CancelSyncResponse
 
 
 class CancelSyncResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[CancelSyncResponse] = None
+    data: typing.Optional[CancelSyncResponse] = pydantic.Field(default=None)
+    """
+    Result of the cancellation request
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -8,7 +8,10 @@ from .entity_response import EntityResponse
 
 
 class EntityResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[EntityResponse] = None
+    data: typing.Optional[EntityResponse] = pydantic.Field(default=None)
+    """
+    The resolved entity
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

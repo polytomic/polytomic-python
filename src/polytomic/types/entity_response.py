@@ -10,17 +10,17 @@ from .entity_relationship import EntityRelationship
 class EntityResponse(UniversalBaseModel):
     canonical_path: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Canonical REST path for the resolved resource, suitable for fetching it directly.
+    Canonical REST path for the resolved resource, suitable for fetching it directly
     """
 
     context: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
     """
-    Lightweight additional context about the resolved entity, such as bulk sync schema_ids.
+    Lightweight additional context about the resolved entity, such as bulk sync schema_ids
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    UUID that was resolved.
+    UUID that was resolved
     """
 
     organization_id: typing.Optional[str] = pydantic.Field(default=None)

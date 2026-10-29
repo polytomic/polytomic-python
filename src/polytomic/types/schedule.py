@@ -9,15 +9,51 @@ from .schedule_frequency import ScheduleFrequency
 
 
 class Schedule(UniversalBaseModel):
-    connection_id: typing.Optional[str] = None
-    day_of_month: typing.Optional[str] = None
-    day_of_week: typing.Optional[str] = None
-    frequency: typing.Optional[ScheduleFrequency] = None
-    hour: typing.Optional[str] = None
-    job_id: typing.Optional[int] = None
-    minute: typing.Optional[str] = None
-    month: typing.Optional[str] = None
-    run_after: typing.Optional[RunAfter] = None
+    connection_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Connection ID of the dbt Cloud connection; required for dbtcloud schedules
+    """
+
+    day_of_month: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Day of the month for custom and builder schedules
+    """
+
+    day_of_week: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Day of the week, 0 (Sunday) to 6 (Saturday), for weekly schedules; a cron day-of-week field for custom and builder schedules
+    """
+
+    frequency: typing.Optional[ScheduleFrequency] = pydantic.Field(default=None)
+    """
+    How often the sync runs
+    """
+
+    hour: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Hour of the day for daily, weekly, custom, and builder schedules
+    """
+
+    job_id: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    dbt Cloud job ID; required for dbtcloud schedules
+    """
+
+    minute: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Minute of the hour for hourly, daily, weekly, custom, and builder schedules
+    """
+
+    month: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Month of the year for custom and builder schedules
+    """
+
+    run_after: typing.Optional[RunAfter] = pydantic.Field(default=None)
+    """
+    Syncs this sync runs after; required for runafter schedules
+    """
+
     run_after_success_only: typing.Optional[bool] = pydantic.Field(default=None)
     """
     If true, the sync will only run if the dependent syncs completed successfully.

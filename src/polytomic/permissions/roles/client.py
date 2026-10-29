@@ -53,7 +53,7 @@ class RolesClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.permissions.roles.list()
@@ -83,6 +83,7 @@ class RolesClient:
         name : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         idempotency_key : typing.Optional[str]
 
@@ -99,7 +100,7 @@ class RolesClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.permissions.roles.create(
@@ -120,6 +121,7 @@ class RolesClient:
         Parameters
         ----------
         id : str
+            Role ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -134,7 +136,7 @@ class RolesClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.permissions.roles.get(
@@ -164,10 +166,12 @@ class RolesClient:
         Parameters
         ----------
         id : str
+            Role ID
 
         name : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         idempotency_key : typing.Optional[str]
 
@@ -184,7 +188,7 @@ class RolesClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.permissions.roles.update(
@@ -222,6 +226,7 @@ class RolesClient:
         Parameters
         ----------
         id : str
+            Role ID
 
         idempotency_key : typing.Optional[str]
 
@@ -237,7 +242,7 @@ class RolesClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.permissions.roles.delete(
@@ -291,7 +296,7 @@ class AsyncRolesClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -327,6 +332,7 @@ class AsyncRolesClient:
         name : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         idempotency_key : typing.Optional[str]
 
@@ -345,7 +351,7 @@ class AsyncRolesClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -372,6 +378,7 @@ class AsyncRolesClient:
         Parameters
         ----------
         id : str
+            Role ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -388,7 +395,7 @@ class AsyncRolesClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -424,10 +431,12 @@ class AsyncRolesClient:
         Parameters
         ----------
         id : str
+            Role ID
 
         name : str
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         idempotency_key : typing.Optional[str]
 
@@ -446,7 +455,7 @@ class AsyncRolesClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -490,6 +499,7 @@ class AsyncRolesClient:
         Parameters
         ----------
         id : str
+            Role ID
 
         idempotency_key : typing.Optional[str]
 
@@ -507,7 +517,7 @@ class AsyncRolesClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

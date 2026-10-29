@@ -79,13 +79,13 @@ class OperationsClient:
         Parameters
         ----------
         queries : typing.Sequence[str]
-            One to three plain-language tasks to find API operations for.
+            One to three plain-language tasks to find API operations for
 
         limit : typing.Optional[int]
-            Maximum operations per task, from 1 to 10; defaults to 5.
+            Maximum operations per task, from 1 to 10; defaults to 5
 
         operation_ids : typing.Optional[typing.Sequence[str]]
-            Optional nonempty list of unique stable operation IDs to rank; omitted to rank the full catalog.
+            Optional nonempty list of unique stable operation IDs to rank; omitted to rank the full catalog
 
         idempotency_key : typing.Optional[str]
 
@@ -102,7 +102,7 @@ class OperationsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.operations.search(
@@ -155,7 +155,7 @@ class OperationsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.operations.get_search_availability()
@@ -231,13 +231,13 @@ class AsyncOperationsClient:
         Parameters
         ----------
         queries : typing.Sequence[str]
-            One to three plain-language tasks to find API operations for.
+            One to three plain-language tasks to find API operations for
 
         limit : typing.Optional[int]
-            Maximum operations per task, from 1 to 10; defaults to 5.
+            Maximum operations per task, from 1 to 10; defaults to 5
 
         operation_ids : typing.Optional[typing.Sequence[str]]
-            Optional nonempty list of unique stable operation IDs to rank; omitted to rank the full catalog.
+            Optional nonempty list of unique stable operation IDs to rank; omitted to rank the full catalog
 
         idempotency_key : typing.Optional[str]
 
@@ -256,7 +256,7 @@ class AsyncOperationsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -317,7 +317,7 @@ class AsyncOperationsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

@@ -9,13 +9,17 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class FieldConfiguration(UniversalBaseModel):
     enabled: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether the field is enabled for syncing.
+    Whether the field is enabled for syncing
     """
 
-    id: typing.Optional[str] = None
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Field ID within the schema
+    """
+
     obfuscate: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether the field should be obfuscated.
+    Whether the field should be obfuscated
     """
 
     user_output_name: typing.Optional[str] = pydantic.Field(default=None)

@@ -8,7 +8,10 @@ from .harbor_saved_query_preview_response import HarborSavedQueryPreviewResponse
 
 
 class HarborSavedQueryValidationEnvelope(UniversalBaseModel):
-    data: typing.Optional[HarborSavedQueryPreviewResponse] = None
+    data: typing.Optional[HarborSavedQueryPreviewResponse] = pydantic.Field(default=None)
+    """
+    Preview of the draft's results
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

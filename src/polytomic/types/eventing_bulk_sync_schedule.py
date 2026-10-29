@@ -7,8 +7,15 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class EventingBulkSyncSchedule(UniversalBaseModel):
-    frequency: typing.Optional[str] = None
-    id: typing.Optional[str] = None
+    frequency: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Frequency of the schedule
+    """
+
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Bulk sync schedule ID
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -59,7 +59,7 @@ class ModelsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         params : typing.Optional[typing.Dict[str, typing.Optional[typing.Sequence[str]]]]
             Query parameters used to incrementally refine a dependent source configuration. Keys correspond to configuration fields returned by previous calls to this endpoint.
@@ -77,7 +77,7 @@ class ModelsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.models.get_enrichment_source(
@@ -107,8 +107,10 @@ class ModelsClient:
         Parameters
         ----------
         connection_id : str
+            Enrichment connection ID
 
         configuration : typing.Optional[EnricherConfiguration]
+            Enricher configuration to list valid input fields for
 
         idempotency_key : typing.Optional[str]
 
@@ -125,7 +127,7 @@ class ModelsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.models.post(
@@ -157,41 +159,56 @@ class ModelsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ModelResponseEnvelope:
         """
-        Submits a job that previews the fields a model would expose without persisting it.
+        Previews the fields a model exposes without saving the model.
 
-        The response contains a job ID that resolves to the list of fields the model
-        would expose. Poll the job until it completes to retrieve the field list. The
-        model is not persisted — this endpoint is useful for validating a query or
-        configuration before calling [`POST /api/models`](../../api-reference/models/create) to save it.
+        The response contains the previewed model, including the fields it exposes.
+        With `async=true`, the response contains a job instead; poll the job until it
+        completes to retrieve the field list.
+
+        The model is not saved, and `policies` and `labels` are ignored. Use this
+        endpoint to validate a query or configuration before calling
+        [`POST /api/models`](../../api-reference/models/create) to save it.
 
         Parameters
         ----------
         configuration : typing.Dict[str, typing.Any]
+            Model configuration for the source connection type
 
         connection_id : str
+            Connection ID of the model's source, which cannot be changed after the model is created
 
         name : str
+            Model name
 
         async_ : typing.Optional[bool]
+            Run in the background and return a job instead of the result.
 
         additional_fields : typing.Optional[typing.Sequence[ModelModelFieldRequest]]
+            User-defined fields to add to the model alongside its source fields
 
         enricher : typing.Optional[Enrichment]
+            Enrichment to apply to the model
 
         fields : typing.Optional[typing.Sequence[str]]
             Technical/source field names to publish in the model. Use source names, not model-field UUIDs or display labels. For example, use dealname rather than Deal Name. Omit or pass an empty array to publish all standard source fields.
 
         identifier : typing.Optional[str]
+            Source field name of the model's unique identifier
 
         labels : typing.Optional[typing.Sequence[str]]
+            Deprecated; ignored
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policies : typing.Optional[typing.Sequence[str]]
+            Permissions policy IDs applied to the model. On update, a non-empty list replaces the model's policies and an empty or omitted list leaves them unchanged.
 
         relations : typing.Optional[typing.Sequence[ModelRelation]]
+            Joins from this model's fields to fields on other models
 
         tracking_columns : typing.Optional[typing.Sequence[str]]
+            Source field names used to detect changed records
 
         idempotency_key : typing.Optional[str]
 
@@ -208,7 +225,7 @@ class ModelsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.models.preview(
@@ -265,7 +282,7 @@ class ModelsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.models.list()
@@ -306,31 +323,43 @@ class ModelsClient:
         Parameters
         ----------
         configuration : typing.Dict[str, typing.Any]
+            Model configuration for the source connection type
 
         connection_id : str
+            Connection ID of the model's source, which cannot be changed after the model is created
 
         name : str
+            Model name
 
         async_ : typing.Optional[bool]
+            Run in the background and return a job instead of the result.
 
         additional_fields : typing.Optional[typing.Sequence[ModelModelFieldRequest]]
+            User-defined fields to add to the model alongside its source fields
 
         enricher : typing.Optional[Enrichment]
+            Enrichment to apply to the model
 
         fields : typing.Optional[typing.Sequence[str]]
             Technical/source field names to publish in the model. Use source names, not model-field UUIDs or display labels. For example, use dealname rather than Deal Name. Omit or pass an empty array to publish all standard source fields.
 
         identifier : typing.Optional[str]
+            Source field name of the model's unique identifier
 
         labels : typing.Optional[typing.Sequence[str]]
+            Deprecated; ignored
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policies : typing.Optional[typing.Sequence[str]]
+            Permissions policy IDs applied to the model. On update, a non-empty list replaces the model's policies and an empty or omitted list leaves them unchanged.
 
         relations : typing.Optional[typing.Sequence[ModelRelation]]
+            Joins from this model's fields to fields on other models
 
         tracking_columns : typing.Optional[typing.Sequence[str]]
+            Source field names used to detect changed records
 
         idempotency_key : typing.Optional[str]
 
@@ -347,7 +376,7 @@ class ModelsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.models.create(
@@ -389,8 +418,10 @@ class ModelsClient:
         Parameters
         ----------
         id : str
+            Model ID
 
         async_ : typing.Optional[bool]
+            Deprecated; has no effect
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -405,7 +436,7 @@ class ModelsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.models.get(
@@ -442,7 +473,8 @@ class ModelsClient:
 
         Updating a model is a **full replacement** of its configuration. Every field in
         the request body is written to the model; any field you omit is cleared or reset
-        to its default value.
+        to its default value. An empty or omitted `policies` list leaves the model's
+        current policies unchanged.
 
         To make a partial change, fetch the current model with
         [`GET /api/models/{id}`](../../../api-reference/models/get), modify the fields you want to change, and send
@@ -454,35 +486,49 @@ class ModelsClient:
         Parameters
         ----------
         id : str
+            Model ID
 
         configuration : typing.Dict[str, typing.Any]
+            Model configuration for the source connection type
 
         connection_id : str
+            Connection ID of the model's source, which cannot be changed after the model is created
 
         name : str
+            Model name
 
         async_ : typing.Optional[bool]
+            Run in the background and return a job instead of the result.
 
         additional_fields : typing.Optional[typing.Sequence[ModelModelFieldRequest]]
+            User-defined fields to add to the model alongside its source fields
 
         enricher : typing.Optional[Enrichment]
+            Enrichment to apply to the model
 
         fields : typing.Optional[typing.Sequence[str]]
             Technical/source field names to publish in the model. Use source names, not model-field UUIDs or display labels. For example, use dealname rather than Deal Name. Omit or pass an empty array to publish all standard source fields.
 
         identifier : typing.Optional[str]
+            Source field name of the model's unique identifier
 
         labels : typing.Optional[typing.Sequence[str]]
+            Deprecated; ignored
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policies : typing.Optional[typing.Sequence[str]]
+            Permissions policy IDs applied to the model. On update, a non-empty list replaces the model's policies and an empty or omitted list leaves them unchanged.
 
         refresh : typing.Optional[bool]
+            Whether to refresh the enricher's fields and example values
 
         relations : typing.Optional[typing.Sequence[ModelRelation]]
+            Joins from this model's fields to fields on other models
 
         tracking_columns : typing.Optional[typing.Sequence[str]]
+            Source field names used to detect changed records
 
         idempotency_key : typing.Optional[str]
 
@@ -499,7 +545,7 @@ class ModelsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.models.update(
@@ -548,8 +594,10 @@ class ModelsClient:
         Parameters
         ----------
         id : str
+            Model ID
 
         async_ : typing.Optional[bool]
+            Deprecated; has no effect
 
         idempotency_key : typing.Optional[str]
 
@@ -565,7 +613,7 @@ class ModelsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.models.delete(
@@ -591,8 +639,10 @@ class ModelsClient:
         Parameters
         ----------
         id : str
+            Model ID
 
         async_ : typing.Optional[bool]
+            Run in the background and return a job instead of the result.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -607,7 +657,7 @@ class ModelsClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.models.sample(
@@ -659,7 +709,7 @@ class AsyncModelsClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         params : typing.Optional[typing.Dict[str, typing.Optional[typing.Sequence[str]]]]
             Query parameters used to incrementally refine a dependent source configuration. Keys correspond to configuration fields returned by previous calls to this endpoint.
@@ -679,7 +729,7 @@ class AsyncModelsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -715,8 +765,10 @@ class AsyncModelsClient:
         Parameters
         ----------
         connection_id : str
+            Enrichment connection ID
 
         configuration : typing.Optional[EnricherConfiguration]
+            Enricher configuration to list valid input fields for
 
         idempotency_key : typing.Optional[str]
 
@@ -735,7 +787,7 @@ class AsyncModelsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -773,41 +825,56 @@ class AsyncModelsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ModelResponseEnvelope:
         """
-        Submits a job that previews the fields a model would expose without persisting it.
+        Previews the fields a model exposes without saving the model.
 
-        The response contains a job ID that resolves to the list of fields the model
-        would expose. Poll the job until it completes to retrieve the field list. The
-        model is not persisted — this endpoint is useful for validating a query or
-        configuration before calling [`POST /api/models`](../../api-reference/models/create) to save it.
+        The response contains the previewed model, including the fields it exposes.
+        With `async=true`, the response contains a job instead; poll the job until it
+        completes to retrieve the field list.
+
+        The model is not saved, and `policies` and `labels` are ignored. Use this
+        endpoint to validate a query or configuration before calling
+        [`POST /api/models`](../../api-reference/models/create) to save it.
 
         Parameters
         ----------
         configuration : typing.Dict[str, typing.Any]
+            Model configuration for the source connection type
 
         connection_id : str
+            Connection ID of the model's source, which cannot be changed after the model is created
 
         name : str
+            Model name
 
         async_ : typing.Optional[bool]
+            Run in the background and return a job instead of the result.
 
         additional_fields : typing.Optional[typing.Sequence[ModelModelFieldRequest]]
+            User-defined fields to add to the model alongside its source fields
 
         enricher : typing.Optional[Enrichment]
+            Enrichment to apply to the model
 
         fields : typing.Optional[typing.Sequence[str]]
             Technical/source field names to publish in the model. Use source names, not model-field UUIDs or display labels. For example, use dealname rather than Deal Name. Omit or pass an empty array to publish all standard source fields.
 
         identifier : typing.Optional[str]
+            Source field name of the model's unique identifier
 
         labels : typing.Optional[typing.Sequence[str]]
+            Deprecated; ignored
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policies : typing.Optional[typing.Sequence[str]]
+            Permissions policy IDs applied to the model. On update, a non-empty list replaces the model's policies and an empty or omitted list leaves them unchanged.
 
         relations : typing.Optional[typing.Sequence[ModelRelation]]
+            Joins from this model's fields to fields on other models
 
         tracking_columns : typing.Optional[typing.Sequence[str]]
+            Source field names used to detect changed records
 
         idempotency_key : typing.Optional[str]
 
@@ -826,7 +893,7 @@ class AsyncModelsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -891,7 +958,7 @@ class AsyncModelsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -938,31 +1005,43 @@ class AsyncModelsClient:
         Parameters
         ----------
         configuration : typing.Dict[str, typing.Any]
+            Model configuration for the source connection type
 
         connection_id : str
+            Connection ID of the model's source, which cannot be changed after the model is created
 
         name : str
+            Model name
 
         async_ : typing.Optional[bool]
+            Run in the background and return a job instead of the result.
 
         additional_fields : typing.Optional[typing.Sequence[ModelModelFieldRequest]]
+            User-defined fields to add to the model alongside its source fields
 
         enricher : typing.Optional[Enrichment]
+            Enrichment to apply to the model
 
         fields : typing.Optional[typing.Sequence[str]]
             Technical/source field names to publish in the model. Use source names, not model-field UUIDs or display labels. For example, use dealname rather than Deal Name. Omit or pass an empty array to publish all standard source fields.
 
         identifier : typing.Optional[str]
+            Source field name of the model's unique identifier
 
         labels : typing.Optional[typing.Sequence[str]]
+            Deprecated; ignored
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policies : typing.Optional[typing.Sequence[str]]
+            Permissions policy IDs applied to the model. On update, a non-empty list replaces the model's policies and an empty or omitted list leaves them unchanged.
 
         relations : typing.Optional[typing.Sequence[ModelRelation]]
+            Joins from this model's fields to fields on other models
 
         tracking_columns : typing.Optional[typing.Sequence[str]]
+            Source field names used to detect changed records
 
         idempotency_key : typing.Optional[str]
 
@@ -981,7 +1060,7 @@ class AsyncModelsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1029,8 +1108,10 @@ class AsyncModelsClient:
         Parameters
         ----------
         id : str
+            Model ID
 
         async_ : typing.Optional[bool]
+            Deprecated; has no effect
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1047,7 +1128,7 @@ class AsyncModelsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1090,7 +1171,8 @@ class AsyncModelsClient:
 
         Updating a model is a **full replacement** of its configuration. Every field in
         the request body is written to the model; any field you omit is cleared or reset
-        to its default value.
+        to its default value. An empty or omitted `policies` list leaves the model's
+        current policies unchanged.
 
         To make a partial change, fetch the current model with
         [`GET /api/models/{id}`](../../../api-reference/models/get), modify the fields you want to change, and send
@@ -1102,35 +1184,49 @@ class AsyncModelsClient:
         Parameters
         ----------
         id : str
+            Model ID
 
         configuration : typing.Dict[str, typing.Any]
+            Model configuration for the source connection type
 
         connection_id : str
+            Connection ID of the model's source, which cannot be changed after the model is created
 
         name : str
+            Model name
 
         async_ : typing.Optional[bool]
+            Run in the background and return a job instead of the result.
 
         additional_fields : typing.Optional[typing.Sequence[ModelModelFieldRequest]]
+            User-defined fields to add to the model alongside its source fields
 
         enricher : typing.Optional[Enrichment]
+            Enrichment to apply to the model
 
         fields : typing.Optional[typing.Sequence[str]]
             Technical/source field names to publish in the model. Use source names, not model-field UUIDs or display labels. For example, use dealname rather than Deal Name. Omit or pass an empty array to publish all standard source fields.
 
         identifier : typing.Optional[str]
+            Source field name of the model's unique identifier
 
         labels : typing.Optional[typing.Sequence[str]]
+            Deprecated; ignored
 
         organization_id : typing.Optional[str]
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policies : typing.Optional[typing.Sequence[str]]
+            Permissions policy IDs applied to the model. On update, a non-empty list replaces the model's policies and an empty or omitted list leaves them unchanged.
 
         refresh : typing.Optional[bool]
+            Whether to refresh the enricher's fields and example values
 
         relations : typing.Optional[typing.Sequence[ModelRelation]]
+            Joins from this model's fields to fields on other models
 
         tracking_columns : typing.Optional[typing.Sequence[str]]
+            Source field names used to detect changed records
 
         idempotency_key : typing.Optional[str]
 
@@ -1149,7 +1245,7 @@ class AsyncModelsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1204,8 +1300,10 @@ class AsyncModelsClient:
         Parameters
         ----------
         id : str
+            Model ID
 
         async_ : typing.Optional[bool]
+            Deprecated; has no effect
 
         idempotency_key : typing.Optional[str]
 
@@ -1223,7 +1321,7 @@ class AsyncModelsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1255,8 +1353,10 @@ class AsyncModelsClient:
         Parameters
         ----------
         id : str
+            Model ID
 
         async_ : typing.Optional[bool]
+            Run in the background and return a job instead of the result.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1273,7 +1373,7 @@ class AsyncModelsClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

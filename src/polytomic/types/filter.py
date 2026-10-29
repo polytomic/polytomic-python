@@ -14,16 +14,36 @@ class Filter(UniversalBaseModel):
     A filter on this sync. Either `field` or `field_id` must be provided; if `field_id` is provided, `field` is ignored. `field` names a model field by model and source name. `field_id` is a model field's UUID when `field_type` is `Model`, and the destination's own field identifier when it is `Target`.
     """
 
-    field: typing.Optional[Source] = None
-    field_id: typing.Optional[str] = pydantic.Field(default=None)
+    field: typing.Optional[Source] = pydantic.Field(default=None)
     """
-    Identifier of the field to filter on: a model field's UUID when 'field_type' is 'Model', or the destination's own field identifier when it is 'Target'.
+    Model field to filter on
     """
 
-    field_type: typing.Optional[FilterFieldReferenceType] = None
-    function: FilterFunction
-    label: typing.Optional[str] = None
-    value: typing.Optional[typing.Any] = None
+    field_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Identifier of the field to filter on: a model field's UUID when 'field_type' is 'Model', or the destination's own field identifier when it is 'Target'
+    """
+
+    field_type: typing.Optional[FilterFieldReferenceType] = pydantic.Field(default=None)
+    """
+    Type of field to filter on; required if the field name is ambiguous
+    """
+
+    function: FilterFunction = pydantic.Field()
+    """
+    Comparison the filter applies
+    """
+
+    label: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Label naming this filter in filter_logic
+    """
+
+    value: typing.Optional[typing.Any] = pydantic.Field(default=None)
+    """
+    Value the field is compared against
+    """
+
     value_field: typing.Optional[Source] = pydantic.Field(default=None)
     """
     Model field whose value this filter compares against, resolved separately for each record. Only valid on a target filter, mutually exclusive with 'value', and accepted only by destinations reporting 'supports_filter_value_fields'.

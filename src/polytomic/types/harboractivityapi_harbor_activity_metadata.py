@@ -4,60 +4,185 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .harboractivity_query_phase import HarboractivityQueryPhase
+from .harboractivity_statement_category import HarboractivityStatementCategory
 
 
 class HarboractivityapiHarborActivityMetadata(UniversalBaseModel):
-    action_enabled: typing.Optional[bool] = None
-    action_field_ids: typing.Optional[typing.List[str]] = None
-    action_id: typing.Optional[str] = None
-    action_lookup_field_id: typing.Optional[str] = None
-    action_lookup_field_ids: typing.Optional[typing.List[str]] = None
-    action_request_id: typing.Optional[str] = None
-    attempt_number: typing.Optional[int] = None
-    category: typing.Optional[str] = None
-    client_name: typing.Optional[str] = None
-    client_version: typing.Optional[str] = None
-    connection_name: typing.Optional[str] = None
-    connection_name_truncated: typing.Optional[bool] = None
-    connection_type: typing.Optional[str] = None
-    context_version: typing.Optional[int] = pydantic.Field(default=None)
+    action_enabled: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Published context version number at fetch time, when recorded.
+    On action.configuration_changed events, whether the action is enabled after the change; true on preparation and execution events
     """
 
-    error_category: typing.Optional[str] = None
-    execution_duration_ms: typing.Optional[int] = None
-    external_run_id: typing.Optional[str] = None
-    failure_code: typing.Optional[str] = None
+    action_field_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Field IDs granted, submitted, or returned by the action
+    """
+
+    action_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Action identity, as the schema ID and operation ID joined by a slash
+    """
+
+    action_lookup_field_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Lookup field ID used by the action
+    """
+
+    action_lookup_field_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Lookup field IDs granted by the action configuration
+    """
+
+    action_request_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Action execution ID
+    """
+
+    attempt_number: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Query attempt number
+    """
+
+    category: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Category of the access denial
+    """
+
+    client_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    MCP-observed client name of the session
+    """
+
+    client_version: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    MCP-observed client version of the session
+    """
+
+    connection_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Connection name when the query was submitted
+    """
+
+    connection_name_truncated: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the connection name snapshot was truncated
+    """
+
+    connection_type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Connection type of the queried connection
+    """
+
+    context_version: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Published context version number at fetch time, when recorded
+    """
+
+    error_category: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Category of a failed query or action
+    """
+
+    execution_duration_ms: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Milliseconds the query spent executing
+    """
+
+    external_run_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Client-supplied run correlation value of the session
+    """
+
+    failure_code: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Failure code of a failed query
+    """
+
     field_count: typing.Optional[int] = pydantic.Field(default=None)
     """
     Number of fields returned by a query. Raw field names are not returned.
     """
 
-    has_next_page: typing.Optional[bool] = None
+    has_next_page: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the listed page had more results
+    """
+
     label: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Bounded resource label snapshot.
+    Bounded resource label snapshot
     """
 
     label_truncated: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether the resource label snapshot was truncated.
+    Whether the resource label snapshot was truncated
     """
 
-    operation: typing.Optional[str] = None
-    phase: typing.Optional[str] = None
-    queue_duration_ms: typing.Optional[int] = None
-    reason: typing.Optional[str] = None
-    record_id: typing.Optional[str] = None
-    row_count: typing.Optional[int] = None
-    saved_query_id: typing.Optional[str] = None
-    saved_query_revision_id: typing.Optional[str] = None
-    saved_query_version: typing.Optional[int] = None
-    schema_id: typing.Optional[str] = None
-    statement_category: typing.Optional[str] = None
-    supported: typing.Optional[bool] = None
-    total_duration_ms: typing.Optional[int] = None
+    operation: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Operation that was denied
+    """
+
+    phase: typing.Optional[HarboractivityQueryPhase] = pydantic.Field(default=None)
+    """
+    Query phase in which the query finished: dispatch, preflight, or execution
+    """
+
+    queue_duration_ms: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Milliseconds between query submission and the start of execution
+    """
+
+    reason: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Reason the session ended or access was denied
+    """
+
+    record_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Record ID of the created record view link
+    """
+
+    row_count: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Number of rows returned by the query
+    """
+
+    saved_query_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Saved query ID
+    """
+
+    saved_query_revision_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Saved query revision ID
+    """
+
+    saved_query_version: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Saved query version
+    """
+
+    schema_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Schema ID involved in the event
+    """
+
+    statement_category: typing.Optional[HarboractivityStatementCategory] = pydantic.Field(default=None)
+    """
+    Statement category of the submitted query: select, other, or unknown
+    """
+
+    supported: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether record view links can be created for the schema
+    """
+
+    total_duration_ms: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Milliseconds between query submission and its final outcome
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

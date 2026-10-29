@@ -9,12 +9,12 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class Mode(UniversalBaseModel):
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Description of the operations performed in this mode.
+    Description of the operations performed in this mode
     """
 
     label: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Human-readable label for the sync mode.
+    Human-readable label for the sync mode
     """
 
     mode: typing.Optional[str] = pydantic.Field(default=None)
@@ -24,17 +24,17 @@ class Mode(UniversalBaseModel):
 
     requires_identity: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if this mode requires a sync identity to match records on.
+    True if this mode requires a sync identity to match records on
     """
 
     supports_field_sync_mode: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if per-field sync modes (e.g. write-once vs. always-update) may be configured under this mode.
+    True if per-field sync modes (e.g. write-once vs. always-update) may be configured under this mode
     """
 
     supports_target_filters: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if this mode allows target filters to constrain which destination records are touched.
+    True if this mode allows target filters to constrain which destination records are touched
     """
 
     if IS_PYDANTIC_V2:

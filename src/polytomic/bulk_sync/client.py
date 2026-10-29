@@ -89,7 +89,7 @@ class BulkSyncClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.list(
@@ -171,18 +171,19 @@ class BulkSyncClient:
         Parameters
         ----------
         default_schedule : BulkSyncDefaultScheduleRequest
+            The default bulk sync schedule. This schedule applies to all fields and schemas. Schedules are interpreted in UTC.
 
         destination_configuration : typing.Dict[str, typing.Any]
             Destination-specific bulk sync configuration (e.g. output schema name, file format). The accepted keys depend on the destination connection type.
 
         destination_connection_id : str
-            Unique identifier of the connection rows are written to.
+            Unique identifier of the connection rows are written to
 
         name : str
-            Human-readable name for the bulk sync.
+            Human-readable name for the bulk sync
 
         source_connection_id : str
-            Unique identifier of the connection rows are read from.
+            Unique identifier of the connection rows are read from
 
         active : typing.Optional[bool]
             Whether the sync is active. Inactive syncs do not run on their schedule but can still be triggered manually.
@@ -191,8 +192,10 @@ class BulkSyncClient:
             Additional bulk sync schedules. Schedule times are interpreted in UTC.
 
         automatically_add_new_fields : typing.Optional[BulkDiscover]
+            Controls whether Polytomic automatically enables newly discovered fields on existing objects. Valid values depend on the source backend.
 
         automatically_add_new_objects : typing.Optional[BulkDiscover]
+            Controls whether Polytomic automatically enables newly discovered source objects (tables). Valid values depend on the source backend.
 
         concurrency_limit : typing.Optional[int]
             Override the default concurrency limit for this sync.
@@ -204,14 +207,16 @@ class BulkSyncClient:
             When true, Polytomic will not add its own timestamp columns to destination rows.
 
         mode : typing.Optional[BulkSyncTargetMode]
+            How source data is written to the destination. replicate keeps the destination in sync with the source; snapshot writes a timestamped copy per execution; append adds every delivered record, including full reads, without updating existing rows.
 
         normalize_names : typing.Optional[BulkNormalizeNames]
+            Controls whether destination object and field names are normalized (e.g. lowercased, special characters replaced). Valid values depend on the destination backend.
 
         organization_id : typing.Optional[str]
-            Organization the sync is created in. Only used by partner callers; normal callers always create syncs in their own organization.
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policies : typing.Optional[typing.Sequence[str]]
-            Identifiers of permissions policies applied to the bulk sync.
+            Permissions policy IDs applied to the bulk sync. On update, a non-empty list replaces the bulk sync's policies and an empty or omitted list leaves them unchanged.
 
         resync_concurrency_limit : typing.Optional[int]
             Override the default resync concurrency limit for this sync.
@@ -237,7 +242,7 @@ class BulkSyncClient:
         from polytomic import BulkSyncDefaultScheduleRequest, Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.create(
@@ -296,8 +301,10 @@ class BulkSyncClient:
         Parameters
         ----------
         id : str
+            Bulk sync ID
 
         refresh_schemas : typing.Optional[bool]
+            Deprecated; has no effect
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -312,7 +319,7 @@ class BulkSyncClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.get(
@@ -354,7 +361,8 @@ class BulkSyncClient:
 
         Updating a bulk sync is a **full replacement** of the sync's top-level
         configuration. Every field in the request body is written to the sync; any
-        field you omit is cleared or reset to its default value.
+        field you omit is cleared or reset to its default value. An empty or omitted
+        `policies` list leaves the sync's current policies unchanged.
 
         To make a partial change — for example, toggling `active` or swapping a
         schedule — fetch the current sync with
@@ -391,21 +399,22 @@ class BulkSyncClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync to update.
+            Unique identifier of the bulk sync to update
 
         default_schedule : BulkSyncDefaultScheduleRequest
+            The default bulk sync schedule. This schedule applies to all fields and schemas. Schedules are interpreted in UTC.
 
         destination_configuration : typing.Dict[str, typing.Any]
             Destination-specific bulk sync configuration (e.g. output schema name, file format). The accepted keys depend on the destination connection type.
 
         destination_connection_id : str
-            Unique identifier of the connection rows are written to.
+            Unique identifier of the connection rows are written to
 
         name : str
-            Human-readable name for the bulk sync.
+            Human-readable name for the bulk sync
 
         source_connection_id : str
-            Unique identifier of the connection rows are read from.
+            Unique identifier of the connection rows are read from
 
         active : typing.Optional[bool]
             Whether the sync is active. Inactive syncs do not run on their schedule but can still be triggered manually.
@@ -414,8 +423,10 @@ class BulkSyncClient:
             Additional bulk sync schedules. Schedule times are interpreted in UTC.
 
         automatically_add_new_fields : typing.Optional[BulkDiscover]
+            Controls whether Polytomic automatically enables newly discovered fields on existing objects. Valid values depend on the source backend.
 
         automatically_add_new_objects : typing.Optional[BulkDiscover]
+            Controls whether Polytomic automatically enables newly discovered source objects (tables). Valid values depend on the source backend.
 
         concurrency_limit : typing.Optional[int]
             Override the default concurrency limit for this sync.
@@ -427,14 +438,16 @@ class BulkSyncClient:
             When true, Polytomic will not add its own timestamp columns to destination rows.
 
         mode : typing.Optional[BulkSyncTargetMode]
+            How source data is written to the destination. replicate keeps the destination in sync with the source; snapshot writes a timestamped copy per execution; append adds every delivered record, including full reads, without updating existing rows.
 
         normalize_names : typing.Optional[BulkNormalizeNames]
+            Controls whether destination object and field names are normalized (e.g. lowercased, special characters replaced). Valid values depend on the destination backend.
 
         organization_id : typing.Optional[str]
-            Organization the sync belongs to. Only used by partner callers; normal callers are always scoped to their own organization.
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policies : typing.Optional[typing.Sequence[str]]
-            Identifiers of permissions policies applied to the bulk sync.
+            Permissions policy IDs applied to the bulk sync. On update, a non-empty list replaces the bulk sync's policies and an empty or omitted list leaves them unchanged.
 
         resync_concurrency_limit : typing.Optional[int]
             Override the default resync concurrency limit for this sync.
@@ -460,7 +473,7 @@ class BulkSyncClient:
         from polytomic import BulkSyncDefaultScheduleRequest, Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.update(
@@ -520,8 +533,10 @@ class BulkSyncClient:
         Parameters
         ----------
         id : str
+            Bulk sync ID
 
         refresh_schemas : typing.Optional[bool]
+            Deprecated; has no effect
 
         idempotency_key : typing.Optional[str]
 
@@ -537,7 +552,7 @@ class BulkSyncClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.delete(
@@ -573,8 +588,10 @@ class BulkSyncClient:
         Parameters
         ----------
         id : str
+            Bulk sync ID
 
         active : bool
+            Whether the bulk sync should be active
 
         idempotency_key : typing.Optional[str]
 
@@ -591,7 +608,7 @@ class BulkSyncClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.activate(
@@ -640,7 +657,7 @@ class BulkSyncClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.cancel(
@@ -682,11 +699,13 @@ class BulkSyncClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         fetch_mode : typing.Optional[BulkFetchMode]
+            Selective fetch mode. Controls whether the execution runs a full fetch, only incremental fields, or only non-incremental fields.
 
         resync_mode : typing.Optional[BulkResyncMode]
+            Controls how the destination is handled during a resync. Valid values: refetch (retain destination data), resync (truncate destination data), rebuild (drop and recreate destination tables).
 
         schemas : typing.Optional[typing.Sequence[str]]
             Optional list of schema IDs to include in this execution. If empty, all enabled schemas are included.
@@ -709,7 +728,7 @@ class BulkSyncClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.start(
@@ -744,7 +763,7 @@ class BulkSyncClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -759,7 +778,7 @@ class BulkSyncClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.get_status(
@@ -795,7 +814,7 @@ class BulkSyncClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         include_fields : typing.Optional[bool]
             When true, include per-schema field lists in the response. Set to false for a smaller payload when field details are not needed.
@@ -813,7 +832,7 @@ class BulkSyncClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.get_source(
@@ -843,6 +862,7 @@ class BulkSyncClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -857,7 +877,7 @@ class BulkSyncClient:
         from polytomic import Polytomic
 
         client = Polytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
         client.bulk_sync.get_destination(
@@ -956,7 +976,7 @@ class AsyncBulkSyncClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1044,18 +1064,19 @@ class AsyncBulkSyncClient:
         Parameters
         ----------
         default_schedule : BulkSyncDefaultScheduleRequest
+            The default bulk sync schedule. This schedule applies to all fields and schemas. Schedules are interpreted in UTC.
 
         destination_configuration : typing.Dict[str, typing.Any]
             Destination-specific bulk sync configuration (e.g. output schema name, file format). The accepted keys depend on the destination connection type.
 
         destination_connection_id : str
-            Unique identifier of the connection rows are written to.
+            Unique identifier of the connection rows are written to
 
         name : str
-            Human-readable name for the bulk sync.
+            Human-readable name for the bulk sync
 
         source_connection_id : str
-            Unique identifier of the connection rows are read from.
+            Unique identifier of the connection rows are read from
 
         active : typing.Optional[bool]
             Whether the sync is active. Inactive syncs do not run on their schedule but can still be triggered manually.
@@ -1064,8 +1085,10 @@ class AsyncBulkSyncClient:
             Additional bulk sync schedules. Schedule times are interpreted in UTC.
 
         automatically_add_new_fields : typing.Optional[BulkDiscover]
+            Controls whether Polytomic automatically enables newly discovered fields on existing objects. Valid values depend on the source backend.
 
         automatically_add_new_objects : typing.Optional[BulkDiscover]
+            Controls whether Polytomic automatically enables newly discovered source objects (tables). Valid values depend on the source backend.
 
         concurrency_limit : typing.Optional[int]
             Override the default concurrency limit for this sync.
@@ -1077,14 +1100,16 @@ class AsyncBulkSyncClient:
             When true, Polytomic will not add its own timestamp columns to destination rows.
 
         mode : typing.Optional[BulkSyncTargetMode]
+            How source data is written to the destination. replicate keeps the destination in sync with the source; snapshot writes a timestamped copy per execution; append adds every delivered record, including full reads, without updating existing rows.
 
         normalize_names : typing.Optional[BulkNormalizeNames]
+            Controls whether destination object and field names are normalized (e.g. lowercased, special characters replaced). Valid values depend on the destination backend.
 
         organization_id : typing.Optional[str]
-            Organization the sync is created in. Only used by partner callers; normal callers always create syncs in their own organization.
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policies : typing.Optional[typing.Sequence[str]]
-            Identifiers of permissions policies applied to the bulk sync.
+            Permissions policy IDs applied to the bulk sync. On update, a non-empty list replaces the bulk sync's policies and an empty or omitted list leaves them unchanged.
 
         resync_concurrency_limit : typing.Optional[int]
             Override the default resync concurrency limit for this sync.
@@ -1112,7 +1137,7 @@ class AsyncBulkSyncClient:
         from polytomic import AsyncPolytomic, BulkSyncDefaultScheduleRequest
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1177,8 +1202,10 @@ class AsyncBulkSyncClient:
         Parameters
         ----------
         id : str
+            Bulk sync ID
 
         refresh_schemas : typing.Optional[bool]
+            Deprecated; has no effect
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1195,7 +1222,7 @@ class AsyncBulkSyncClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1243,7 +1270,8 @@ class AsyncBulkSyncClient:
 
         Updating a bulk sync is a **full replacement** of the sync's top-level
         configuration. Every field in the request body is written to the sync; any
-        field you omit is cleared or reset to its default value.
+        field you omit is cleared or reset to its default value. An empty or omitted
+        `policies` list leaves the sync's current policies unchanged.
 
         To make a partial change — for example, toggling `active` or swapping a
         schedule — fetch the current sync with
@@ -1280,21 +1308,22 @@ class AsyncBulkSyncClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync to update.
+            Unique identifier of the bulk sync to update
 
         default_schedule : BulkSyncDefaultScheduleRequest
+            The default bulk sync schedule. This schedule applies to all fields and schemas. Schedules are interpreted in UTC.
 
         destination_configuration : typing.Dict[str, typing.Any]
             Destination-specific bulk sync configuration (e.g. output schema name, file format). The accepted keys depend on the destination connection type.
 
         destination_connection_id : str
-            Unique identifier of the connection rows are written to.
+            Unique identifier of the connection rows are written to
 
         name : str
-            Human-readable name for the bulk sync.
+            Human-readable name for the bulk sync
 
         source_connection_id : str
-            Unique identifier of the connection rows are read from.
+            Unique identifier of the connection rows are read from
 
         active : typing.Optional[bool]
             Whether the sync is active. Inactive syncs do not run on their schedule but can still be triggered manually.
@@ -1303,8 +1332,10 @@ class AsyncBulkSyncClient:
             Additional bulk sync schedules. Schedule times are interpreted in UTC.
 
         automatically_add_new_fields : typing.Optional[BulkDiscover]
+            Controls whether Polytomic automatically enables newly discovered fields on existing objects. Valid values depend on the source backend.
 
         automatically_add_new_objects : typing.Optional[BulkDiscover]
+            Controls whether Polytomic automatically enables newly discovered source objects (tables). Valid values depend on the source backend.
 
         concurrency_limit : typing.Optional[int]
             Override the default concurrency limit for this sync.
@@ -1316,14 +1347,16 @@ class AsyncBulkSyncClient:
             When true, Polytomic will not add its own timestamp columns to destination rows.
 
         mode : typing.Optional[BulkSyncTargetMode]
+            How source data is written to the destination. replicate keeps the destination in sync with the source; snapshot writes a timestamped copy per execution; append adds every delivered record, including full reads, without updating existing rows.
 
         normalize_names : typing.Optional[BulkNormalizeNames]
+            Controls whether destination object and field names are normalized (e.g. lowercased, special characters replaced). Valid values depend on the destination backend.
 
         organization_id : typing.Optional[str]
-            Organization the sync belongs to. Only used by partner callers; normal callers are always scoped to their own organization.
+            Ignored for user and organization-scoped API keys, which always act in their own organization
 
         policies : typing.Optional[typing.Sequence[str]]
-            Identifiers of permissions policies applied to the bulk sync.
+            Permissions policy IDs applied to the bulk sync. On update, a non-empty list replaces the bulk sync's policies and an empty or omitted list leaves them unchanged.
 
         resync_concurrency_limit : typing.Optional[int]
             Override the default resync concurrency limit for this sync.
@@ -1351,7 +1384,7 @@ class AsyncBulkSyncClient:
         from polytomic import AsyncPolytomic, BulkSyncDefaultScheduleRequest
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1417,8 +1450,10 @@ class AsyncBulkSyncClient:
         Parameters
         ----------
         id : str
+            Bulk sync ID
 
         refresh_schemas : typing.Optional[bool]
+            Deprecated; has no effect
 
         idempotency_key : typing.Optional[str]
 
@@ -1436,7 +1471,7 @@ class AsyncBulkSyncClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1478,8 +1513,10 @@ class AsyncBulkSyncClient:
         Parameters
         ----------
         id : str
+            Bulk sync ID
 
         active : bool
+            Whether the bulk sync should be active
 
         idempotency_key : typing.Optional[str]
 
@@ -1498,7 +1535,7 @@ class AsyncBulkSyncClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1555,7 +1592,7 @@ class AsyncBulkSyncClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1603,11 +1640,13 @@ class AsyncBulkSyncClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         fetch_mode : typing.Optional[BulkFetchMode]
+            Selective fetch mode. Controls whether the execution runs a full fetch, only incremental fields, or only non-incremental fields.
 
         resync_mode : typing.Optional[BulkResyncMode]
+            Controls how the destination is handled during a resync. Valid values: refetch (retain destination data), resync (truncate destination data), rebuild (drop and recreate destination tables).
 
         schemas : typing.Optional[typing.Sequence[str]]
             Optional list of schema IDs to include in this execution. If empty, all enabled schemas are included.
@@ -1632,7 +1671,7 @@ class AsyncBulkSyncClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1675,7 +1714,7 @@ class AsyncBulkSyncClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the bulk sync.
+            Unique identifier of the bulk sync
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1692,7 +1731,7 @@ class AsyncBulkSyncClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1734,7 +1773,7 @@ class AsyncBulkSyncClient:
         Parameters
         ----------
         id : str
-            Unique identifier of the connection.
+            Unique identifier of the connection
 
         include_fields : typing.Optional[bool]
             When true, include per-schema field lists in the response. Set to false for a smaller payload when field details are not needed.
@@ -1754,7 +1793,7 @@ class AsyncBulkSyncClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 
@@ -1792,6 +1831,7 @@ class AsyncBulkSyncClient:
         Parameters
         ----------
         id : str
+            Connection ID
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1808,7 +1848,7 @@ class AsyncBulkSyncClient:
         from polytomic import AsyncPolytomic
 
         client = AsyncPolytomic(
-            "2025-09-18",
+            version="2025-09-18",
             token="YOUR_TOKEN",
         )
 

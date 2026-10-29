@@ -4,13 +4,29 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .harbor_connection_capability import HarborConnectionCapability
 
 
 class HarborConnectionResponse(UniversalBaseModel):
-    capabilities: typing.Optional[typing.List[str]] = None
-    id: typing.Optional[str] = None
-    name: typing.Optional[str] = None
-    type: typing.Optional[str] = None
+    capabilities: typing.Optional[typing.List[HarborConnectionCapability]] = pydantic.Field(default=None)
+    """
+    Operations the credential can perform on the connection: schemas, query, or record_view_links
+    """
+
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Connection ID
+    """
+
+    name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Connection name
+    """
+
+    type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Connection type
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -8,12 +8,35 @@ from .logs_index_entry import LogsIndexEntry
 
 
 class LogsIndexResponse(UniversalBaseModel):
-    deletes: typing.Optional[LogsIndexEntry] = None
-    errors: typing.Optional[LogsIndexEntry] = None
-    inserts: typing.Optional[LogsIndexEntry] = None
-    records: typing.Optional[LogsIndexEntry] = None
-    updates: typing.Optional[LogsIndexEntry] = None
-    warnings: typing.Optional[LogsIndexEntry] = None
+    deletes: typing.Optional[LogsIndexEntry] = pydantic.Field(default=None)
+    """
+    Count and retrieval URL for the log of records deleted at the destination; omitted when no records were deleted
+    """
+
+    errors: typing.Optional[LogsIndexEntry] = pydantic.Field(default=None)
+    """
+    Count and retrieval URL for the log of records that failed to write; omitted when no errors were produced
+    """
+
+    inserts: typing.Optional[LogsIndexEntry] = pydantic.Field(default=None)
+    """
+    Count and retrieval URL for the log of records inserted at the destination; omitted when no records were inserted
+    """
+
+    records: typing.Optional[LogsIndexEntry] = pydantic.Field(default=None)
+    """
+    Count and retrieval URL for the log of every record processed by the execution; omitted when no records were processed
+    """
+
+    updates: typing.Optional[LogsIndexEntry] = pydantic.Field(default=None)
+    """
+    Count and retrieval URL for the log of records updated at the destination; omitted when no records were updated
+    """
+
+    warnings: typing.Optional[LogsIndexEntry] = pydantic.Field(default=None)
+    """
+    Count and retrieval URL for the log of records that produced warnings during the write; omitted when no warnings were produced
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -8,7 +8,10 @@ from .target_property_values import TargetPropertyValues
 
 
 class TargetPropertyValuesEnvelope(UniversalBaseModel):
-    data: typing.Optional[TargetPropertyValues] = None
+    data: typing.Optional[TargetPropertyValues] = pydantic.Field(default=None)
+    """
+    The target-creation property and its valid values
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

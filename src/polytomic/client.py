@@ -81,7 +81,7 @@ class Polytomic:
     from polytomic import Polytomic
 
     client = Polytomic(
-        "2025-09-18",
+        version="2025-09-18",
         token="YOUR_TOKEN",
     )
     """
@@ -372,7 +372,7 @@ class AsyncPolytomic:
     from polytomic import AsyncPolytomic
 
     client = AsyncPolytomic(
-        "2025-09-18",
+        version="2025-09-18",
         token="YOUR_TOKEN",
     )
     """

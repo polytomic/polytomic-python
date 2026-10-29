@@ -10,29 +10,37 @@ from .schedule_frequency import ScheduleFrequency
 class BulkSyncDefaultScheduleRequest(UniversalBaseModel):
     day_of_month: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Day of the month (1-31) to run monthly schedules.
+    Day of the month for custom and builder schedules
     """
 
     day_of_week: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Day of the week to run weekly schedules.
+    Day of the week, 0 (Sunday) to 6 (Saturday), for weekly schedules; a cron day-of-week field for custom and builder schedules
     """
 
-    frequency: ScheduleFrequency
+    frequency: ScheduleFrequency = pydantic.Field()
+    """
+    How often the sync runs on this schedule: manual, continuous, hourly, daily, weekly, custom, or builder
+    """
+
     hour: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Hour of the day (0-23, in UTC) to run hourly, daily, weekly, or monthly schedules.
+    Hour of the day (0-23, in UTC) for daily, weekly, custom, and builder schedules
     """
 
-    id: typing.Optional[str] = None
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ID of an existing schedule on this bulk sync; omit to create a new schedule. Creating a bulk sync rejects any schedule ID, and updating one rejects an ID that does not match an existing schedule of that bulk sync.
+    """
+
     minute: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Minute of the hour (0-59) to run the schedule.
+    Minute of the hour (0-59) for hourly, daily, weekly, custom, and builder schedules
     """
 
     month: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Month of the year (1-12) to run yearly schedules.
+    Month of the year for custom and builder schedules
     """
 
     if IS_PYDANTIC_V2:

@@ -84,6 +84,7 @@ class RawTemporaryCredentialsClient:
         Parameters
         ----------
         subject : TemporaryCredentialSubject
+            User or Harbor authority the temporary credential will assume
 
         duration_seconds : typing.Optional[int]
             Credential lifetime in seconds. Defaults to 3600 (1 hour); minimum 600 and maximum 14400.
@@ -267,6 +268,7 @@ class AsyncRawTemporaryCredentialsClient:
         Parameters
         ----------
         subject : TemporaryCredentialSubject
+            User or Harbor authority the temporary credential will assume
 
         duration_seconds : typing.Optional[int]
             Credential lifetime in seconds. Defaults to 3600 (1 hour); minimum 600 and maximum 14400.

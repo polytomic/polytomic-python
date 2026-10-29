@@ -8,7 +8,10 @@ from .connect_card_response import ConnectCardResponse
 
 
 class ConnectCardResponseEnvelope(UniversalBaseModel):
-    data: typing.Optional[ConnectCardResponse] = None
+    data: typing.Optional[ConnectCardResponse] = pydantic.Field(default=None)
+    """
+    The Connect session
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

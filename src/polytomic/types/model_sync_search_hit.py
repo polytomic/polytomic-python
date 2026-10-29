@@ -10,18 +10,45 @@ from .search_result_links import SearchResultLinks
 
 
 class ModelSyncSearchHit(UniversalBaseModel):
-    links: SearchResultLinks
-    matches: typing.Optional[typing.List[SearchMatch]] = pydantic.Field(default=None)
+    links: SearchResultLinks = pydantic.Field()
     """
-    Contributing attributes grouped by saved mapping context, with one group for resource metadata.
+    API paths of the model sync and its target connection
     """
 
-    source_connections: typing.List[ModelSyncSourceConnection]
-    sync_id: str
-    sync_name: str
-    target_connection_id: str
-    target_connection_name: str
-    target_connection_type: str
+    matches: typing.Optional[typing.List[SearchMatch]] = pydantic.Field(default=None)
+    """
+    Contributing attributes grouped by saved mapping context, with one group for resource metadata
+    """
+
+    source_connections: typing.List[ModelSyncSourceConnection] = pydantic.Field()
+    """
+    Connections of the models this sync maps from
+    """
+
+    sync_id: str = pydantic.Field()
+    """
+    Model sync ID
+    """
+
+    sync_name: str = pydantic.Field()
+    """
+    Model sync name
+    """
+
+    target_connection_id: str = pydantic.Field()
+    """
+    Target connection ID
+    """
+
+    target_connection_name: str = pydantic.Field()
+    """
+    Target connection name
+    """
+
+    target_connection_type: str = pydantic.Field()
+    """
+    Target connection type
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

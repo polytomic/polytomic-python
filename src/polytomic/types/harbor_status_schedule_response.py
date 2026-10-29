@@ -13,43 +13,47 @@ from .schedule_frequency import ScheduleFrequency
 class HarborStatusScheduleResponse(UniversalBaseModel):
     connection_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    External schedule Connection ID, when configured.
+    External schedule Connection ID, when configured
     """
 
     day_of_month: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Raw day-of-month schedule expression for an advanced schedule, when configured.
+    Raw day-of-month schedule expression for an advanced schedule, when configured
     """
 
     day_of_week: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Raw day-of-week schedule expression, when configured.
+    Raw day-of-week schedule expression, when configured
     """
 
-    frequency: ScheduleFrequency
+    frequency: ScheduleFrequency = pydantic.Field()
+    """
+    Raw Polytomic schedule frequency
+    """
+
     hour: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Raw hour schedule expression, when configured.
+    Raw hour schedule expression, when configured
     """
 
     is_default: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether this is the bulk sync's default schedule.
+    Whether this is the bulk sync's default schedule
     """
 
     job_id: typing.Optional[int] = pydantic.Field(default=None)
     """
-    External job ID for an event-driven model sync schedule, when configured.
+    External job ID for an event-driven model sync schedule, when configured
     """
 
     minute: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Raw minute schedule expression, when configured.
+    Raw minute schedule expression, when configured
     """
 
     month: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Raw month schedule expression for an advanced schedule, when configured.
+    Raw month schedule expression for an advanced schedule, when configured
     """
 
     next_run_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
@@ -59,16 +63,23 @@ class HarborStatusScheduleResponse(UniversalBaseModel):
 
     run_after_success_only: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether a run-after model schedule requires the upstream execution to succeed.
+    Whether a run-after model schedule requires the upstream execution to succeed
     """
 
     schemas: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    Source schema IDs explicitly selected by this bulk schedule.
+    Source schema IDs explicitly selected by this bulk schedule
     """
 
-    selective_mode: typing.Optional[BulkSelectiveMode] = None
-    sync_mode: typing.Optional[BulkScheduleSyncMode] = None
+    selective_mode: typing.Optional[BulkSelectiveMode] = pydantic.Field(default=None)
+    """
+    Bulk schedule field-selection mode, when the schedule applies selectively
+    """
+
+    sync_mode: typing.Optional[BulkScheduleSyncMode] = pydantic.Field(default=None)
+    """
+    Bulk refresh mode selected by this schedule
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

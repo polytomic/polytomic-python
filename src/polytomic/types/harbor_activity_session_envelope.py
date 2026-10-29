@@ -11,8 +11,15 @@ from .pagination_details import PaginationDetails
 
 
 class HarborActivitySessionEnvelope(UniversalBaseModel):
-    data: typing.Optional[HarboractivityapiHarborActivitySession] = None
-    pagination: typing.Optional[PaginationDetails] = None
+    data: typing.Optional[HarboractivityapiHarborActivitySession] = pydantic.Field(default=None)
+    """
+    The session and its events on this page
+    """
+
+    pagination: typing.Optional[PaginationDetails] = pydantic.Field(default=None)
+    """
+    Pagination details for the next page
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

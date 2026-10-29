@@ -7,9 +7,13 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class UnassignedHarborUserEnvelopeData(UniversalBaseModel):
+    """
+    The unassigned user
+    """
+
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the unassigned user.
+    Unique identifier of the unassigned user
     """
 
     if IS_PYDANTIC_V2:

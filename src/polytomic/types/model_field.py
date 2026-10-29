@@ -9,18 +9,65 @@ from .output_actor import OutputActor
 
 
 class ModelField(UniversalBaseModel):
-    created_at: typing.Optional[dt.datetime] = None
-    created_by: typing.Optional[OutputActor] = None
-    description: typing.Optional[str] = None
-    example: typing.Optional[typing.Any] = None
-    id: typing.Optional[str] = None
-    label: typing.Optional[str] = None
-    name: typing.Optional[str] = None
-    remote_type: typing.Optional[str] = None
-    type: typing.Optional[str] = None
-    unique: typing.Optional[bool] = None
-    updated_at: typing.Optional[dt.datetime] = None
-    user_added: typing.Optional[bool] = None
+    created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the field was created
+    """
+
+    created_by: typing.Optional[OutputActor] = pydantic.Field(default=None)
+    """
+    Actor that created the field
+    """
+
+    description: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Description of the field
+    """
+
+    example: typing.Optional[typing.Any] = pydantic.Field(default=None)
+    """
+    Example value for the field
+    """
+
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Model field ID
+    """
+
+    label: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Display label for the field
+    """
+
+    name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Source field name
+    """
+
+    remote_type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Field type reported by the source
+    """
+
+    type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Polytomic field type
+    """
+
+    unique: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the field uniquely identifies records
+    """
+
+    updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the field was last updated
+    """
+
+    user_added: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the field is user-defined rather than discovered from the source
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

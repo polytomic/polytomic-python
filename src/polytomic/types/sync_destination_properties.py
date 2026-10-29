@@ -9,7 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class SyncDestinationProperties(UniversalBaseModel):
     does_not_report_operation_counts: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if execution reports for this destination will not break record counts out by operation (insert vs. update); typical for upsert-only destinations.
+    True if execution reports for this destination will not break record counts out by operation (insert vs. update); typical for upsert-only destinations
     """
 
     identity_logics: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
@@ -19,7 +19,7 @@ class SyncDestinationProperties(UniversalBaseModel):
 
     mappings_not_required: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if a sync may be configured with only a target identity and no field mappings.
+    True if a sync may be configured with only a target identity and no field mappings
     """
 
     new_target_label: typing.Optional[str] = pydantic.Field(default=None)
@@ -29,47 +29,47 @@ class SyncDestinationProperties(UniversalBaseModel):
 
     optional_target_mappings: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if a sync may pick source fields without mapping each one to a specific target field (used by webhooks and target creators).
+    True if a sync may pick source fields without mapping each one to a specific target field (used by webhooks and target creators)
     """
 
     primary_metadata_object: typing.Optional[str] = pydantic.Field(default=None)
     """
-    For destinations with multiple metadata dictionaries, identifies which dictionary new custom properties should be added to.
+    For destinations with multiple metadata dictionaries, identifies which dictionary new custom properties should be added to
     """
 
     requires_configuration: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if the destination requires target-level configuration before a sync can run.
+    True if the destination requires target-level configuration before a sync can run
     """
 
     supports_field_creation: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if a sync may create new fields on this target as part of mapping.
+    True if a sync may create new fields on this target as part of mapping
     """
 
     supports_field_encryption: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if the destination supports field-level encryption.
+    True if the destination supports field-level encryption
     """
 
     supports_field_type_selection: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if the type of a newly-created field can be chosen at sync configuration time.
+    True if the type of a newly-created field can be chosen at sync configuration time
     """
 
     supports_filter_value_fields: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if a target filter on this destination may compare against a model field's value, resolved separately for each record, rather than against a literal value.
+    True if a target filter on this destination may compare against a model field's value, resolved separately for each record, rather than against a literal value
     """
 
     supports_identity_field_creation: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if a sync may create a new field on this target to use as the sync identity.
+    True if a sync may create a new field on this target to use as the sync identity
     """
 
     supports_multiple_identities: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if the destination can match records on more than one identity mapping.
+    True if the destination can match records on more than one identity mapping
     """
 
     supports_target_filters: typing.Optional[bool] = pydantic.Field(default=None)
@@ -79,12 +79,12 @@ class SyncDestinationProperties(UniversalBaseModel):
 
     target_creator: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if writing to this target will create a new object in the destination system rather than write to an existing one.
+    True if writing to this target will create a new object in the destination system rather than write to an existing one
     """
 
     use_field_names_as_labels: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True if field IDs (rather than display names) should be used when labeling records in previews and logs.
+    True if field IDs (rather than display names) should be used when labeling records in previews and logs
     """
 
     if IS_PYDANTIC_V2:

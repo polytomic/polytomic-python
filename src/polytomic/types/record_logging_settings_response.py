@@ -14,11 +14,11 @@ class RecordLoggingSettingsResponse(UniversalBaseModel):
         FieldMetadata(alias="deliveryConnectionId"),
         pydantic.Field(
             alias="deliveryConnectionId",
-            description="Blobstorage connection receiving record log deliveries, if one is configured.",
+            description="Blobstorage connection receiving record log deliveries, if one is configured",
         ),
     ] = None
     """
-    Blobstorage connection receiving record log deliveries, if one is configured.
+    Blobstorage connection receiving record log deliveries, if one is configured
     """
 
     delivery_connection_name: typing_extensions.Annotated[
@@ -38,16 +38,16 @@ class RecordLoggingSettingsResponse(UniversalBaseModel):
         FieldMetadata(alias="deliveryPrefix"),
         pydantic.Field(
             alias="deliveryPrefix",
-            description="Path record logs are delivered under, ahead of the organization ID, if one is set.",
+            description="Path record logs are delivered under, ahead of the organization ID, if one is set",
         ),
     ] = None
     """
-    Path record logs are delivered under, ahead of the organization ID, if one is set.
+    Path record logs are delivered under, ahead of the organization ID, if one is set
     """
 
     enabled: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True when record logging is enabled for the organization.
+    True when record logging is enabled for the organization
     """
 
     if IS_PYDANTIC_V2:

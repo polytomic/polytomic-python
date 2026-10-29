@@ -24,7 +24,7 @@ class OverrideFieldInput(UniversalBaseModel):
 
     override_value: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Value written to the target field for every record; required unless a source is provided.
+    Value written to the target field for every record; required unless a source is provided
     """
 
     source: typing.Optional[Source] = pydantic.Field(default=None)
@@ -39,7 +39,7 @@ class OverrideFieldInput(UniversalBaseModel):
 
     target: str = pydantic.Field()
     """
-    Target field ID the value will be written to.
+    Target field ID the value will be written to
     """
 
     if IS_PYDANTIC_V2:

@@ -8,7 +8,10 @@ from .bulk_sync_status_response import BulkSyncStatusResponse
 
 
 class BulkSyncStatusEnvelope(UniversalBaseModel):
-    data: typing.Optional[BulkSyncStatusResponse] = None
+    data: typing.Optional[BulkSyncStatusResponse] = pydantic.Field(default=None)
+    """
+    Status of the bulk sync
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

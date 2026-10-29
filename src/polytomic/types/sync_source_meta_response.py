@@ -11,17 +11,17 @@ from .source_meta import SourceMeta
 class SyncSourceMetaResponse(UniversalBaseModel):
     configuration: typing.Optional[typing.Dict[str, ConfigurationValue]] = pydantic.Field(default=None)
     """
-    Additional configuration fields available for this source, keyed by field name.
+    Additional configuration fields available for this source, keyed by field name
     """
 
     items: typing.Optional[typing.Dict[str, typing.Optional[SourceMeta]]] = pydantic.Field(default=None)
     """
-    Map of configuration item name to its metadata (available values, required-one-of groups).
+    Map of configuration item name to its metadata (available values, required-one-of groups)
     """
 
     requires_one_of: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    Configuration items where exactly one must be selected by the caller.
+    Configuration items where exactly one must be selected by the caller
     """
 
     if IS_PYDANTIC_V2:

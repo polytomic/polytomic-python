@@ -9,31 +9,115 @@ from .util_execution_status import UtilExecutionStatus
 
 
 class EventingSyncCompletedEvent(UniversalBaseModel):
-    deleted_records: typing.Optional[typing.List[str]] = None
-    error_count: typing.Optional[int] = None
-    errored_records: typing.Optional[typing.List[str]] = None
-    execution_id: typing.Optional[str] = None
-    inserted_count: typing.Optional[int] = None
-    inserted_records: typing.Optional[typing.List[str]] = None
-    logs_url: typing.Optional[str] = pydantic.Field(default=None)
+    deleted_count: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Endpoint returning the index of record logs produced by this execution.
+    Number of records deleted
     """
 
-    organization_id: typing.Optional[str] = None
-    record_count: typing.Optional[int] = None
-    schedule: typing.Optional[EventingSyncSchedule] = None
-    status: typing.Optional[UtilExecutionStatus] = None
-    sync_id: typing.Optional[str] = None
-    sync_name: typing.Optional[str] = None
-    target_connection_id: typing.Optional[str] = None
-    total_records: typing.Optional[typing.List[str]] = None
-    trigger: typing.Optional[str] = None
-    updated_count: typing.Optional[int] = None
-    updated_records: typing.Optional[typing.List[str]] = None
-    upserted_count: typing.Optional[int] = None
-    warning_count: typing.Optional[int] = None
-    warnings: typing.Optional[typing.List[str]] = None
+    deleted_records: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    URLs of the record log files for deleted records
+    """
+
+    error_count: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Number of record errors
+    """
+
+    errored_records: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    URLs of the record log files for records with errors
+    """
+
+    execution_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Execution ID
+    """
+
+    inserted_count: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Number of records inserted
+    """
+
+    inserted_records: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    URLs of the record log files for inserted records
+    """
+
+    logs_url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Endpoint returning the index of record logs produced by this execution
+    """
+
+    organization_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Organization ID
+    """
+
+    record_count: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Number of records processed by the execution
+    """
+
+    schedule: typing.Optional[EventingSyncSchedule] = pydantic.Field(default=None)
+    """
+    Schedule that started the execution
+    """
+
+    status: typing.Optional[UtilExecutionStatus] = pydantic.Field(default=None)
+    """
+    Final status of the execution
+    """
+
+    sync_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Model sync ID
+    """
+
+    sync_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Name of the model sync
+    """
+
+    target_connection_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Destination connection ID
+    """
+
+    total_records: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    URLs of the record log files for all records
+    """
+
+    trigger: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    What started the execution
+    """
+
+    updated_count: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Number of records updated
+    """
+
+    updated_records: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    URLs of the record log files for updated records
+    """
+
+    upserted_count: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Number of records upserted
+    """
+
+    warning_count: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Number of record warnings
+    """
+
+    warnings: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    URLs of the record log files for records with warnings
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

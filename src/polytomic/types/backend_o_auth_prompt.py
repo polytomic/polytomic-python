@@ -7,9 +7,20 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class BackendOAuthPrompt(UniversalBaseModel):
-    key: typing.Optional[str] = None
-    value: typing.Optional[str] = None
-    when: typing.Optional[str] = None
+    key: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Configuration field that decides whether the connection uses OAuth
+    """
+
+    value: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Value of that configuration field that requires OAuth
+    """
+
+    when: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    When the connection requires OAuth authorization: NEVER, CONDITIONAL, or ALWAYS
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

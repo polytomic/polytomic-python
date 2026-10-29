@@ -18,11 +18,11 @@ class ConnectionResponseSchema(UniversalBaseModel):
         FieldMetadata(alias="api_calls_last_24_hours"),
         pydantic.Field(
             alias="api_calls_last_24_hours",
-            description="API calls made to service in the last 24h (supported integrations only).",
+            description="API calls made to service in the last 24h (supported integrations only)",
         ),
     ] = None
     """
-    API calls made to service in the last 24h (supported integrations only).
+    API calls made to service in the last 24h (supported integrations only)
     """
 
     configuration: typing.Optional[typing.Dict[str, typing.Any]] = None
@@ -33,7 +33,7 @@ class ConnectionResponseSchema(UniversalBaseModel):
     organization_id: typing.Optional[str] = None
     parent_connection_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    For shared connections, the ID of the parent connection.
+    For shared connections, the ID of the parent connection
     """
 
     policies: typing.Optional[typing.List[str]] = None

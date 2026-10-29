@@ -13,24 +13,95 @@ from .relation import Relation
 
 
 class ModelResponse(UniversalBaseModel):
-    configuration: typing.Optional[typing.Dict[str, typing.Any]] = None
-    connection_id: typing.Optional[str] = None
-    created_at: typing.Optional[dt.datetime] = None
-    created_by: typing.Optional[OutputActor] = None
-    enricher: typing.Optional[Enrichment] = None
-    fields: typing.Optional[typing.List[ModelField]] = None
-    id: typing.Optional[str] = None
-    identifier: typing.Optional[str] = None
-    labels: typing.Optional[typing.List[LabelLabel]] = None
-    name: typing.Optional[str] = None
-    organization_id: typing.Optional[str] = None
-    policies: typing.Optional[typing.List[str]] = None
-    relations: typing.Optional[typing.List[Relation]] = None
-    tracking_columns: typing.Optional[typing.List[str]] = None
-    type: typing.Optional[str] = None
-    updated_at: typing.Optional[dt.datetime] = None
-    updated_by: typing.Optional[OutputActor] = None
-    version: typing.Optional[int] = None
+    configuration: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
+    """
+    Model configuration for the source connection type
+    """
+
+    connection_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Connection ID of the model's source
+    """
+
+    created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the model was created
+    """
+
+    created_by: typing.Optional[OutputActor] = pydantic.Field(default=None)
+    """
+    Actor that created the model
+    """
+
+    enricher: typing.Optional[Enrichment] = pydantic.Field(default=None)
+    """
+    Enrichment applied to the model
+    """
+
+    fields: typing.Optional[typing.List[ModelField]] = pydantic.Field(default=None)
+    """
+    Fields published by the model
+    """
+
+    id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Model ID
+    """
+
+    identifier: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Source field name of the model's unique identifier
+    """
+
+    labels: typing.Optional[typing.List[LabelLabel]] = pydantic.Field(default=None)
+    """
+    Deprecated; never returned
+    """
+
+    name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Model name
+    """
+
+    organization_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Organization ID of the model
+    """
+
+    policies: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Permissions policy IDs applied to the model
+    """
+
+    relations: typing.Optional[typing.List[Relation]] = pydantic.Field(default=None)
+    """
+    Joins from this model's fields to fields on other models
+    """
+
+    tracking_columns: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Source field names used to detect changed records
+    """
+
+    type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Connection type of the model's source
+    """
+
+    updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the model was last updated
+    """
+
+    updated_by: typing.Optional[OutputActor] = pydantic.Field(default=None)
+    """
+    Actor that most recently updated the model
+    """
+
+    version: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Model version; increments when the configuration or field structure changes
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

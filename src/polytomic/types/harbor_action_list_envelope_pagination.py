@@ -7,7 +7,14 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class HarborActionListEnvelopePagination(UniversalBaseModel):
-    next_page_token: typing.Optional[str] = None
+    """
+    Pagination details for the next page
+    """
+
+    next_page_token: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Token for the next page
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

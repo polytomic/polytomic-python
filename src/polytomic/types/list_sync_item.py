@@ -12,33 +12,37 @@ from .schedule import Schedule
 class ListSyncItem(UniversalBaseModel):
     active: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether the sync runs on its schedule.
+    Whether the sync runs on its schedule
     """
 
     created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Timestamp the sync was created.
+    Timestamp the sync was created
     """
 
-    created_by: typing.Optional[OutputActor] = None
+    created_by: typing.Optional[OutputActor] = pydantic.Field(default=None)
+    """
+    Actor that created the sync
+    """
+
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the sync.
+    Unique identifier of the sync
     """
 
     mode: typing.Optional[str] = pydantic.Field(default=None)
     """
-    How source records are written to the target (e.g. create, updateOrCreate, enrich).
+    How source records are written to the target (e.g. create, updateOrCreate, enrich)
     """
 
     model_ids: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
-    Model IDs used in the sync.
+    Model IDs used in the sync
     """
 
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Human-readable name of the sync.
+    Human-readable name of the sync
     """
 
     only_enrich_updates: typing.Optional[bool] = pydantic.Field(default=None)
@@ -48,10 +52,14 @@ class ListSyncItem(UniversalBaseModel):
 
     organization_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Organization the sync belongs to.
+    Organization the sync belongs to
     """
 
-    schedule: typing.Optional[Schedule] = None
+    schedule: typing.Optional[Schedule] = pydantic.Field(default=None)
+    """
+    Schedule that controls when the sync runs
+    """
+
     skip_initial_backfill: typing.Optional[bool] = pydantic.Field(default=None)
     """
     When true, the first execution of the sync skips the initial backfill and only processes new changes.
@@ -64,20 +72,23 @@ class ListSyncItem(UniversalBaseModel):
 
     target_connection_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Connection the sync writes to.
+    Connection the sync writes to
     """
 
     target_object: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Destination object (e.g. table, SaaS object) the sync writes to.
+    Destination object (e.g. table, SaaS object) the sync writes to
     """
 
     updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Timestamp the sync was last updated.
+    Timestamp the sync was last updated
     """
 
-    updated_by: typing.Optional[OutputActor] = None
+    updated_by: typing.Optional[OutputActor] = pydantic.Field(default=None)
+    """
+    Actor that most recently updated the sync
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

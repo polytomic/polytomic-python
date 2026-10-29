@@ -7,9 +7,13 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class DeletedHarborContextEnvelopeData(UniversalBaseModel):
+    """
+    The deleted context document
+    """
+
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the deleted context document.
+    Unique identifier of the deleted context document
     """
 
     if IS_PYDANTIC_V2:

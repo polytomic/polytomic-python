@@ -7,8 +7,15 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class Source(UniversalBaseModel):
-    field: str
-    model_id: str
+    field: str = pydantic.Field()
+    """
+    Source field name on the model
+    """
+
+    model_id: str = pydantic.Field()
+    """
+    Model ID of the field's model
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

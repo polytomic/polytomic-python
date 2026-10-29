@@ -8,10 +8,14 @@ from .identity_credential_schema import IdentityCredentialSchema
 
 
 class GetIdentityResponseSchema(UniversalBaseModel):
-    credential: typing.Optional[IdentityCredentialSchema] = None
+    credential: typing.Optional[IdentityCredentialSchema] = pydantic.Field(default=None)
+    """
+    Metadata about the credential that authenticated the request
+    """
+
     email: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The email of the caller.
+    The email of the caller
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
@@ -21,32 +25,32 @@ class GetIdentityResponseSchema(UniversalBaseModel):
 
     is_organization: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether the caller is using an organization key.
+    Whether the caller is using an organization key
     """
 
     is_partner: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether the caller is using a partner key.
+    Whether the caller is using a partner key
     """
 
     is_system: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether the caller is a system actor.
+    Whether the caller is a system actor
     """
 
     is_user: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Whether the caller is a user.
+    Whether the caller is a user
     """
 
     organization_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The ID of the organization the caller belongs to.
+    The ID of the organization the caller belongs to
     """
 
     organization_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The name of the organization the caller belongs to.
+    The name of the organization the caller belongs to
     """
 
     role: typing.Optional[str] = pydantic.Field(default=None)

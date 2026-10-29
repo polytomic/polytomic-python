@@ -10,22 +10,22 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class CreateRecordViewLinkResponse(UniversalBaseModel):
     created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Link creation timestamp.
+    Link creation timestamp
     """
 
     expires_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Link expiry timestamp.
+    Link expiry timestamp
     """
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Record-view link identifier.
+    Record-view link identifier
     """
 
     url: typing.Optional[str] = pydantic.Field(default=None)
     """
-    One-time returned viewer URL containing the raw bearer token.
+    One-time returned viewer URL containing the raw bearer token
     """
 
     if IS_PYDANTIC_V2:

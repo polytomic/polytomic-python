@@ -8,7 +8,10 @@ from .schema_record import SchemaRecord
 
 
 class HarborActionLookupEnvelope(UniversalBaseModel):
-    data: typing.Optional[SchemaRecord] = None
+    data: typing.Optional[SchemaRecord] = pydantic.Field(default=None)
+    """
+    Exactly one record projected to the selected currently granted outputs
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

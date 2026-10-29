@@ -9,20 +9,55 @@ from .search_result_links import SearchResultLinks
 
 
 class BulkSyncSearchHit(UniversalBaseModel):
-    bulk_sync_id: str
-    bulk_sync_name: str
-    links: SearchResultLinks
-    matches: typing.Optional[typing.List[SearchMatch]] = pydantic.Field(default=None)
+    bulk_sync_id: str = pydantic.Field()
     """
-    Contributing attributes grouped by saved mapping or schema context, with one group for resource metadata.
+    Bulk sync ID
     """
 
-    source_connection_id: str
-    source_connection_name: str
-    source_connection_type: str
-    target_connection_id: str
-    target_connection_name: str
-    target_connection_type: str
+    bulk_sync_name: str = pydantic.Field()
+    """
+    Bulk sync name
+    """
+
+    links: SearchResultLinks = pydantic.Field()
+    """
+    API paths of the bulk sync and its source and target connections
+    """
+
+    matches: typing.Optional[typing.List[SearchMatch]] = pydantic.Field(default=None)
+    """
+    Contributing attributes grouped by saved mapping or schema context, with one group for resource metadata
+    """
+
+    source_connection_id: str = pydantic.Field()
+    """
+    Source connection ID
+    """
+
+    source_connection_name: str = pydantic.Field()
+    """
+    Source connection name
+    """
+
+    source_connection_type: str = pydantic.Field()
+    """
+    Source connection type
+    """
+
+    target_connection_id: str = pydantic.Field()
+    """
+    Target connection ID
+    """
+
+    target_connection_name: str = pydantic.Field()
+    """
+    Target connection name
+    """
+
+    target_connection_type: str = pydantic.Field()
+    """
+    Target connection type
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

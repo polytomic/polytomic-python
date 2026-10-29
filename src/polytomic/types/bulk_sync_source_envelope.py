@@ -8,7 +8,10 @@ from .bulk_sync_source import BulkSyncSource
 
 
 class BulkSyncSourceEnvelope(UniversalBaseModel):
-    data: typing.Optional[BulkSyncSource] = None
+    data: typing.Optional[BulkSyncSource] = pydantic.Field(default=None)
+    """
+    Bulk sync source details for the connection
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -12,24 +12,24 @@ class ConnectionProxySettingsResponse(UniversalBaseModel):
     backend_type: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="backendType"),
-        pydantic.Field(alias="backendType", description="Connection backend identifier (e.g. hubspot, salesforce)."),
+        pydantic.Field(alias="backendType", description="Connection backend identifier (e.g. hubspot, salesforce)"),
     ] = None
     """
-    Connection backend identifier (e.g. hubspot, salesforce).
+    Connection backend identifier (e.g. hubspot, salesforce)
     """
 
     connection_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="connectionId"),
-        pydantic.Field(alias="connectionId", description="Unique identifier of the requested connection."),
+        pydantic.Field(alias="connectionId", description="Unique identifier of the requested connection"),
     ] = None
     """
-    Unique identifier of the requested connection.
+    Unique identifier of the requested connection
     """
 
     enabled: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True when the connection can currently be used through the Connection Proxy API.
+    True when the connection can currently be used through the Connection Proxy API
     """
 
     parent_connection_id: typing_extensions.Annotated[
@@ -46,7 +46,7 @@ class ConnectionProxySettingsResponse(UniversalBaseModel):
 
     supported: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    True when the connection backend supports the Connection Proxy API.
+    True when the connection backend supports the Connection Proxy API
     """
 
     if IS_PYDANTIC_V2:
