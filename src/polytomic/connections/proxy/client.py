@@ -46,6 +46,10 @@ class ProxyClient:
         connection's stored credentials and inherited base URL, headers, and query
         parameters.
 
+        The connection must have proxy access enabled with
+        [`PUT /api/connections/{id}/proxy/settings`](../../../../api-reference/connections/update-proxy-settings),
+        and its organization must have the Connection Proxy API entitlement.
+
         Before building requests dynamically, call
         [`GET /api/connections/{id}/proxy/info`](../../../../api-reference/connections/get-proxy-info)
         to inspect the inherited base URL, blocked headers, accepted body types, and
@@ -229,11 +233,18 @@ class ProxyClient:
         shared connection, the caller must have edit permission for the parent
         connection.
 
-        Enabling proxy access requires a backend that supports the Connection Proxy API.
+        Enabling proxy access requires the Connection Proxy API entitlement on the
+        organization that owns the parent connection. Without it, the request returns
+        `403 Forbidden`. Proxy calls also require the entitlement, on both the calling
+        organization and the parent's organization; if it is revoked, proxy access stops
+        regardless of this setting.
+
+        Enabling proxy access also requires a backend that supports the Connection Proxy API.
         If the connection backend is unsupported, the request returns `400 Bad Request`.
         Disabling proxy access is allowed for any connection the caller can edit.
 
-        Setting `enabled` to `false` prevents proxy calls for the connection.
+        Connections are disabled until proxy access is explicitly enabled with this
+        endpoint. Setting `enabled` to `false` prevents proxy calls for the connection.
 
         Parameters
         ----------
@@ -303,6 +314,10 @@ class AsyncProxyClient:
         replacement for Polytomic's modeled endpoints. The request is executed with the
         connection's stored credentials and inherited base URL, headers, and query
         parameters.
+
+        The connection must have proxy access enabled with
+        [`PUT /api/connections/{id}/proxy/settings`](../../../../api-reference/connections/update-proxy-settings),
+        and its organization must have the Connection Proxy API entitlement.
 
         Before building requests dynamically, call
         [`GET /api/connections/{id}/proxy/info`](../../../../api-reference/connections/get-proxy-info)
@@ -511,11 +526,18 @@ class AsyncProxyClient:
         shared connection, the caller must have edit permission for the parent
         connection.
 
-        Enabling proxy access requires a backend that supports the Connection Proxy API.
+        Enabling proxy access requires the Connection Proxy API entitlement on the
+        organization that owns the parent connection. Without it, the request returns
+        `403 Forbidden`. Proxy calls also require the entitlement, on both the calling
+        organization and the parent's organization; if it is revoked, proxy access stops
+        regardless of this setting.
+
+        Enabling proxy access also requires a backend that supports the Connection Proxy API.
         If the connection backend is unsupported, the request returns `400 Bad Request`.
         Disabling proxy access is allowed for any connection the caller can edit.
 
-        Setting `enabled` to `false` prevents proxy calls for the connection.
+        Connections are disabled until proxy access is explicitly enabled with this
+        endpoint. Setting `enabled` to `false` prevents proxy calls for the connection.
 
         Parameters
         ----------

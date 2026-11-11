@@ -3,13 +3,13 @@
 import datetime as dt
 import typing
 
-from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
-from ..core.request_options import RequestOptions
-from ..types.harbor_activity_event_envelope import HarborActivityEventEnvelope
-from ..types.harbor_activity_list_envelope import HarborActivityListEnvelope
-from ..types.harbor_activity_session_envelope import HarborActivitySessionEnvelope
-from ..types.harboractivity_event_type import HarboractivityEventType
-from ..types.harboractivity_outcome import HarboractivityOutcome
+from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
+from ...core.request_options import RequestOptions
+from ...types.harbor_activity_event_envelope import HarborActivityEventEnvelope
+from ...types.harbor_activity_list_envelope import HarborActivityListEnvelope
+from ...types.harbor_activity_session_envelope import HarborActivitySessionEnvelope
+from ...types.harboractivity_event_type import HarboractivityEventType
+from ...types.harboractivity_outcome import HarboractivityOutcome
 from .raw_client import AsyncRawActivityClient, RawActivityClient
 from .types.activity_get_session_request_order import ActivityGetSessionRequestOrder
 from .types.activity_list_request_order import ActivityListRequestOrder
@@ -135,7 +135,7 @@ class ActivityClient:
             version="2025-09-18",
             token="YOUR_TOKEN",
         )
-        client.activity.list(
+        client.harbors.activity.list(
             start_time=datetime.datetime.fromisoformat(
                 "2024-01-15 09:30:00+00:00",
             ),
@@ -236,7 +236,7 @@ class ActivityClient:
             version="2025-09-18",
             token="YOUR_TOKEN",
         )
-        client.activity.get_session(
+        client.harbors.activity.get_session(
             session_id="248df4b7-aa70-47b8-a036-33ac447e668d",
             limit=1,
             page_token="page_token",
@@ -287,7 +287,7 @@ class ActivityClient:
             version="2025-09-18",
             token="YOUR_TOKEN",
         )
-        client.activity.get(
+        client.harbors.activity.get(
             event_id="248df4b7-aa70-47b8-a036-33ac447e668d",
         )
         """
@@ -419,7 +419,7 @@ class AsyncActivityClient:
 
 
         async def main() -> None:
-            await client.activity.list(
+            await client.harbors.activity.list(
                 start_time=datetime.datetime.fromisoformat(
                     "2024-01-15 09:30:00+00:00",
                 ),
@@ -528,7 +528,7 @@ class AsyncActivityClient:
 
 
         async def main() -> None:
-            await client.activity.get_session(
+            await client.harbors.activity.get_session(
                 session_id="248df4b7-aa70-47b8-a036-33ac447e668d",
                 limit=1,
                 page_token="page_token",
@@ -587,7 +587,7 @@ class AsyncActivityClient:
 
 
         async def main() -> None:
-            await client.activity.get(
+            await client.harbors.activity.get(
                 event_id="248df4b7-aa70-47b8-a036-33ac447e668d",
             )
 

@@ -25,6 +25,11 @@ class SchemaConfiguration(UniversalBaseModel):
     Whether the schema is enabled for syncing
     """
 
+    excluded_fields: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    IDs of fields that are never synced, even when automatically_add_new_fields would add them. Each must be an existing field that is not part of the primary key, the tracking field, or the partition key. Omit to keep the current list; send an empty list to clear it.
+    """
+
     fields: typing.Optional[typing.List[SchemaConfigurationFieldsItem]] = pydantic.Field(default=None)
     """
     Field IDs or field configurations for this schema; an empty list enables every field

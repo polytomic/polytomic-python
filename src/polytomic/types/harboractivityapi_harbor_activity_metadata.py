@@ -61,7 +61,7 @@ class HarboractivityapiHarborActivityMetadata(UniversalBaseModel):
 
     connection_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Connection name when the query was submitted
+    Connection name when the query was submitted, or of the source a fetched source document describes
     """
 
     connection_name_truncated: typing.Optional[bool] = pydantic.Field(default=None)
@@ -71,7 +71,7 @@ class HarboractivityapiHarborActivityMetadata(UniversalBaseModel):
 
     connection_type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Connection type of the queried connection
+    Connection type of the queried connection, or of the source a fetched source document describes
     """
 
     context_version: typing.Optional[int] = pydantic.Field(default=None)

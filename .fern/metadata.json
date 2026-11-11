@@ -1,14 +1,14 @@
 {
-  "cliVersion": "5.114.1",
+  "cliVersion": "5.193.2",
   "generatorName": "fernapi/fern-python-sdk",
   "generatorVersion": "5.41.11",
   "generatorConfig": {
     "client_class_name": "Polytomic"
   },
-  "originGitCommit": "79b2412e03ac8e33cd68807e8cb2ebe25abfb1cc",
+  "originGitCommit": "c990b4d9e80e00a1f1c0cd09b8d19e107b3c77b9",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "25.9.12",
+  "requestedVersion": "25.10.0",
   "ciProvider": "github",
-  "sdkVersion": "25.9.12"
+  "sdkVersion": "25.10.0"
 }

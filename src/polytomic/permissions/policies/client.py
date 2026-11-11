@@ -99,7 +99,7 @@ class PoliciesClient:
 
         Examples
         --------
-        from polytomic import Polytomic
+        from polytomic import PolicyAction, Polytomic
 
         client = Polytomic(
             version="2025-09-18",
@@ -107,6 +107,12 @@ class PoliciesClient:
         )
         client.permissions.policies.create(
             name="Custom",
+            policy_actions=[
+                PolicyAction(
+                    action="edit",
+                    role_ids=["248df4b7-aa70-47b8-a036-33ac447e668d"],
+                )
+            ],
         )
         """
         _response = self._raw_client.create(
@@ -196,7 +202,7 @@ class PoliciesClient:
 
         Examples
         --------
-        from polytomic import Polytomic
+        from polytomic import PolicyAction, Polytomic
 
         client = Polytomic(
             version="2025-09-18",
@@ -205,6 +211,12 @@ class PoliciesClient:
         client.permissions.policies.update(
             id="248df4b7-aa70-47b8-a036-33ac447e668d",
             name="Custom",
+            policy_actions=[
+                PolicyAction(
+                    action="edit",
+                    role_ids=["248df4b7-aa70-47b8-a036-33ac447e668d"],
+                )
+            ],
         )
         """
         _response = self._raw_client.update(
@@ -356,7 +368,7 @@ class AsyncPoliciesClient:
         --------
         import asyncio
 
-        from polytomic import AsyncPolytomic
+        from polytomic import AsyncPolytomic, PolicyAction
 
         client = AsyncPolytomic(
             version="2025-09-18",
@@ -367,6 +379,12 @@ class AsyncPoliciesClient:
         async def main() -> None:
             await client.permissions.policies.create(
                 name="Custom",
+                policy_actions=[
+                    PolicyAction(
+                        action="edit",
+                        role_ids=["248df4b7-aa70-47b8-a036-33ac447e668d"],
+                    )
+                ],
             )
 
 
@@ -469,7 +487,7 @@ class AsyncPoliciesClient:
         --------
         import asyncio
 
-        from polytomic import AsyncPolytomic
+        from polytomic import AsyncPolytomic, PolicyAction
 
         client = AsyncPolytomic(
             version="2025-09-18",
@@ -481,6 +499,12 @@ class AsyncPoliciesClient:
             await client.permissions.policies.update(
                 id="248df4b7-aa70-47b8-a036-33ac447e668d",
                 name="Custom",
+                policy_actions=[
+                    PolicyAction(
+                        action="edit",
+                        role_ids=["248df4b7-aa70-47b8-a036-33ac447e668d"],
+                    )
+                ],
             )
 
 

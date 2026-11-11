@@ -70,6 +70,7 @@ if typing.TYPE_CHECKING:
         CloseHarborSessionEnvelopeData,
         CompletionValue,
         ConfigurationValue,
+        ConnectAccessLevel,
         ConnectCardResponse,
         ConnectCardResponseEnvelope,
         ConnectSessionResponse,
@@ -137,6 +138,8 @@ if typing.TYPE_CHECKING:
         EventingBulkSyncFailedEvent,
         EventingBulkSyncRunningEvent,
         EventingBulkSyncSchedule,
+        EventingIngestionRecoveredEvent,
+        EventingIngestionStalledEvent,
         EventingSyncCanceledEvent,
         EventingSyncCompletedEvent,
         EventingSyncCompletedWithErrorsEvent,
@@ -447,7 +450,6 @@ if typing.TYPE_CHECKING:
         UnprocessableEntityError,
     )
     from . import (
-        activity,
         bulk_sync,
         connections,
         entities,
@@ -469,7 +471,6 @@ if typing.TYPE_CHECKING:
         webhooks,
     )
     from ._default_clients import DefaultAioHttpClient, DefaultAsyncHttpxClient
-    from .activity import ActivityGetSessionRequestOrder, ActivityListRequestOrder
     from .bulk_sync import CreateBulkSyncRequestSchemasItem, UpdateBulkSyncRequestSchemasItem
     from .client import AsyncPolytomic, Polytomic
     from .environment import PolytomicEnvironment
@@ -478,8 +479,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ActionLookup": ".types",
     "ActivateSyncEnvelope": ".types",
     "ActivateSyncOutput": ".types",
-    "ActivityGetSessionRequestOrder": ".activity",
-    "ActivityListRequestOrder": ".activity",
     "ApiError": ".types",
     "ApiKeyResponse": ".types",
     "ApiKeyResponseEnvelope": ".types",
@@ -544,6 +543,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CompletionValue": ".types",
     "ConfigurationValue": ".types",
     "ConflictError": ".errors",
+    "ConnectAccessLevel": ".types",
     "ConnectCardResponse": ".types",
     "ConnectCardResponseEnvelope": ".types",
     "ConnectSessionResponse": ".types",
@@ -614,6 +614,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventingBulkSyncFailedEvent": ".types",
     "EventingBulkSyncRunningEvent": ".types",
     "EventingBulkSyncSchedule": ".types",
+    "EventingIngestionRecoveredEvent": ".types",
+    "EventingIngestionStalledEvent": ".types",
     "EventingSyncCanceledEvent": ".types",
     "EventingSyncCompletedEvent": ".types",
     "EventingSyncCompletedWithErrorsEvent": ".types",
@@ -921,7 +923,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WebhookListEnvelope": ".types",
     "WorkTaskStatus": ".types",
     "__version__": ".version",
-    "activity": ".activity",
     "bulk_sync": ".bulk_sync",
     "connections": ".connections",
     "entities": ".entities",
@@ -969,8 +970,6 @@ __all__ = [
     "ActionLookup",
     "ActivateSyncEnvelope",
     "ActivateSyncOutput",
-    "ActivityGetSessionRequestOrder",
-    "ActivityListRequestOrder",
     "ApiError",
     "ApiKeyResponse",
     "ApiKeyResponseEnvelope",
@@ -1035,6 +1034,7 @@ __all__ = [
     "CompletionValue",
     "ConfigurationValue",
     "ConflictError",
+    "ConnectAccessLevel",
     "ConnectCardResponse",
     "ConnectCardResponseEnvelope",
     "ConnectSessionResponse",
@@ -1105,6 +1105,8 @@ __all__ = [
     "EventingBulkSyncFailedEvent",
     "EventingBulkSyncRunningEvent",
     "EventingBulkSyncSchedule",
+    "EventingIngestionRecoveredEvent",
+    "EventingIngestionStalledEvent",
     "EventingSyncCanceledEvent",
     "EventingSyncCompletedEvent",
     "EventingSyncCompletedWithErrorsEvent",
@@ -1412,7 +1414,6 @@ __all__ = [
     "WebhookListEnvelope",
     "WorkTaskStatus",
     "__version__",
-    "activity",
     "bulk_sync",
     "connections",
     "entities",

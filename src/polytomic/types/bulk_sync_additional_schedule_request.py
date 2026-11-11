@@ -55,10 +55,7 @@ class BulkSyncAdditionalScheduleRequest(UniversalBaseModel):
     Optional list of schema IDs this schedule applies to. If empty, the schedule applies to all schemas.
     """
 
-    selective_mode: typing.Optional[BulkSelectiveMode] = pydantic.Field(default=None)
-    """
-    Whether this schedule runs a full fetch, only incremental fields, or only non-incremental fields
-    """
+    selective_mode: typing.Optional[BulkSelectiveMode] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -8,6 +8,10 @@ from .util_execution_status import UtilExecutionStatus
 
 
 class EventingSyncCanceledEvent(UniversalBaseModel):
+    """
+    Fires when a Model Sync execution is canceled. The execution also fires `sync.completed` with a `status` of `canceled`.
+    """
+
     execution_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Execution ID
@@ -25,12 +29,12 @@ class EventingSyncCanceledEvent(UniversalBaseModel):
 
     sync_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Model sync ID
+    Model Sync ID
     """
 
     sync_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Name of the model sync
+    Name of the Model Sync
     """
 
     target_connection_id: typing.Optional[str] = pydantic.Field(default=None)

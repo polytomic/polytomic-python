@@ -37,7 +37,7 @@ class WebhooksClient:
         >
         > An organization can register a single webhook, which receives every event
         > produced in that organization. See the
-        > [Events documentation](../../guides/events) for the
+        > [Events documentation](../../guides/events/overview) for the
         > list of event types and payload shapes.
 
         Parameters
@@ -79,7 +79,7 @@ class WebhooksClient:
         >
         > An organization can register a single webhook, which receives every event
         > produced in that organization. See the
-        > [Events documentation](../../guides/events) for the
+        > [Events documentation](../../guides/events/overview) for the
         > list of event types and payload shapes.
 
         Parameters
@@ -131,7 +131,7 @@ class WebhooksClient:
         >
         > An organization can register a single webhook, which receives every event
         > produced in that organization. See the
-        > [Events documentation](../../../guides/events) for the
+        > [Events documentation](../../../guides/events/overview) for the
         > list of event types and payload shapes.
 
         Parameters
@@ -179,7 +179,7 @@ class WebhooksClient:
         >
         > An organization can register a single webhook, which receives every event
         > produced in that organization. See the
-        > [Events documentation](../../../guides/events) for the
+        > [Events documentation](../../../guides/events/overview) for the
         > list of event types and payload shapes.
 
         Parameters
@@ -242,7 +242,7 @@ class WebhooksClient:
         >
         > An organization can register a single webhook, which receives every event
         > produced in that organization. See the
-        > [Events documentation](../../../guides/events) for the
+        > [Events documentation](../../../guides/events/overview) for the
         > list of event types and payload shapes.
 
         Deletion is permanent. To stop delivery without losing the webhook
@@ -374,7 +374,7 @@ class WebhooksClient:
         >
         > An organization can register a single webhook, which receives every event
         > produced in that organization. See the
-        > [Events documentation](../../../../guides/events) for the
+        > [Events documentation](../../../../guides/events/overview) for the
         > list of event types and payload shapes.
 
         Events are not queued while the webhook is disabled — any activity that occurs
@@ -426,7 +426,7 @@ class WebhooksClient:
         >
         > An organization can register a single webhook, which receives every event
         > produced in that organization. See the
-        > [Events documentation](../../../../guides/events) for the
+        > [Events documentation](../../../../guides/events/overview) for the
         > list of event types and payload shapes.
 
         Delivery resumes from the next event generated after this call. Events that
@@ -486,7 +486,7 @@ class AsyncWebhooksClient:
         >
         > An organization can register a single webhook, which receives every event
         > produced in that organization. See the
-        > [Events documentation](../../guides/events) for the
+        > [Events documentation](../../guides/events/overview) for the
         > list of event types and payload shapes.
 
         Parameters
@@ -536,7 +536,7 @@ class AsyncWebhooksClient:
         >
         > An organization can register a single webhook, which receives every event
         > produced in that organization. See the
-        > [Events documentation](../../guides/events) for the
+        > [Events documentation](../../guides/events/overview) for the
         > list of event types and payload shapes.
 
         Parameters
@@ -596,7 +596,7 @@ class AsyncWebhooksClient:
         >
         > An organization can register a single webhook, which receives every event
         > produced in that organization. See the
-        > [Events documentation](../../../guides/events) for the
+        > [Events documentation](../../../guides/events/overview) for the
         > list of event types and payload shapes.
 
         Parameters
@@ -652,7 +652,7 @@ class AsyncWebhooksClient:
         >
         > An organization can register a single webhook, which receives every event
         > produced in that organization. See the
-        > [Events documentation](../../../guides/events) for the
+        > [Events documentation](../../../guides/events/overview) for the
         > list of event types and payload shapes.
 
         Parameters
@@ -723,7 +723,7 @@ class AsyncWebhooksClient:
         >
         > An organization can register a single webhook, which receives every event
         > produced in that organization. See the
-        > [Events documentation](../../../guides/events) for the
+        > [Events documentation](../../../guides/events/overview) for the
         > list of event types and payload shapes.
 
         Deletion is permanent. To stop delivery without losing the webhook
@@ -870,7 +870,7 @@ class AsyncWebhooksClient:
         >
         > An organization can register a single webhook, which receives every event
         > produced in that organization. See the
-        > [Events documentation](../../../../guides/events) for the
+        > [Events documentation](../../../../guides/events/overview) for the
         > list of event types and payload shapes.
 
         Events are not queued while the webhook is disabled — any activity that occurs
@@ -930,7 +930,7 @@ class AsyncWebhooksClient:
         >
         > An organization can register a single webhook, which receives every event
         > produced in that organization. See the
-        > [Events documentation](../../../../guides/events) for the
+        > [Events documentation](../../../../guides/events/overview) for the
         > list of event types and payload shapes.
 
         Delivery resumes from the next event generated after this call. Events that

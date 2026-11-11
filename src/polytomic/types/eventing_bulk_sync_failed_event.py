@@ -8,6 +8,10 @@ from .eventing_bulk_sync_schedule import EventingBulkSyncSchedule
 
 
 class EventingBulkSyncFailedEvent(UniversalBaseModel):
+    """
+    Fires when a Bulk Sync execution fails because every object failed, an error stopped the whole execution, or ingestion fell behind the failure threshold set on the Bulk Sync. An execution ends with one of `bulk_sync.completed`, `bulk_sync.completed_with_errors`, `bulk_sync.failed`, or `bulk_sync.canceled`.
+    """
+
     destination_connection_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Destination connection ID
@@ -40,12 +44,12 @@ class EventingBulkSyncFailedEvent(UniversalBaseModel):
 
     sync_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Bulk sync ID
+    Bulk Sync ID
     """
 
     sync_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Name of the bulk sync
+    Name of the Bulk Sync
     """
 
     trigger_source: typing.Optional[str] = pydantic.Field(default=None)

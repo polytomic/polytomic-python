@@ -7,6 +7,10 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class EventingSyncRunningEvent(UniversalBaseModel):
+    """
+    Fires when a Model Sync execution starts running.
+    """
+
     execution_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Execution ID
@@ -19,12 +23,12 @@ class EventingSyncRunningEvent(UniversalBaseModel):
 
     sync_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Model sync ID
+    Model Sync ID
     """
 
     sync_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Name of the model sync
+    Name of the Model Sync
     """
 
     target_connection_id: typing.Optional[str] = pydantic.Field(default=None)

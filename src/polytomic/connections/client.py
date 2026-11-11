@@ -6,6 +6,7 @@ import typing
 
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
+from ..types.connect_access_level import ConnectAccessLevel
 from ..types.connect_card_response_envelope import ConnectCardResponseEnvelope
 from ..types.connect_session_response_envelope import ConnectSessionResponseEnvelope
 from ..types.connection_list_response_envelope import ConnectionListResponseEnvelope
@@ -46,12 +47,9 @@ class ConnectionsClient:
         """
         Lists all connection types supported by this deployment.
 
-        Each entry includes per-type metadata:
-
-        - The available operations the connection type supports.
-        - Its category.
-        - Whether the connection type is enabled for the caller's organization.
-        - Which modes (source, destination, enrichment) it can act as.
+        Each entry includes the Connection type's ID, name, capabilities, and
+        configuration schema. Capabilities indicate whether it supports use as a
+        source, destination, enrichment source, scheduler, or sync event log target.
 
         Parameters
         ----------
@@ -174,6 +172,7 @@ class ConnectionsClient:
         client.connections.get_type_parameter_values(
             type="type",
             field="field",
+            parameters={"byo_app_token": "secret", "name": "Example"},
         )
         """
         _response = self._raw_client.get_type_parameter_values(
@@ -342,6 +341,7 @@ class ConnectionsClient:
         self,
         *,
         name: str,
+        access: typing.Optional[typing.Sequence[ConnectAccessLevel]] = OMIT,
         connection: typing.Optional[str] = OMIT,
         dark: typing.Optional[bool] = OMIT,
         organization_id: typing.Optional[str] = OMIT,
@@ -371,6 +371,9 @@ class ConnectionsClient:
         name : str
             Name of the new connection. Must be unique per organization.
 
+        access : typing.Optional[typing.Sequence[ConnectAccessLevel]]
+            Access levels the new connection requests: ["read"] for read-only access, or ["read", "write"] for full access, the default. Only some connection types support read-only access.
+
         connection : typing.Optional[str]
             The id of an existing connection to update
 
@@ -393,7 +396,7 @@ class ConnectionsClient:
             Whether to display the target organization name instead of the partner name in the Connect modal. Defaults to false; organizations without a partner always display their organization name.
 
         whitelist : typing.Optional[typing.Sequence[str]]
-            List of connection types which are allowed to be created. Ignored if type is set.
+            List of connection types which are allowed to be created. Ignored if type is set. The embedded form shows one connection type, so send exactly one entry.
 
         idempotency_key : typing.Optional[str]
 
@@ -419,6 +422,7 @@ class ConnectionsClient:
         """
         _response = self._raw_client.connect(
             name=name,
+            access=access,
             connection=connection,
             dark=dark,
             organization_id=organization_id,
@@ -889,12 +893,9 @@ class AsyncConnectionsClient:
         """
         Lists all connection types supported by this deployment.
 
-        Each entry includes per-type metadata:
-
-        - The available operations the connection type supports.
-        - Its category.
-        - Whether the connection type is enabled for the caller's organization.
-        - Which modes (source, destination, enrichment) it can act as.
+        Each entry includes the Connection type's ID, name, capabilities, and
+        configuration schema. Capabilities indicate whether it supports use as a
+        source, destination, enrichment source, scheduler, or sync event log target.
 
         Parameters
         ----------
@@ -1038,6 +1039,7 @@ class AsyncConnectionsClient:
             await client.connections.get_type_parameter_values(
                 type="type",
                 field="field",
+                parameters={"byo_app_token": "secret", "name": "Example"},
             )
 
 
@@ -1225,6 +1227,7 @@ class AsyncConnectionsClient:
         self,
         *,
         name: str,
+        access: typing.Optional[typing.Sequence[ConnectAccessLevel]] = OMIT,
         connection: typing.Optional[str] = OMIT,
         dark: typing.Optional[bool] = OMIT,
         organization_id: typing.Optional[str] = OMIT,
@@ -1254,6 +1257,9 @@ class AsyncConnectionsClient:
         name : str
             Name of the new connection. Must be unique per organization.
 
+        access : typing.Optional[typing.Sequence[ConnectAccessLevel]]
+            Access levels the new connection requests: ["read"] for read-only access, or ["read", "write"] for full access, the default. Only some connection types support read-only access.
+
         connection : typing.Optional[str]
             The id of an existing connection to update
 
@@ -1276,7 +1282,7 @@ class AsyncConnectionsClient:
             Whether to display the target organization name instead of the partner name in the Connect modal. Defaults to false; organizations without a partner always display their organization name.
 
         whitelist : typing.Optional[typing.Sequence[str]]
-            List of connection types which are allowed to be created. Ignored if type is set.
+            List of connection types which are allowed to be created. Ignored if type is set. The embedded form shows one connection type, so send exactly one entry.
 
         idempotency_key : typing.Optional[str]
 
@@ -1310,6 +1316,7 @@ class AsyncConnectionsClient:
         """
         _response = await self._raw_client.connect(
             name=name,
+            access=access,
             connection=connection,
             dark=dark,
             organization_id=organization_id,

@@ -71,6 +71,7 @@ if typing.TYPE_CHECKING:
     from .close_harbor_session_envelope_data import CloseHarborSessionEnvelopeData
     from .completion_value import CompletionValue
     from .configuration_value import ConfigurationValue
+    from .connect_access_level import ConnectAccessLevel
     from .connect_card_response import ConnectCardResponse
     from .connect_card_response_envelope import ConnectCardResponseEnvelope
     from .connect_session_response import ConnectSessionResponse
@@ -138,6 +139,8 @@ if typing.TYPE_CHECKING:
     from .eventing_bulk_sync_failed_event import EventingBulkSyncFailedEvent
     from .eventing_bulk_sync_running_event import EventingBulkSyncRunningEvent
     from .eventing_bulk_sync_schedule import EventingBulkSyncSchedule
+    from .eventing_ingestion_recovered_event import EventingIngestionRecoveredEvent
+    from .eventing_ingestion_stalled_event import EventingIngestionStalledEvent
     from .eventing_sync_canceled_event import EventingSyncCanceledEvent
     from .eventing_sync_completed_event import EventingSyncCompletedEvent
     from .eventing_sync_completed_with_errors_event import EventingSyncCompletedWithErrorsEvent
@@ -497,6 +500,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CloseHarborSessionEnvelopeData": ".close_harbor_session_envelope_data",
     "CompletionValue": ".completion_value",
     "ConfigurationValue": ".configuration_value",
+    "ConnectAccessLevel": ".connect_access_level",
     "ConnectCardResponse": ".connect_card_response",
     "ConnectCardResponseEnvelope": ".connect_card_response_envelope",
     "ConnectSessionResponse": ".connect_session_response",
@@ -564,6 +568,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "EventingBulkSyncFailedEvent": ".eventing_bulk_sync_failed_event",
     "EventingBulkSyncRunningEvent": ".eventing_bulk_sync_running_event",
     "EventingBulkSyncSchedule": ".eventing_bulk_sync_schedule",
+    "EventingIngestionRecoveredEvent": ".eventing_ingestion_recovered_event",
+    "EventingIngestionStalledEvent": ".eventing_ingestion_stalled_event",
     "EventingSyncCanceledEvent": ".eventing_sync_canceled_event",
     "EventingSyncCompletedEvent": ".eventing_sync_completed_event",
     "EventingSyncCompletedWithErrorsEvent": ".eventing_sync_completed_with_errors_event",
@@ -945,6 +951,7 @@ __all__ = [
     "CloseHarborSessionEnvelopeData",
     "CompletionValue",
     "ConfigurationValue",
+    "ConnectAccessLevel",
     "ConnectCardResponse",
     "ConnectCardResponseEnvelope",
     "ConnectSessionResponse",
@@ -1012,6 +1019,8 @@ __all__ = [
     "EventingBulkSyncFailedEvent",
     "EventingBulkSyncRunningEvent",
     "EventingBulkSyncSchedule",
+    "EventingIngestionRecoveredEvent",
+    "EventingIngestionStalledEvent",
     "EventingSyncCanceledEvent",
     "EventingSyncCompletedEvent",
     "EventingSyncCompletedWithErrorsEvent",

@@ -7,6 +7,10 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class EventingBulkSyncRunningEvent(UniversalBaseModel):
+    """
+    Fires when a Bulk Sync execution starts running.
+    """
+
     destination_connection_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Destination connection ID
@@ -29,12 +33,12 @@ class EventingBulkSyncRunningEvent(UniversalBaseModel):
 
     sync_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Bulk sync ID
+    Bulk Sync ID
     """
 
     sync_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Name of the bulk sync
+    Name of the Bulk Sync
     """
 
     if IS_PYDANTIC_V2:

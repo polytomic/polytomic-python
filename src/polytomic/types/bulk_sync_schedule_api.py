@@ -53,16 +53,8 @@ class BulkSyncScheduleApi(UniversalBaseModel):
     """
 
     selective_mode: typing_extensions.Annotated[
-        typing.Optional[BulkSelectiveMode],
-        FieldMetadata(alias="selectiveMode"),
-        pydantic.Field(
-            alias="selectiveMode",
-            description="Whether this schedule runs a full fetch, only incremental fields, or only non-incremental fields",
-        ),
+        typing.Optional[BulkSelectiveMode], FieldMetadata(alias="selectiveMode"), pydantic.Field(alias="selectiveMode")
     ] = None
-    """
-    Whether this schedule runs a full fetch, only incremental fields, or only non-incremental fields
-    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

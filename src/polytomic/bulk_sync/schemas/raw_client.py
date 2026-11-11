@@ -326,6 +326,7 @@ class RawSchemasClient:
         data_cutoff_timestamp: typing.Optional[dt.datetime] = OMIT,
         disable_data_cutoff: typing.Optional[bool] = OMIT,
         enabled: typing.Optional[bool] = OMIT,
+        excluded_fields: typing.Optional[typing.Sequence[str]] = OMIT,
         fields: typing.Optional[typing.Sequence[UpdateBulkField]] = OMIT,
         filters: typing.Optional[typing.Sequence[BulkFilter]] = OMIT,
         history_enabled: typing.Optional[bool] = OMIT,
@@ -371,6 +372,9 @@ class RawSchemasClient:
         enabled : typing.Optional[bool]
             Whether this schema is included in sync runs
 
+        excluded_fields : typing.Optional[typing.Sequence[str]]
+            IDs of fields that are never synced, even when automatically_add_new_fields would add them. Each must be an existing field that is not part of the primary key, the tracking field, or the partition key. Omit to keep the current list; send an empty list to clear it.
+
         fields : typing.Optional[typing.Sequence[UpdateBulkField]]
             Field-level configuration. Supplying an empty list enables every field discovered on the source.
 
@@ -406,6 +410,7 @@ class RawSchemasClient:
                 "data_cutoff_timestamp": data_cutoff_timestamp,
                 "disable_data_cutoff": disable_data_cutoff,
                 "enabled": enabled,
+                "excluded_fields": excluded_fields,
                 "fields": convert_and_respect_annotation_metadata(
                     object_=fields, annotation=typing.Sequence[UpdateBulkField], direction="write"
                 ),
@@ -898,6 +903,7 @@ class AsyncRawSchemasClient:
         data_cutoff_timestamp: typing.Optional[dt.datetime] = OMIT,
         disable_data_cutoff: typing.Optional[bool] = OMIT,
         enabled: typing.Optional[bool] = OMIT,
+        excluded_fields: typing.Optional[typing.Sequence[str]] = OMIT,
         fields: typing.Optional[typing.Sequence[UpdateBulkField]] = OMIT,
         filters: typing.Optional[typing.Sequence[BulkFilter]] = OMIT,
         history_enabled: typing.Optional[bool] = OMIT,
@@ -943,6 +949,9 @@ class AsyncRawSchemasClient:
         enabled : typing.Optional[bool]
             Whether this schema is included in sync runs
 
+        excluded_fields : typing.Optional[typing.Sequence[str]]
+            IDs of fields that are never synced, even when automatically_add_new_fields would add them. Each must be an existing field that is not part of the primary key, the tracking field, or the partition key. Omit to keep the current list; send an empty list to clear it.
+
         fields : typing.Optional[typing.Sequence[UpdateBulkField]]
             Field-level configuration. Supplying an empty list enables every field discovered on the source.
 
@@ -978,6 +987,7 @@ class AsyncRawSchemasClient:
                 "data_cutoff_timestamp": data_cutoff_timestamp,
                 "disable_data_cutoff": disable_data_cutoff,
                 "enabled": enabled,
+                "excluded_fields": excluded_fields,
                 "fields": convert_and_respect_annotation_metadata(
                     object_=fields, annotation=typing.Sequence[UpdateBulkField], direction="write"
                 ),

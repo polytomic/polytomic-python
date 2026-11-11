@@ -153,6 +153,10 @@ class ActionsClient:
         be active and bound to the credential and Harbor. Discovery is recorded as
         `action.listed`; no response is returned if that event cannot be recorded.
 
+        Organization administrators manage these grants through
+        [Harbor action configuration](../../../../api-reference/harbors/action-configuration/get).
+        Runtime discovery does not enable additional operations or fields.
+
         Parameters
         ----------
         harbor_id : str
@@ -811,6 +815,10 @@ class AsyncActionsClient:
         requests, `X-Polytomic-Harbor-Session` is optional. If supplied, the session must
         be active and bound to the credential and Harbor. Discovery is recorded as
         `action.listed`; no response is returned if that event cannot be recorded.
+
+        Organization administrators manage these grants through
+        [Harbor action configuration](../../../../api-reference/harbors/action-configuration/get).
+        Runtime discovery does not enable additional operations or fields.
 
         Parameters
         ----------

@@ -7,6 +7,8 @@ from .eventing_bulk_sync_completed_event import EventingBulkSyncCompletedEvent
 from .eventing_bulk_sync_completed_with_error_event import EventingBulkSyncCompletedWithErrorEvent
 from .eventing_bulk_sync_failed_event import EventingBulkSyncFailedEvent
 from .eventing_bulk_sync_running_event import EventingBulkSyncRunningEvent
+from .eventing_ingestion_recovered_event import EventingIngestionRecoveredEvent
+from .eventing_ingestion_stalled_event import EventingIngestionStalledEvent
 from .eventing_sync_canceled_event import EventingSyncCanceledEvent
 from .eventing_sync_completed_event import EventingSyncCompletedEvent
 from .eventing_sync_completed_with_errors_event import EventingSyncCompletedWithErrorsEvent
@@ -24,4 +26,6 @@ EventPayload = typing.Union[
     EventingBulkSyncCanceledEvent,
     EventingBulkSyncCompletedWithErrorEvent,
     EventingBulkSyncFailedEvent,
+    EventingIngestionStalledEvent,
+    EventingIngestionRecoveredEvent,
 ]

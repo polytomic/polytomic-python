@@ -33,6 +33,11 @@ class ConnectionType(UniversalBaseModel):
     logo_url: typing.Optional[str] = None
     name: typing.Optional[str] = None
     oauth_prompt: typing.Optional[BackendOAuthPrompt] = None
+    supports_read_only_access: bool = pydantic.Field()
+    """
+    Whether this deployment supports creating this connection type through Connect with access set to ["read"].
+    """
+
     use_oauth: typing.Optional[bool] = None
 
     if IS_PYDANTIC_V2:

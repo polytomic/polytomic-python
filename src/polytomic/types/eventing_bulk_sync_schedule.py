@@ -14,7 +14,7 @@ class EventingBulkSyncSchedule(UniversalBaseModel):
 
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Bulk sync schedule ID
+    Bulk Sync schedule ID
     """
 
     if IS_PYDANTIC_V2:

@@ -14,6 +14,11 @@ class BulkSyncDest(UniversalBaseModel):
     Destination configuration options this connection accepts, keyed by option name
     """
 
+    initial_configuration: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
+    """
+    Suggested values for a new destination configuration, when source_connection_id is provided and the destination generates them. Preserve explicit choices and existing configurations.
+    """
+
     modes: typing.Optional[typing.List[SupportedBulkMode]] = pydantic.Field(default=None)
     """
     Bulk sync modes this destination supports

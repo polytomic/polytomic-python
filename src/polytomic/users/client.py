@@ -251,9 +251,12 @@ class UsersClient:
         """
         Lists all users in the specified organization.
 
-        > 🚧 Requires partner key
-        >
-        > User endpoints are only accessible using [partner keys](../../../../guides/obtaining-api-keys#partner-keys).
+        These endpoints accept a [partner key](../../../../guides/obtaining-api-keys#partner-keys)
+        or an Organization-scoped key derived from a partner key. An Organization-scoped
+        key can access users only in its own Organization.
+
+        To manage users with a user API key, use the current-Organization endpoints
+        under `/api/organization/users`.
 
         Returns user records including each user's ID, email, and assigned roles.
 
@@ -298,9 +301,12 @@ class UsersClient:
         """
         Creates a new user in the specified organization and assigns the requested permissions roles.
 
-        > 🚧 Requires partner key
-        >
-        > User endpoints are only accessible using [partner keys](../../../../guides/obtaining-api-keys#partner-keys).
+        These endpoints accept a [partner key](../../../../guides/obtaining-api-keys#partner-keys)
+        or an Organization-scoped key derived from a partner key. An Organization-scoped
+        key can access users only in its own Organization.
+
+        To manage users with a user API key, use the current-Organization endpoints
+        under `/api/organization/users`.
 
         The new user receives an invitation email prompting them to set up their
         account. Role assignments take effect as soon as the invitation is accepted.
@@ -356,9 +362,12 @@ class UsersClient:
         """
         Returns a single user in the specified organization.
 
-        > 🚧 Requires partner key
-        >
-        > User endpoints are only accessible using [partner keys](../../../../../guides/obtaining-api-keys#partner-keys).
+        These endpoints accept a [partner key](../../../../../guides/obtaining-api-keys#partner-keys)
+        or an Organization-scoped key derived from a partner key. An Organization-scoped
+        key can access users only in its own Organization.
+
+        To manage users with a user API key, use the current-Organization endpoints
+        under `/api/organization/users`.
 
         Parameters
         ----------
@@ -406,9 +415,12 @@ class UsersClient:
         """
         Updates a user's assigned permissions roles.
 
-        > 🚧 Requires partner key
-        >
-        > User endpoints are only accessible using [partner keys](../../../../../guides/obtaining-api-keys#partner-keys).
+        These endpoints accept a [partner key](../../../../../guides/obtaining-api-keys#partner-keys)
+        or an Organization-scoped key derived from a partner key. An Organization-scoped
+        key can access users only in its own Organization.
+
+        To manage users with a user API key, use the current-Organization endpoints
+        under `/api/organization/users`.
 
         Only the user's role assignments are modified. Profile information such as name
         and email address is not affected by this endpoint.
@@ -476,9 +488,12 @@ class UsersClient:
         """
         Deletes a user from the specified organization.
 
-        > 🚧 Requires partner key
-        >
-        > User endpoints are only accessible using [partner keys](../../../../../guides/obtaining-api-keys#partner-keys).
+        These endpoints accept a [partner key](../../../../../guides/obtaining-api-keys#partner-keys)
+        or an Organization-scoped key derived from a partner key. An Organization-scoped
+        key can access users only in its own Organization.
+
+        To manage users with a user API key, use the current-Organization endpoints
+        under `/api/organization/users`.
 
         > 🚧 This action is permanent. The user is immediately removed from the
         > organization and loses access to all resources within it. This cannot be
@@ -852,9 +867,12 @@ class AsyncUsersClient:
         """
         Lists all users in the specified organization.
 
-        > 🚧 Requires partner key
-        >
-        > User endpoints are only accessible using [partner keys](../../../../guides/obtaining-api-keys#partner-keys).
+        These endpoints accept a [partner key](../../../../guides/obtaining-api-keys#partner-keys)
+        or an Organization-scoped key derived from a partner key. An Organization-scoped
+        key can access users only in its own Organization.
+
+        To manage users with a user API key, use the current-Organization endpoints
+        under `/api/organization/users`.
 
         Returns user records including each user's ID, email, and assigned roles.
 
@@ -907,9 +925,12 @@ class AsyncUsersClient:
         """
         Creates a new user in the specified organization and assigns the requested permissions roles.
 
-        > 🚧 Requires partner key
-        >
-        > User endpoints are only accessible using [partner keys](../../../../guides/obtaining-api-keys#partner-keys).
+        These endpoints accept a [partner key](../../../../guides/obtaining-api-keys#partner-keys)
+        or an Organization-scoped key derived from a partner key. An Organization-scoped
+        key can access users only in its own Organization.
+
+        To manage users with a user API key, use the current-Organization endpoints
+        under `/api/organization/users`.
 
         The new user receives an invitation email prompting them to set up their
         account. Role assignments take effect as soon as the invitation is accepted.
@@ -975,9 +996,12 @@ class AsyncUsersClient:
         """
         Returns a single user in the specified organization.
 
-        > 🚧 Requires partner key
-        >
-        > User endpoints are only accessible using [partner keys](../../../../../guides/obtaining-api-keys#partner-keys).
+        These endpoints accept a [partner key](../../../../../guides/obtaining-api-keys#partner-keys)
+        or an Organization-scoped key derived from a partner key. An Organization-scoped
+        key can access users only in its own Organization.
+
+        To manage users with a user API key, use the current-Organization endpoints
+        under `/api/organization/users`.
 
         Parameters
         ----------
@@ -1033,9 +1057,12 @@ class AsyncUsersClient:
         """
         Updates a user's assigned permissions roles.
 
-        > 🚧 Requires partner key
-        >
-        > User endpoints are only accessible using [partner keys](../../../../../guides/obtaining-api-keys#partner-keys).
+        These endpoints accept a [partner key](../../../../../guides/obtaining-api-keys#partner-keys)
+        or an Organization-scoped key derived from a partner key. An Organization-scoped
+        key can access users only in its own Organization.
+
+        To manage users with a user API key, use the current-Organization endpoints
+        under `/api/organization/users`.
 
         Only the user's role assignments are modified. Profile information such as name
         and email address is not affected by this endpoint.
@@ -1111,9 +1138,12 @@ class AsyncUsersClient:
         """
         Deletes a user from the specified organization.
 
-        > 🚧 Requires partner key
-        >
-        > User endpoints are only accessible using [partner keys](../../../../../guides/obtaining-api-keys#partner-keys).
+        These endpoints accept a [partner key](../../../../../guides/obtaining-api-keys#partner-keys)
+        or an Organization-scoped key derived from a partner key. An Organization-scoped
+        key can access users only in its own Organization.
+
+        To manage users with a user API key, use the current-Organization endpoints
+        under `/api/organization/users`.
 
         > 🚧 This action is permanent. The user is immediately removed from the
         > organization and loses access to all resources within it. This cannot be

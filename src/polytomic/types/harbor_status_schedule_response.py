@@ -71,11 +71,7 @@ class HarborStatusScheduleResponse(UniversalBaseModel):
     Source schema IDs explicitly selected by this bulk schedule
     """
 
-    selective_mode: typing.Optional[BulkSelectiveMode] = pydantic.Field(default=None)
-    """
-    Bulk schedule field-selection mode, when the schedule applies selectively
-    """
-
+    selective_mode: typing.Optional[BulkSelectiveMode] = None
     sync_mode: typing.Optional[BulkScheduleSyncMode] = pydantic.Field(default=None)
     """
     Bulk refresh mode selected by this schedule

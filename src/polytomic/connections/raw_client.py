@@ -18,6 +18,7 @@ from ..errors.not_found_error import NotFoundError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..errors.unprocessable_entity_error import UnprocessableEntityError
 from ..types.api_error import ApiError as types_api_error_ApiError
+from ..types.connect_access_level import ConnectAccessLevel
 from ..types.connect_card_response_envelope import ConnectCardResponseEnvelope
 from ..types.connect_session_response_envelope import ConnectSessionResponseEnvelope
 from ..types.connection_list_response_envelope import ConnectionListResponseEnvelope
@@ -43,12 +44,9 @@ class RawConnectionsClient:
         """
         Lists all connection types supported by this deployment.
 
-        Each entry includes per-type metadata:
-
-        - The available operations the connection type supports.
-        - Its category.
-        - Whether the connection type is enabled for the caller's organization.
-        - Which modes (source, destination, enrichment) it can act as.
+        Each entry includes the Connection type's ID, name, capabilities, and
+        configuration schema. Capabilities indicate whether it supports use as a
+        source, destination, enrichment source, scheduler, or sync event log target.
 
         Parameters
         ----------
@@ -551,6 +549,7 @@ class RawConnectionsClient:
         self,
         *,
         name: str,
+        access: typing.Optional[typing.Sequence[ConnectAccessLevel]] = OMIT,
         connection: typing.Optional[str] = OMIT,
         dark: typing.Optional[bool] = OMIT,
         organization_id: typing.Optional[str] = OMIT,
@@ -580,6 +579,9 @@ class RawConnectionsClient:
         name : str
             Name of the new connection. Must be unique per organization.
 
+        access : typing.Optional[typing.Sequence[ConnectAccessLevel]]
+            Access levels the new connection requests: ["read"] for read-only access, or ["read", "write"] for full access, the default. Only some connection types support read-only access.
+
         connection : typing.Optional[str]
             The id of an existing connection to update
 
@@ -602,7 +604,7 @@ class RawConnectionsClient:
             Whether to display the target organization name instead of the partner name in the Connect modal. Defaults to false; organizations without a partner always display their organization name.
 
         whitelist : typing.Optional[typing.Sequence[str]]
-            List of connection types which are allowed to be created. Ignored if type is set.
+            List of connection types which are allowed to be created. Ignored if type is set. The embedded form shows one connection type, so send exactly one entry.
 
         idempotency_key : typing.Optional[str]
 
@@ -618,6 +620,7 @@ class RawConnectionsClient:
             "api/connections/connect/",
             method="POST",
             json={
+                "access": access,
                 "connection": connection,
                 "dark": dark,
                 "name": name,
@@ -1502,12 +1505,9 @@ class AsyncRawConnectionsClient:
         """
         Lists all connection types supported by this deployment.
 
-        Each entry includes per-type metadata:
-
-        - The available operations the connection type supports.
-        - Its category.
-        - Whether the connection type is enabled for the caller's organization.
-        - Which modes (source, destination, enrichment) it can act as.
+        Each entry includes the Connection type's ID, name, capabilities, and
+        configuration schema. Capabilities indicate whether it supports use as a
+        source, destination, enrichment source, scheduler, or sync event log target.
 
         Parameters
         ----------
@@ -2010,6 +2010,7 @@ class AsyncRawConnectionsClient:
         self,
         *,
         name: str,
+        access: typing.Optional[typing.Sequence[ConnectAccessLevel]] = OMIT,
         connection: typing.Optional[str] = OMIT,
         dark: typing.Optional[bool] = OMIT,
         organization_id: typing.Optional[str] = OMIT,
@@ -2039,6 +2040,9 @@ class AsyncRawConnectionsClient:
         name : str
             Name of the new connection. Must be unique per organization.
 
+        access : typing.Optional[typing.Sequence[ConnectAccessLevel]]
+            Access levels the new connection requests: ["read"] for read-only access, or ["read", "write"] for full access, the default. Only some connection types support read-only access.
+
         connection : typing.Optional[str]
             The id of an existing connection to update
 
@@ -2061,7 +2065,7 @@ class AsyncRawConnectionsClient:
             Whether to display the target organization name instead of the partner name in the Connect modal. Defaults to false; organizations without a partner always display their organization name.
 
         whitelist : typing.Optional[typing.Sequence[str]]
-            List of connection types which are allowed to be created. Ignored if type is set.
+            List of connection types which are allowed to be created. Ignored if type is set. The embedded form shows one connection type, so send exactly one entry.
 
         idempotency_key : typing.Optional[str]
 
@@ -2077,6 +2081,7 @@ class AsyncRawConnectionsClient:
             "api/connections/connect/",
             method="POST",
             json={
+                "access": access,
                 "connection": connection,
                 "dark": dark,
                 "name": name,

@@ -67,11 +67,7 @@ class BulkSyncAdditionalScheduleResponse(UniversalBaseModel):
     Schema IDs this schedule applies to. Empty means all schemas.
     """
 
-    selective_mode: typing.Optional[BulkSelectiveMode] = pydantic.Field(default=None)
-    """
-    Whether this schedule runs a full fetch, only incremental fields, or only non-incremental fields
-    """
-
+    selective_mode: typing.Optional[BulkSelectiveMode] = None
     updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
     Timestamp the schedule was last updated

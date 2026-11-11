@@ -7,6 +7,10 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class EventingBulkSyncCanceledEvent(UniversalBaseModel):
+    """
+    Fires when you cancel a whole Bulk Sync execution or when every object in it is canceled. An execution ends with one of `bulk_sync.completed`, `bulk_sync.completed_with_errors`, `bulk_sync.failed`, or `bulk_sync.canceled`.
+    """
+
     destination_connection_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Destination connection ID
@@ -29,12 +33,12 @@ class EventingBulkSyncCanceledEvent(UniversalBaseModel):
 
     sync_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Bulk sync ID
+    Bulk Sync ID
     """
 
     sync_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Name of the bulk sync
+    Name of the Bulk Sync
     """
 
     if IS_PYDANTIC_V2:

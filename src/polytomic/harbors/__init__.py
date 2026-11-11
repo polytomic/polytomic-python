@@ -6,8 +6,20 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
-    from . import actions
-_dynamic_imports: typing.Dict[str, str] = {"actions": ".actions"}
+    from . import action_configuration, actions, activity, connections, contexts, keys, saved_queries, users
+    from .activity import ActivityGetSessionRequestOrder, ActivityListRequestOrder
+_dynamic_imports: typing.Dict[str, str] = {
+    "ActivityGetSessionRequestOrder": ".activity",
+    "ActivityListRequestOrder": ".activity",
+    "action_configuration": ".action_configuration",
+    "actions": ".actions",
+    "activity": ".activity",
+    "connections": ".connections",
+    "contexts": ".contexts",
+    "keys": ".keys",
+    "saved_queries": ".saved_queries",
+    "users": ".users",
+}
 
 
 def __getattr__(attr_name: str) -> typing.Any:
@@ -31,4 +43,15 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["actions"]
+__all__ = [
+    "ActivityGetSessionRequestOrder",
+    "ActivityListRequestOrder",
+    "action_configuration",
+    "actions",
+    "activity",
+    "connections",
+    "contexts",
+    "keys",
+    "saved_queries",
+    "users",
+]

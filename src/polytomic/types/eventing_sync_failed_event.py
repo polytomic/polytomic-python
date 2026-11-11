@@ -7,6 +7,10 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class EventingSyncFailedEvent(UniversalBaseModel):
+    """
+    Fires when a Model Sync execution fails. The execution also fires `sync.completed` with a `status` of `failed`.
+    """
+
     error: typing.Optional[str] = pydantic.Field(default=None)
     """
     Error message for the failed execution
@@ -24,12 +28,12 @@ class EventingSyncFailedEvent(UniversalBaseModel):
 
     sync_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Model sync ID
+    Model Sync ID
     """
 
     sync_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Name of the model sync
+    Name of the Model Sync
     """
 
     target_connection_id: typing.Optional[str] = pydantic.Field(default=None)

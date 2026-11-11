@@ -130,6 +130,14 @@ class RawSchedulesClient:
         sync immediately, call
         [`POST /api/bulk/syncs/{id}/executions`](../../../../../api-reference/bulk-sync/start).
 
+        To sync the two selective groups of objects at different frequencies, add one
+        schedule with `selectiveMode` set to `incrementalFields` and another with
+        `nonincrementalFields`. Set the default schedule to `manual` to avoid an
+        additional automatic run covering all selected objects. Check
+        `capabilities.supports_selective_modes` on
+        [`GET /api/connections/{id}/bulksync/source`](../../../../../api-reference/bulk-sync/get-source)
+        first.
+
         Parameters
         ----------
         sync_id : str
@@ -632,6 +640,14 @@ class AsyncRawSchedulesClient:
         Creating a schedule only affects future automatic executions. To run the
         sync immediately, call
         [`POST /api/bulk/syncs/{id}/executions`](../../../../../api-reference/bulk-sync/start).
+
+        To sync the two selective groups of objects at different frequencies, add one
+        schedule with `selectiveMode` set to `incrementalFields` and another with
+        `nonincrementalFields`. Set the default schedule to `manual` to avoid an
+        additional automatic run covering all selected objects. Check
+        `capabilities.supports_selective_modes` on
+        [`GET /api/connections/{id}/bulksync/source`](../../../../../api-reference/bulk-sync/get-source)
+        first.
 
         Parameters
         ----------

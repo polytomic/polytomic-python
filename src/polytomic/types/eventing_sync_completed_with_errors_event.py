@@ -7,6 +7,10 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class EventingSyncCompletedWithErrorsEvent(UniversalBaseModel):
+    """
+    Fires when a Model Sync execution completes with at least one record error or warning. `number_of_errors` can be `0`. The execution also fires `sync.completed`.
+    """
+
     error: typing.Optional[str] = pydantic.Field(default=None)
     """
     Error message from the execution, if any
@@ -34,12 +38,12 @@ class EventingSyncCompletedWithErrorsEvent(UniversalBaseModel):
 
     sync_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Model sync ID
+    Model Sync ID
     """
 
     sync_name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Name of the model sync
+    Name of the Model Sync
     """
 
     target_connection_id: typing.Optional[str] = pydantic.Field(default=None)

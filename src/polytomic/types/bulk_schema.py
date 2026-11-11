@@ -30,6 +30,11 @@ class BulkSchema(UniversalBaseModel):
     Whether this schema is included in sync runs
     """
 
+    excluded_fields: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    IDs of fields that are never synced, even when automatically_add_new_fields would add them. Present in responses wherever fields are; when patching, omit it to keep the current list and send an empty list to clear it.
+    """
+
     fields: typing.Optional[typing.List[BulkField]] = pydantic.Field(default=None)
     """
     fields is not populated on the list endpoint and will be removed in a future version; retrieve individual schemas for fields.
