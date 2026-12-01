@@ -5,6 +5,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .enrichment import Enrichment
+from .model_model_field_override import ModelModelFieldOverride
 from .model_model_field_request import ModelModelFieldRequest
 from .model_relation import ModelRelation
 
@@ -28,6 +29,13 @@ class CreateModelRequest(UniversalBaseModel):
     enricher: typing.Optional[Enrichment] = pydantic.Field(default=None)
     """
     Enrichment to apply to the model
+    """
+
+    field_overrides: typing.Optional[typing.Dict[str, typing.Optional[ModelModelFieldOverride]]] = pydantic.Field(
+        default=None
+    )
+    """
+    Type updates keyed by exact source field name, for models that support type selection. Applies only to detected source fields and does not publish them. Omitted entries retain their current types; an empty or omitted map leaves all types unchanged.
     """
 
     fields: typing.Optional[typing.List[str]] = pydantic.Field(default=None)

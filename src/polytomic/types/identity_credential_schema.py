@@ -7,6 +7,7 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .identity_credential_api_key_profile_schema import IdentityCredentialApiKeyProfileSchema
 from .identity_credential_harbor_schema import IdentityCredentialHarborSchema
+from .identity_credential_support_access_schema import IdentityCredentialSupportAccessSchema
 
 
 class IdentityCredentialSchema(UniversalBaseModel):
@@ -43,6 +44,11 @@ class IdentityCredentialSchema(UniversalBaseModel):
     oauth_resource: typing.Optional[str] = pydantic.Field(default=None)
     """
     Protected resource URL this OAuth-issued credential is bound to
+    """
+
+    support_access: typing.Optional[IdentityCredentialSupportAccessSchema] = pydantic.Field(default=None)
+    """
+    Authoritative request and support principal for temporary support access
     """
 
     if IS_PYDANTIC_V2:

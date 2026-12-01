@@ -7,12 +7,18 @@ import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .bulk_field import BulkField
 from .bulk_filter import BulkFilter
+from .bulk_schema_delete_propagation import BulkSchemaDeletePropagation
 
 
 class BulkSchema(UniversalBaseModel):
     data_cutoff_timestamp: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
     Records older than this timestamp are excluded from sync runs.
+    """
+
+    delete_propagation: typing.Optional[BulkSchemaDeletePropagation] = pydantic.Field(default=None)
+    """
+    Per-schema delete propagation: inherit uses the destination setting, soft marks deleted rows, and hard removes them. Requires a destination that supports the selected mode. Always present in responses; when patching, omit it to keep the current value or send inherit to reset it.
     """
 
     destination_history_output_name: typing.Optional[str] = pydantic.Field(default=None)

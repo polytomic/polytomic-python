@@ -16,6 +16,11 @@ class SchemaField(UniversalBaseModel):
     Reference this field holds to records in other schemas
     """
 
+    blocks_incremental_read: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether including this field can prevent an otherwise incremental bulk read. Available on source schema detail when Polytomic can assess the field. A false value does not guarantee that a specific bulk sync reads incrementally.
+    """
+
     id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Schema field ID
@@ -29,6 +34,11 @@ class SchemaField(UniversalBaseModel):
     name: typing.Optional[str] = pydantic.Field(default=None)
     """
     Display name of the field
+    """
+
+    non_incremental_reason: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Human-readable explanation when the field blocks incremental reads and the source provides a reason
     """
 
     path: typing.Optional[str] = pydantic.Field(default=None)

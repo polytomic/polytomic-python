@@ -27,9 +27,11 @@ if typing.TYPE_CHECKING:
     from .bulk_resync_mode import BulkResyncMode
     from .bulk_schedule_sync_mode import BulkScheduleSyncMode
     from .bulk_schema import BulkSchema
+    from .bulk_schema_delete_propagation import BulkSchemaDeletePropagation
     from .bulk_schema_envelope import BulkSchemaEnvelope
     from .bulk_schema_execution_status import BulkSchemaExecutionStatus
     from .bulk_schema_list_item import BulkSchemaListItem
+    from .bulk_schema_list_item_delete_propagation import BulkSchemaListItemDeletePropagation
     from .bulk_selective_mode import BulkSelectiveMode
     from .bulk_sync_additional_schedule_request import BulkSyncAdditionalScheduleRequest
     from .bulk_sync_additional_schedule_response import BulkSyncAdditionalScheduleResponse
@@ -268,6 +270,7 @@ if typing.TYPE_CHECKING:
     from .identity_credential_connection_capability_schema import IdentityCredentialConnectionCapabilitySchema
     from .identity_credential_harbor_schema import IdentityCredentialHarborSchema
     from .identity_credential_schema import IdentityCredentialSchema
+    from .identity_credential_support_access_schema import IdentityCredentialSupportAccessSchema
     from .identity_function import IdentityFunction
     from .ingestion_status_level import IngestionStatusLevel
     from .job_response import JobResponse
@@ -294,6 +297,8 @@ if typing.TYPE_CHECKING:
     from .model_filter_condition import ModelFilterCondition
     from .model_filters import ModelFilters
     from .model_list_response_envelope import ModelListResponseEnvelope
+    from .model_model_field_override import ModelModelFieldOverride
+    from .model_model_field_override_type import ModelModelFieldOverrideType
     from .model_model_field_request import ModelModelFieldRequest
     from .model_relation import ModelRelation
     from .model_relation_to import ModelRelationTo
@@ -364,6 +369,7 @@ if typing.TYPE_CHECKING:
     from .schema import Schema
     from .schema_association import SchemaAssociation
     from .schema_configuration import SchemaConfiguration
+    from .schema_configuration_delete_propagation import SchemaConfigurationDeletePropagation
     from .schema_configuration_fields_item import SchemaConfigurationFieldsItem
     from .schema_field import SchemaField
     from .schema_field_response_envelope import SchemaFieldResponseEnvelope
@@ -372,6 +378,7 @@ if typing.TYPE_CHECKING:
     from .schema_primary_key_override_input import SchemaPrimaryKeyOverrideInput
     from .schema_record import SchemaRecord
     from .schema_records_response_envelope import SchemaRecordsResponseEnvelope
+    from .schema_schema_error import SchemaSchemaError
     from .search_envelope import SearchEnvelope
     from .search_match import SearchMatch
     from .search_match_attribute import SearchMatchAttribute
@@ -456,9 +463,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BulkResyncMode": ".bulk_resync_mode",
     "BulkScheduleSyncMode": ".bulk_schedule_sync_mode",
     "BulkSchema": ".bulk_schema",
+    "BulkSchemaDeletePropagation": ".bulk_schema_delete_propagation",
     "BulkSchemaEnvelope": ".bulk_schema_envelope",
     "BulkSchemaExecutionStatus": ".bulk_schema_execution_status",
     "BulkSchemaListItem": ".bulk_schema_list_item",
+    "BulkSchemaListItemDeletePropagation": ".bulk_schema_list_item_delete_propagation",
     "BulkSelectiveMode": ".bulk_selective_mode",
     "BulkSyncAdditionalScheduleRequest": ".bulk_sync_additional_schedule_request",
     "BulkSyncAdditionalScheduleResponse": ".bulk_sync_additional_schedule_response",
@@ -697,6 +706,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "IdentityCredentialConnectionCapabilitySchema": ".identity_credential_connection_capability_schema",
     "IdentityCredentialHarborSchema": ".identity_credential_harbor_schema",
     "IdentityCredentialSchema": ".identity_credential_schema",
+    "IdentityCredentialSupportAccessSchema": ".identity_credential_support_access_schema",
     "IdentityFunction": ".identity_function",
     "IngestionStatusLevel": ".ingestion_status_level",
     "JobResponse": ".job_response",
@@ -723,6 +733,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ModelFilterCondition": ".model_filter_condition",
     "ModelFilters": ".model_filters",
     "ModelListResponseEnvelope": ".model_list_response_envelope",
+    "ModelModelFieldOverride": ".model_model_field_override",
+    "ModelModelFieldOverrideType": ".model_model_field_override_type",
     "ModelModelFieldRequest": ".model_model_field_request",
     "ModelRelation": ".model_relation",
     "ModelRelationTo": ".model_relation_to",
@@ -791,6 +803,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Schema": ".schema",
     "SchemaAssociation": ".schema_association",
     "SchemaConfiguration": ".schema_configuration",
+    "SchemaConfigurationDeletePropagation": ".schema_configuration_delete_propagation",
     "SchemaConfigurationFieldsItem": ".schema_configuration_fields_item",
     "SchemaField": ".schema_field",
     "SchemaFieldResponseEnvelope": ".schema_field_response_envelope",
@@ -799,6 +812,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SchemaPrimaryKeyOverrideInput": ".schema_primary_key_override_input",
     "SchemaRecord": ".schema_record",
     "SchemaRecordsResponseEnvelope": ".schema_records_response_envelope",
+    "SchemaSchemaError": ".schema_schema_error",
     "SearchEnvelope": ".search_envelope",
     "SearchMatch": ".search_match",
     "SearchMatchAttribute": ".search_match_attribute",
@@ -907,9 +921,11 @@ __all__ = [
     "BulkResyncMode",
     "BulkScheduleSyncMode",
     "BulkSchema",
+    "BulkSchemaDeletePropagation",
     "BulkSchemaEnvelope",
     "BulkSchemaExecutionStatus",
     "BulkSchemaListItem",
+    "BulkSchemaListItemDeletePropagation",
     "BulkSelectiveMode",
     "BulkSyncAdditionalScheduleRequest",
     "BulkSyncAdditionalScheduleResponse",
@@ -1148,6 +1164,7 @@ __all__ = [
     "IdentityCredentialConnectionCapabilitySchema",
     "IdentityCredentialHarborSchema",
     "IdentityCredentialSchema",
+    "IdentityCredentialSupportAccessSchema",
     "IdentityFunction",
     "IngestionStatusLevel",
     "JobResponse",
@@ -1174,6 +1191,8 @@ __all__ = [
     "ModelFilterCondition",
     "ModelFilters",
     "ModelListResponseEnvelope",
+    "ModelModelFieldOverride",
+    "ModelModelFieldOverrideType",
     "ModelModelFieldRequest",
     "ModelRelation",
     "ModelRelationTo",
@@ -1242,6 +1261,7 @@ __all__ = [
     "Schema",
     "SchemaAssociation",
     "SchemaConfiguration",
+    "SchemaConfigurationDeletePropagation",
     "SchemaConfigurationFieldsItem",
     "SchemaField",
     "SchemaFieldResponseEnvelope",
@@ -1250,6 +1270,7 @@ __all__ = [
     "SchemaPrimaryKeyOverrideInput",
     "SchemaRecord",
     "SchemaRecordsResponseEnvelope",
+    "SchemaSchemaError",
     "SearchEnvelope",
     "SearchMatch",
     "SearchMatchAttribute",

@@ -37,6 +37,11 @@ class SyncDestinationProperties(UniversalBaseModel):
     For destinations with multiple metadata dictionaries, identifies which dictionary new custom properties should be added to
     """
 
+    reports_mirror_operation_counts: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    True if Mirror executions report added and removed membership counts
+    """
+
     requires_configuration: typing.Optional[bool] = pydantic.Field(default=None)
     """
     True if the destination requires target-level configuration before a sync can run

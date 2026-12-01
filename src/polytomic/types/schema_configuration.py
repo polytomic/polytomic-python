@@ -6,6 +6,7 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .bulk_filter import BulkFilter
+from .schema_configuration_delete_propagation import SchemaConfigurationDeletePropagation
 from .schema_configuration_fields_item import SchemaConfigurationFieldsItem
 
 
@@ -13,6 +14,11 @@ class SchemaConfiguration(UniversalBaseModel):
     data_cutoff_timestamp: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
     Per-schema cutoff; source records older than this are excluded
+    """
+
+    delete_propagation: typing.Optional[SchemaConfigurationDeletePropagation] = pydantic.Field(default=None)
+    """
+    Per-schema delete propagation: inherit uses the destination setting, soft marks deleted rows, and hard removes them. Requires a destination that supports the selected mode. Omit to keep the current value; send inherit to reset it.
     """
 
     disable_data_cutoff: typing.Optional[bool] = pydantic.Field(default=None)

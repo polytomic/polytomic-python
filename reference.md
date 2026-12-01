@@ -2868,6 +2868,11 @@ Results may be paginated across multiple blobs. When that happens, use the
 opaque `links.next` and `links.previous` URLs exactly as returned. Do not try to
 construct the `page` token yourself.
 
+Non-finite numeric results use JSON strings: `"NaN"`, `"Infinity"`, and
+`"-Infinity"`. Finite numbers remain JSON numbers, and SQL NULL remains `null`.
+This also applies inside lists, structs, and maps. These strings are
+indistinguishable from literal text with the same spelling.
+
 If the query is still running, the response may include only status metadata.
 The terminal statuses are `done`, `failed`, and `unknown`. An `unknown` status
 means execution started, but its durable terminal result was lost or expired.
@@ -4038,6 +4043,32 @@ completes to retrieve the field list.
 The model is not saved, and `policies` and `labels` are ignored. Use this
 endpoint to validate a query or configuration before calling
 [`POST /api/models`](../../api-reference/models/create) to save it.
+
+## Field type overrides
+
+Use `field_overrides` to choose types for detected source fields on CSV file,
+HTTP API, Google Sheets, and MongoDB models. Other model types reject overrides.
+Keep `additional_fields` for user-defined fields.
+
+For example, include this fragment in a complete model request to treat `amount`
+as a number:
+
+```json
+{
+  "field_overrides": {
+    "amount": { "type": "number" }
+  }
+}
+```
+
+Use `fields` separately to choose which fields to publish. The response's
+`fields[].type` contains each published field's effective type.
+
+On update, only supplied override entries change types. Omitted entries, an
+empty map, or `null` preserve current types, including types chosen in the UI.
+Removing an entry does not restore its inferred type; supply another concrete
+type to change it. There is no separate inferred-type or override-state map in
+the response.
 </dd>
 </dl>
 </dd>
@@ -4198,6 +4229,32 @@ creating model syncs.
 The connection referenced by `connection_id` must have source capabilities. Use
 [`GET /api/connection_types/{id}`](../../api-reference/connections/get-connection-type-schema) to check
 whether a connection type supports use as a source.
+
+## Field type overrides
+
+Use `field_overrides` to choose types for detected source fields on CSV file,
+HTTP API, Google Sheets, and MongoDB models. Other model types reject overrides.
+Keep `additional_fields` for user-defined fields.
+
+For example, include this fragment in a complete model request to treat `amount`
+as a number:
+
+```json
+{
+  "field_overrides": {
+    "amount": { "type": "number" }
+  }
+}
+```
+
+Use `fields` separately to choose which fields to publish. The response's
+`fields[].type` contains each published field's effective type.
+
+On update, only supplied override entries change types. Omitted entries, an
+empty map, or `null` preserve current types, including types chosen in the UI.
+Removing an entry does not restore its inferred type; supply another concrete
+type to change it. There is no separate inferred-type or override-state map in
+the response.
 </dd>
 </dl>
 </dd>
@@ -4373,8 +4430,9 @@ Updates a model's configuration.
 
 Updating a model is a **full replacement** of its configuration. Every field in
 the request body is written to the model; any field you omit is cleared or reset
-to its default value. An empty or omitted `policies` list leaves the model's
-current policies unchanged.
+to its default value, with two exceptions: an empty or omitted `policies` list
+leaves policies unchanged, and omitted `field_overrides` entries retain their
+current types.
 
 To make a partial change, fetch the current model with
 [`GET /api/models/{id}`](../../../api-reference/models/get), modify the fields you want to change, and send
@@ -4382,6 +4440,32 @@ the complete object back in the update request.
 
 Changes to source fields, filters, or the identity column take effect on the
 next sync execution that uses this model.
+
+## Field type overrides
+
+Use `field_overrides` to choose types for detected source fields on CSV file,
+HTTP API, Google Sheets, and MongoDB models. Other model types reject overrides.
+Keep `additional_fields` for user-defined fields.
+
+For example, include this fragment in a complete model request to treat `amount`
+as a number:
+
+```json
+{
+  "field_overrides": {
+    "amount": { "type": "number" }
+  }
+}
+```
+
+Use `fields` separately to choose which fields to publish. The response's
+`fields[].type` contains each published field's effective type.
+
+On update, only supplied override entries change types. Omitted entries, an
+empty map, or `null` preserve current types, including types chosen in the UI.
+Removing an entry does not restore its inferred type; supply another concrete
+type to change it. There is no separate inferred-type or override-state map in
+the response.
 </dd>
 </dl>
 </dd>
@@ -4477,6 +4561,14 @@ client.models.update(
 <dd>
 
 **enricher:** `typing.Optional[Enrichment]` — Enrichment to apply to the model
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**field_overrides:** `typing.Optional[typing.Dict[str, typing.Optional[ModelModelFieldOverride]]]` — Type updates keyed by exact source field name, for models that support type selection. Applies only to detected source fields and does not publish them. Omitted entries retain their current types; an empty or omitted map leaves all types unchanged.
     
 </dd>
 </dl>
@@ -12424,6 +12516,14 @@ client.bulk_sync.schemas.update(
 <dd>
 
 **data_cutoff_timestamp:** `typing.Optional[datetime.datetime]` — Per-schema cutoff. Records older than this timestamp are excluded from sync runs.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**delete_propagation:** `typing.Optional[UpdateBulkSchemaDeletePropagation]` — Per-schema delete propagation: inherit uses the destination setting, soft marks deleted rows, and hard removes them. Requires a destination that supports the selected mode. Omit to keep the current value; send inherit to reset it.
     
 </dd>
 </dl>

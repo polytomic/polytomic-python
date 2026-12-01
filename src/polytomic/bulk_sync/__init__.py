@@ -8,8 +8,10 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .types import CreateBulkSyncRequestSchemasItem, UpdateBulkSyncRequestSchemasItem
     from . import error_handling, executions, schedules, schemas
+    from .schemas import UpdateBulkSchemaDeletePropagation
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateBulkSyncRequestSchemasItem": ".types",
+    "UpdateBulkSchemaDeletePropagation": ".schemas",
     "UpdateBulkSyncRequestSchemasItem": ".types",
     "error_handling": ".error_handling",
     "executions": ".executions",
@@ -41,6 +43,7 @@ def __dir__():
 
 __all__ = [
     "CreateBulkSyncRequestSchemasItem",
+    "UpdateBulkSchemaDeletePropagation",
     "UpdateBulkSyncRequestSchemasItem",
     "error_handling",
     "executions",

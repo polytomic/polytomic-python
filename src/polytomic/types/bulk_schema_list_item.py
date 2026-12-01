@@ -5,12 +5,18 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .bulk_schema_list_item_delete_propagation import BulkSchemaListItemDeletePropagation
 
 
 class BulkSchemaListItem(UniversalBaseModel):
     data_cutoff_timestamp: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
     Per-schema cutoff. Records older than this timestamp are excluded from sync runs.
+    """
+
+    delete_propagation: typing.Optional[BulkSchemaListItemDeletePropagation] = pydantic.Field(default=None)
+    """
+    Per-schema delete propagation: inherit uses the destination setting, soft marks deleted rows, and hard removes them
     """
 
     destination_history_output_name: typing.Optional[str] = pydantic.Field(default=None)

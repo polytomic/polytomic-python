@@ -33,6 +33,11 @@ class GetIdentityResponseSchema(UniversalBaseModel):
     Whether the caller is using a partner key
     """
 
+    is_support: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the caller holds temporary support access to this customer
+    """
+
     is_system: typing.Optional[bool] = pydantic.Field(default=None)
     """
     Whether the caller is a system actor

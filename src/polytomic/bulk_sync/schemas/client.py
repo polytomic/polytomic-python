@@ -13,6 +13,7 @@ from ...types.list_bulk_schema_envelope import ListBulkSchemaEnvelope
 from ...types.update_bulk_field import UpdateBulkField
 from ...types.update_bulk_sync_schemas_envelope import UpdateBulkSyncSchemasEnvelope
 from .raw_client import AsyncRawSchemasClient, RawSchemasClient
+from .types.update_bulk_schema_delete_propagation import UpdateBulkSchemaDeletePropagation
 
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
@@ -207,6 +208,7 @@ class SchemasClient:
         schema_id: str,
         *,
         data_cutoff_timestamp: typing.Optional[dt.datetime] = OMIT,
+        delete_propagation: typing.Optional[UpdateBulkSchemaDeletePropagation] = OMIT,
         disable_data_cutoff: typing.Optional[bool] = OMIT,
         enabled: typing.Optional[bool] = OMIT,
         excluded_fields: typing.Optional[typing.Sequence[str]] = OMIT,
@@ -248,6 +250,9 @@ class SchemasClient:
 
         data_cutoff_timestamp : typing.Optional[dt.datetime]
             Per-schema cutoff. Records older than this timestamp are excluded from sync runs.
+
+        delete_propagation : typing.Optional[UpdateBulkSchemaDeletePropagation]
+            Per-schema delete propagation: inherit uses the destination setting, soft marks deleted rows, and hard removes them. Requires a destination that supports the selected mode. Omit to keep the current value; send inherit to reset it.
 
         disable_data_cutoff : typing.Optional[bool]
             When true, the sync ignores any configured data_cutoff_timestamp for this schema.
@@ -303,6 +308,7 @@ class SchemasClient:
             id,
             schema_id,
             data_cutoff_timestamp=data_cutoff_timestamp,
+            delete_propagation=delete_propagation,
             disable_data_cutoff=disable_data_cutoff,
             enabled=enabled,
             excluded_fields=excluded_fields,
@@ -585,6 +591,7 @@ class AsyncSchemasClient:
         schema_id: str,
         *,
         data_cutoff_timestamp: typing.Optional[dt.datetime] = OMIT,
+        delete_propagation: typing.Optional[UpdateBulkSchemaDeletePropagation] = OMIT,
         disable_data_cutoff: typing.Optional[bool] = OMIT,
         enabled: typing.Optional[bool] = OMIT,
         excluded_fields: typing.Optional[typing.Sequence[str]] = OMIT,
@@ -626,6 +633,9 @@ class AsyncSchemasClient:
 
         data_cutoff_timestamp : typing.Optional[dt.datetime]
             Per-schema cutoff. Records older than this timestamp are excluded from sync runs.
+
+        delete_propagation : typing.Optional[UpdateBulkSchemaDeletePropagation]
+            Per-schema delete propagation: inherit uses the destination setting, soft marks deleted rows, and hard removes them. Requires a destination that supports the selected mode. Omit to keep the current value; send inherit to reset it.
 
         disable_data_cutoff : typing.Optional[bool]
             When true, the sync ignores any configured data_cutoff_timestamp for this schema.
@@ -689,6 +699,7 @@ class AsyncSchemasClient:
             id,
             schema_id,
             data_cutoff_timestamp=data_cutoff_timestamp,
+            delete_propagation=delete_propagation,
             disable_data_cutoff=disable_data_cutoff,
             enabled=enabled,
             excluded_fields=excluded_fields,

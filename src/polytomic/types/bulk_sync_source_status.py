@@ -5,12 +5,18 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .schema_schema_error import SchemaSchemaError
 
 
 class BulkSyncSourceStatus(UniversalBaseModel):
     cache_status: typing.Optional[str] = pydantic.Field(default=None)
     """
     State of the connection schema cache: uninitialized, initializing, cached, refreshing or errors
+    """
+
+    errors: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Connection-wide errors from the most recently completed schema refresh, retained while a new refresh is in progress. Omitted when empty.
     """
 
     last_refresh_finished: typing.Optional[dt.datetime] = pydantic.Field(default=None)
@@ -21,6 +27,11 @@ class BulkSyncSourceStatus(UniversalBaseModel):
     last_refresh_started: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
     When the most recent schema refresh started
+    """
+
+    schema_errors: typing.Optional[typing.List[SchemaSchemaError]] = pydantic.Field(default=None)
+    """
+    Errors for individual schemas from the most recently completed schema refresh, identified by schema_id and retained while a new refresh is in progress. Omitted when empty.
     """
 
     if IS_PYDANTIC_V2:

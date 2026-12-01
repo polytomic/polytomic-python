@@ -12,6 +12,11 @@ from .connection_form import ConnectionForm
 
 
 class ConnectionType(UniversalBaseModel):
+    aliases: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    """
+    Alternate names or search terms used to find this connection type
+    """
+
     capabilities: BackendConnectionCapabilities
     configuration_form: typing_extensions.Annotated[
         typing.Optional[ConnectionForm],
