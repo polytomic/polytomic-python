@@ -10,10 +10,16 @@ from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
 from ..errors.bad_request_error import BadRequestError
+from ..errors.conflict_error import ConflictError
 from ..errors.forbidden_error import ForbiddenError
 from ..errors.internal_server_error import InternalServerError
+from ..errors.not_found_error import NotFoundError
+from ..errors.service_unavailable_error import ServiceUnavailableError
+from ..errors.too_many_requests_error import TooManyRequestsError
+from ..errors.unauthorized_error import UnauthorizedError
 from ..types.api_error import ApiError as types_api_error_ApiError
 from ..types.global_error_subscribers_response import GlobalErrorSubscribersResponse
+from ..types.slack_notification_envelope import SlackNotificationEnvelope
 from pydantic import ValidationError
 
 # this is used as the default value for optional parameters
@@ -23,6 +29,503 @@ OMIT = typing.cast(typing.Any, ...)
 class RawNotificationsClient:
     def __init__(self, *, client_wrapper: SyncClientWrapper):
         self._client_wrapper = client_wrapper
+
+    def get_global_error_slack_channel(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[SlackNotificationEnvelope]:
+        """
+        Returns the Slack error notification channel and its inheritance settings.
+
+        `binding` and `effective_binding` contain the Organization-wide default channel.
+        `default_binding` is always null at this scope. With no channel selected, all
+        three bindings are null and `source` is `none`.
+
+        The response includes the explicit channel, the Organization default available to
+        a sync, and the effective channel after inheritance. A sync's explicit channel
+        takes precedence even if its workspace disconnects. `effective_binding` describes
+        configuration, not delivery health. Names reflect the last channel selection.
+
+        Reading saved settings and removing a channel work even when Slack is disabled.
+        Setting a channel requires Slack to be enabled for your Organization and
+        configured for your deployment. These settings leave email subscribers unchanged.
+
+        Organization members can read saved settings without additional permissions.
+        Changing a sync's channel requires Edit permission on that sync. Changing the
+        global channel requires Edit permission on Organization settings.
+        Organization-scoped credentials are also supported.
+        Read-only API keys can read settings and discover workspace channels but cannot
+        change notification settings.
+
+        Slack authorization and reconnection remain available in Organization settings
+        in the web application.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[SlackNotificationEnvelope]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "api/notifications/global-error-slack-channel",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SlackNotificationEnvelope,
+                    parse_obj_as(
+                        type_=SlackNotificationEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    def set_global_error_slack_channel(
+        self,
+        *,
+        channel_id: str,
+        installation_id: str,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[SlackNotificationEnvelope]:
+        """
+        Replaces the Slack error notification channel at this scope.
+
+        Send both `installation_id` and `channel_id`. Polytomic validates the channel
+        before replacing the selection. Failed validation leaves the current channel
+        unchanged. Syncs without an explicit channel inherit this selection.
+
+        A missing installation returns `404`; a disconnected installation returns `409`.
+        An ineligible channel returns `400`. Slack rate limits return `429` with a
+        `Retry-After` header, and an unavailable Slack connection returns `503`.
+
+        The response includes the explicit channel, the Organization default available to
+        a sync, and the effective channel after inheritance. A sync's explicit channel
+        takes precedence even if its workspace disconnects. `effective_binding` describes
+        configuration, not delivery health. Names reflect the last channel selection.
+
+        Reading saved settings and removing a channel work even when Slack is disabled.
+        Setting a channel requires Slack to be enabled for your Organization and
+        configured for your deployment. These settings leave email subscribers unchanged.
+
+        Organization members can read saved settings without additional permissions.
+        Changing a sync's channel requires Edit permission on that sync. Changing the
+        global channel requires Edit permission on Organization settings.
+        Organization-scoped credentials are also supported.
+        Read-only API keys can read settings and discover workspace channels but cannot
+        change notification settings.
+
+        Slack authorization and reconnection remain available in Organization settings
+        in the web application.
+
+        Parameters
+        ----------
+        channel_id : str
+            ID of an eligible Slack channel where Polytomic is invited
+
+        installation_id : str
+            Organization-specific installation ID from the Slack workspace list
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[SlackNotificationEnvelope]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "api/notifications/global-error-slack-channel",
+            method="PUT",
+            json={
+                "channel_id": channel_id,
+                "installation_id": installation_id,
+            },
+            headers={
+                "content-type": "application/json",
+                "Idempotency-Key": str(idempotency_key) if idempotency_key is not None else None,
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SlackNotificationEnvelope,
+                    parse_obj_as(
+                        type_=SlackNotificationEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    def delete_global_error_slack_channel(
+        self, *, idempotency_key: typing.Optional[str] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[SlackNotificationEnvelope]:
+        """
+        Removes the explicit Slack error notification channel at this scope.
+
+        Removing the Organization default preserves explicit Model Sync and Bulk Sync
+        channels. Syncs that inherit the default have no effective channel after removal.
+        The response contains null bindings and `source: "none"`. Repeated removal has
+        the same effect.
+
+        The response includes the explicit channel, the Organization default available to
+        a sync, and the effective channel after inheritance. A sync's explicit channel
+        takes precedence even if its workspace disconnects. `effective_binding` describes
+        configuration, not delivery health. Names reflect the last channel selection.
+
+        Reading saved settings and removing a channel work even when Slack is disabled.
+        Setting a channel requires Slack to be enabled for your Organization and
+        configured for your deployment. These settings leave email subscribers unchanged.
+
+        Organization members can read saved settings without additional permissions.
+        Changing a sync's channel requires Edit permission on that sync. Changing the
+        global channel requires Edit permission on Organization settings.
+        Organization-scoped credentials are also supported.
+        Read-only API keys can read settings and discover workspace channels but cannot
+        change notification settings.
+
+        Slack authorization and reconnection remain available in Organization settings
+        in the web application.
+
+        Parameters
+        ----------
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[SlackNotificationEnvelope]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "api/notifications/global-error-slack-channel",
+            method="DELETE",
+            headers={
+                "Idempotency-Key": str(idempotency_key) if idempotency_key is not None else None,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SlackNotificationEnvelope,
+                    parse_obj_as(
+                        type_=SlackNotificationEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
 
     def get_global_error_subscribers(
         self, *, request_options: typing.Optional[RequestOptions] = None
@@ -186,6 +689,503 @@ class RawNotificationsClient:
 class AsyncRawNotificationsClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
         self._client_wrapper = client_wrapper
+
+    async def get_global_error_slack_channel(
+        self, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[SlackNotificationEnvelope]:
+        """
+        Returns the Slack error notification channel and its inheritance settings.
+
+        `binding` and `effective_binding` contain the Organization-wide default channel.
+        `default_binding` is always null at this scope. With no channel selected, all
+        three bindings are null and `source` is `none`.
+
+        The response includes the explicit channel, the Organization default available to
+        a sync, and the effective channel after inheritance. A sync's explicit channel
+        takes precedence even if its workspace disconnects. `effective_binding` describes
+        configuration, not delivery health. Names reflect the last channel selection.
+
+        Reading saved settings and removing a channel work even when Slack is disabled.
+        Setting a channel requires Slack to be enabled for your Organization and
+        configured for your deployment. These settings leave email subscribers unchanged.
+
+        Organization members can read saved settings without additional permissions.
+        Changing a sync's channel requires Edit permission on that sync. Changing the
+        global channel requires Edit permission on Organization settings.
+        Organization-scoped credentials are also supported.
+        Read-only API keys can read settings and discover workspace channels but cannot
+        change notification settings.
+
+        Slack authorization and reconnection remain available in Organization settings
+        in the web application.
+
+        Parameters
+        ----------
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[SlackNotificationEnvelope]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "api/notifications/global-error-slack-channel",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SlackNotificationEnvelope,
+                    parse_obj_as(
+                        type_=SlackNotificationEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    async def set_global_error_slack_channel(
+        self,
+        *,
+        channel_id: str,
+        installation_id: str,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[SlackNotificationEnvelope]:
+        """
+        Replaces the Slack error notification channel at this scope.
+
+        Send both `installation_id` and `channel_id`. Polytomic validates the channel
+        before replacing the selection. Failed validation leaves the current channel
+        unchanged. Syncs without an explicit channel inherit this selection.
+
+        A missing installation returns `404`; a disconnected installation returns `409`.
+        An ineligible channel returns `400`. Slack rate limits return `429` with a
+        `Retry-After` header, and an unavailable Slack connection returns `503`.
+
+        The response includes the explicit channel, the Organization default available to
+        a sync, and the effective channel after inheritance. A sync's explicit channel
+        takes precedence even if its workspace disconnects. `effective_binding` describes
+        configuration, not delivery health. Names reflect the last channel selection.
+
+        Reading saved settings and removing a channel work even when Slack is disabled.
+        Setting a channel requires Slack to be enabled for your Organization and
+        configured for your deployment. These settings leave email subscribers unchanged.
+
+        Organization members can read saved settings without additional permissions.
+        Changing a sync's channel requires Edit permission on that sync. Changing the
+        global channel requires Edit permission on Organization settings.
+        Organization-scoped credentials are also supported.
+        Read-only API keys can read settings and discover workspace channels but cannot
+        change notification settings.
+
+        Slack authorization and reconnection remain available in Organization settings
+        in the web application.
+
+        Parameters
+        ----------
+        channel_id : str
+            ID of an eligible Slack channel where Polytomic is invited
+
+        installation_id : str
+            Organization-specific installation ID from the Slack workspace list
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[SlackNotificationEnvelope]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "api/notifications/global-error-slack-channel",
+            method="PUT",
+            json={
+                "channel_id": channel_id,
+                "installation_id": installation_id,
+            },
+            headers={
+                "content-type": "application/json",
+                "Idempotency-Key": str(idempotency_key) if idempotency_key is not None else None,
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SlackNotificationEnvelope,
+                    parse_obj_as(
+                        type_=SlackNotificationEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    async def delete_global_error_slack_channel(
+        self, *, idempotency_key: typing.Optional[str] = None, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[SlackNotificationEnvelope]:
+        """
+        Removes the explicit Slack error notification channel at this scope.
+
+        Removing the Organization default preserves explicit Model Sync and Bulk Sync
+        channels. Syncs that inherit the default have no effective channel after removal.
+        The response contains null bindings and `source: "none"`. Repeated removal has
+        the same effect.
+
+        The response includes the explicit channel, the Organization default available to
+        a sync, and the effective channel after inheritance. A sync's explicit channel
+        takes precedence even if its workspace disconnects. `effective_binding` describes
+        configuration, not delivery health. Names reflect the last channel selection.
+
+        Reading saved settings and removing a channel work even when Slack is disabled.
+        Setting a channel requires Slack to be enabled for your Organization and
+        configured for your deployment. These settings leave email subscribers unchanged.
+
+        Organization members can read saved settings without additional permissions.
+        Changing a sync's channel requires Edit permission on that sync. Changing the
+        global channel requires Edit permission on Organization settings.
+        Organization-scoped credentials are also supported.
+        Read-only API keys can read settings and discover workspace channels but cannot
+        change notification settings.
+
+        Slack authorization and reconnection remain available in Organization settings
+        in the web application.
+
+        Parameters
+        ----------
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[SlackNotificationEnvelope]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "api/notifications/global-error-slack-channel",
+            method="DELETE",
+            headers={
+                "Idempotency-Key": str(idempotency_key) if idempotency_key is not None else None,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    SlackNotificationEnvelope,
+                    parse_obj_as(
+                        type_=SlackNotificationEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
 
     async def get_global_error_subscribers(
         self, *, request_options: typing.Optional[RequestOptions] = None

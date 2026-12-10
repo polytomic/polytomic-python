@@ -342,6 +342,7 @@ class ConnectionsClient:
         *,
         name: str,
         access: typing.Optional[typing.Sequence[ConnectAccessLevel]] = OMIT,
+        configuration: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         connection: typing.Optional[str] = OMIT,
         dark: typing.Optional[bool] = OMIT,
         organization_id: typing.Optional[str] = OMIT,
@@ -362,6 +363,12 @@ class ConnectionsClient:
 
         Each session can create or reconnect one Connection.
 
+        To set fields before Connect opens, send `configuration` with a single-entry
+        `whitelist` for a new Connection. Connect hides the fields you supply and asks
+        for any remaining fields. For example, to select the Data Manager API for
+        Google Ads, send `whitelist: ["googleads"]` and
+        `configuration: {"use_data_manager_apis": true}`.
+
         See also:
 
         - [Embedding authentication](../../../guides/embedding-authentication), a guide to using Polytomic Connect.
@@ -373,6 +380,9 @@ class ConnectionsClient:
 
         access : typing.Optional[typing.Sequence[ConnectAccessLevel]]
             Access levels the new connection requests: ["read"] for read-only access, or ["read", "write"] for full access, the default. Only some connection types support read-only access.
+
+        configuration : typing.Optional[typing.Dict[str, typing.Any]]
+            Partial, non-credential configuration for a new connection of exactly one type. The supplied fields are locked and hidden in Connect.
 
         connection : typing.Optional[str]
             The id of an existing connection to update
@@ -423,6 +433,7 @@ class ConnectionsClient:
         _response = self._raw_client.connect(
             name=name,
             access=access,
+            configuration=configuration,
             connection=connection,
             dark=dark,
             organization_id=organization_id,
@@ -1228,6 +1239,7 @@ class AsyncConnectionsClient:
         *,
         name: str,
         access: typing.Optional[typing.Sequence[ConnectAccessLevel]] = OMIT,
+        configuration: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         connection: typing.Optional[str] = OMIT,
         dark: typing.Optional[bool] = OMIT,
         organization_id: typing.Optional[str] = OMIT,
@@ -1248,6 +1260,12 @@ class AsyncConnectionsClient:
 
         Each session can create or reconnect one Connection.
 
+        To set fields before Connect opens, send `configuration` with a single-entry
+        `whitelist` for a new Connection. Connect hides the fields you supply and asks
+        for any remaining fields. For example, to select the Data Manager API for
+        Google Ads, send `whitelist: ["googleads"]` and
+        `configuration: {"use_data_manager_apis": true}`.
+
         See also:
 
         - [Embedding authentication](../../../guides/embedding-authentication), a guide to using Polytomic Connect.
@@ -1259,6 +1277,9 @@ class AsyncConnectionsClient:
 
         access : typing.Optional[typing.Sequence[ConnectAccessLevel]]
             Access levels the new connection requests: ["read"] for read-only access, or ["read", "write"] for full access, the default. Only some connection types support read-only access.
+
+        configuration : typing.Optional[typing.Dict[str, typing.Any]]
+            Partial, non-credential configuration for a new connection of exactly one type. The supplied fields are locked and hidden in Connect.
 
         connection : typing.Optional[str]
             The id of an existing connection to update
@@ -1317,6 +1338,7 @@ class AsyncConnectionsClient:
         _response = await self._raw_client.connect(
             name=name,
             access=access,
+            configuration=configuration,
             connection=connection,
             dark=dark,
             organization_id=organization_id,

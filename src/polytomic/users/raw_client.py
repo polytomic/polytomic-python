@@ -38,6 +38,9 @@ class RawUsersClient:
 
         Returns user records including each user's ID, email, and assigned roles.
 
+        A user API key can read user records in its own Organization without `query`
+        permission on users.
+
         Parameters
         ----------
         request_options : typing.Optional[RequestOptions]
@@ -210,6 +213,9 @@ class RawUsersClient:
     ) -> HttpResponse[CurrentOrgUserEnvelope]:
         """
         Returns a single user from the caller's current organization.
+
+        A user API key can read user records in its own Organization without `query`
+        permission on users.
 
         Parameters
         ----------
@@ -1112,6 +1118,9 @@ class AsyncRawUsersClient:
 
         Returns user records including each user's ID, email, and assigned roles.
 
+        A user API key can read user records in its own Organization without `query`
+        permission on users.
+
         Parameters
         ----------
         request_options : typing.Optional[RequestOptions]
@@ -1284,6 +1293,9 @@ class AsyncRawUsersClient:
     ) -> AsyncHttpResponse[CurrentOrgUserEnvelope]:
         """
         Returns a single user from the caller's current organization.
+
+        A user API key can read user records in its own Organization without `query`
+        permission on users.
 
         Parameters
         ----------

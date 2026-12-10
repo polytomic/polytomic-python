@@ -11,9 +11,14 @@ from ..types.create_harbor_envelope import CreateHarborEnvelope
 from ..types.deleted_harbor_envelope import DeletedHarborEnvelope
 from ..types.harbor_envelope import HarborEnvelope
 from ..types.harbor_list_envelope import HarborListEnvelope
+from ..types.harbor_scheduled_task_activation_envelope import HarborScheduledTaskActivationEnvelope
+from ..types.harbor_scheduled_task_envelope import HarborScheduledTaskEnvelope
+from ..types.harbor_scheduled_task_list_envelope import HarborScheduledTaskListEnvelope
 from ..types.harbor_status_envelope import HarborStatusEnvelope
+from ..types.queued_harbor_scheduled_task_envelope import QueuedHarborScheduledTaskEnvelope
 from ..types.register_harbor_session_envelope import RegisterHarborSessionEnvelope
 from ..types.run_query_envelope import RunQueryEnvelope
+from ..types.scheduledtask_scheduled_task_schedule_definition import ScheduledtaskScheduledTaskScheduleDefinition
 from .raw_client import AsyncRawHarborsClient, RawHarborsClient
 
 if typing.TYPE_CHECKING:
@@ -539,6 +544,334 @@ class HarborsClient:
             polytomic_activity_request_id=polytomic_activity_request_id,
             idempotency_key=idempotency_key,
             request_options=request_options,
+        )
+        return _response.data
+
+    def list_scheduled_tasks(
+        self, harbor_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HarborScheduledTaskListEnvelope:
+        """
+        Lists a Harbor's scheduled tasks for callers with Harbor Edit.
+
+        Parameters
+        ----------
+        harbor_id : str
+            Unique identifier of the Harbor
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HarborScheduledTaskListEnvelope
+            OK
+
+        Examples
+        --------
+        from polytomic import Polytomic
+
+        client = Polytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+        client.harbors.list_scheduled_tasks(
+            harbor_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+        )
+        """
+        _response = self._raw_client.list_scheduled_tasks(harbor_id, request_options=request_options)
+        return _response.data
+
+    def create_scheduled_task(
+        self,
+        harbor_id: str,
+        *,
+        channel_id: str,
+        name: str,
+        prompt: str,
+        schedule: ScheduledtaskScheduledTaskScheduleDefinition,
+        approve_route: typing.Optional[bool] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HarborScheduledTaskEnvelope:
+        """
+        Creates a named scheduled task for callers with Harbor Edit.
+
+        Parameters
+        ----------
+        harbor_id : str
+            Unique identifier of the Harbor
+
+        channel_id : str
+            Expected ID of the Harbor's linked Slack channel
+
+        name : str
+            Name of the scheduled task within the Harbor
+
+        prompt : str
+            Markdown instructions for the Harbor agent
+
+        schedule : ScheduledtaskScheduledTaskScheduleDefinition
+            Recurring schedule in the specified time zone, at most once per hour
+
+        approve_route : typing.Optional[bool]
+            Approve a changed Slack channel binding or installation
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HarborScheduledTaskEnvelope
+            OK
+
+        Examples
+        --------
+        from polytomic import Polytomic, ScheduledtaskScheduledTaskScheduleDefinition
+
+        client = Polytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+        client.harbors.create_scheduled_task(
+            harbor_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            channel_id="channel_id",
+            name="name",
+            prompt="prompt",
+            schedule=ScheduledtaskScheduledTaskScheduleDefinition(
+                frequency="hourly",
+                timezone="America/New_York",
+            ),
+        )
+        """
+        _response = self._raw_client.create_scheduled_task(
+            harbor_id,
+            channel_id=channel_id,
+            name=name,
+            prompt=prompt,
+            schedule=schedule,
+            approve_route=approve_route,
+            idempotency_key=idempotency_key,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def get_scheduled_task(
+        self, harbor_id: str, task_name: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HarborScheduledTaskEnvelope:
+        """
+        Returns a scheduled task and its latest run status for callers with Harbor Edit.
+
+        Parameters
+        ----------
+        harbor_id : str
+            Unique identifier of the Harbor
+
+        task_name : str
+            Name of the scheduled task within the Harbor
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HarborScheduledTaskEnvelope
+            OK
+
+        Examples
+        --------
+        from polytomic import Polytomic
+
+        client = Polytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+        client.harbors.get_scheduled_task(
+            harbor_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            task_name="task_name",
+        )
+        """
+        _response = self._raw_client.get_scheduled_task(harbor_id, task_name, request_options=request_options)
+        return _response.data
+
+    def update_scheduled_task(
+        self,
+        harbor_id: str,
+        task_name: str,
+        *,
+        channel_id: str,
+        prompt: str,
+        schedule: ScheduledtaskScheduledTaskScheduleDefinition,
+        approve_route: typing.Optional[bool] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HarborScheduledTaskEnvelope:
+        """
+        Updates an existing scheduled task for callers with Harbor Edit.
+
+        Parameters
+        ----------
+        harbor_id : str
+            Unique identifier of the Harbor
+
+        task_name : str
+            Name of the scheduled task within the Harbor
+
+        channel_id : str
+            Expected ID of the Harbor's linked Slack channel
+
+        prompt : str
+            Markdown instructions for the Harbor agent
+
+        schedule : ScheduledtaskScheduledTaskScheduleDefinition
+            Recurring schedule in the specified time zone, at most once per hour
+
+        approve_route : typing.Optional[bool]
+            Approve a changed Slack channel binding or installation
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HarborScheduledTaskEnvelope
+            OK
+
+        Examples
+        --------
+        from polytomic import Polytomic, ScheduledtaskScheduledTaskScheduleDefinition
+
+        client = Polytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+        client.harbors.update_scheduled_task(
+            harbor_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            task_name="task_name",
+            channel_id="channel_id",
+            prompt="prompt",
+            schedule=ScheduledtaskScheduledTaskScheduleDefinition(
+                frequency="hourly",
+                timezone="America/New_York",
+            ),
+        )
+        """
+        _response = self._raw_client.update_scheduled_task(
+            harbor_id,
+            task_name,
+            channel_id=channel_id,
+            prompt=prompt,
+            schedule=schedule,
+            approve_route=approve_route,
+            idempotency_key=idempotency_key,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def activate_scheduled_task(
+        self,
+        harbor_id: str,
+        task_name: str,
+        *,
+        active: bool,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HarborScheduledTaskActivationEnvelope:
+        """
+        Sets whether a scheduled task is active for callers with Harbor Edit.
+
+        Parameters
+        ----------
+        harbor_id : str
+            Unique identifier of the Harbor
+
+        task_name : str
+            Name of the scheduled task within the Harbor
+
+        active : bool
+            Whether the scheduled task should be active
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HarborScheduledTaskActivationEnvelope
+            OK
+
+        Examples
+        --------
+        from polytomic import Polytomic
+
+        client = Polytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+        client.harbors.activate_scheduled_task(
+            harbor_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            task_name="task_name",
+            active=True,
+        )
+        """
+        _response = self._raw_client.activate_scheduled_task(
+            harbor_id, task_name, active=active, idempotency_key=idempotency_key, request_options=request_options
+        )
+        return _response.data
+
+    def run_scheduled_task(
+        self,
+        harbor_id: str,
+        task_name: str,
+        *,
+        publish: bool,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> QueuedHarborScheduledTaskEnvelope:
+        """
+        Queues a run of an enabled scheduled task for callers with Harbor Edit.
+
+        Parameters
+        ----------
+        harbor_id : str
+            Unique identifier of the Harbor
+
+        task_name : str
+            Name of the scheduled task within the Harbor
+
+        publish : bool
+            Must be true to confirm publication to Slack
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        QueuedHarborScheduledTaskEnvelope
+            OK
+
+        Examples
+        --------
+        from polytomic import Polytomic
+
+        client = Polytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+        client.harbors.run_scheduled_task(
+            harbor_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            task_name="task_name",
+            publish=True,
+        )
+        """
+        _response = self._raw_client.run_scheduled_task(
+            harbor_id, task_name, publish=publish, idempotency_key=idempotency_key, request_options=request_options
         )
         return _response.data
 
@@ -1249,6 +1582,388 @@ class AsyncHarborsClient:
             polytomic_activity_request_id=polytomic_activity_request_id,
             idempotency_key=idempotency_key,
             request_options=request_options,
+        )
+        return _response.data
+
+    async def list_scheduled_tasks(
+        self, harbor_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HarborScheduledTaskListEnvelope:
+        """
+        Lists a Harbor's scheduled tasks for callers with Harbor Edit.
+
+        Parameters
+        ----------
+        harbor_id : str
+            Unique identifier of the Harbor
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HarborScheduledTaskListEnvelope
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from polytomic import AsyncPolytomic
+
+        client = AsyncPolytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.harbors.list_scheduled_tasks(
+                harbor_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.list_scheduled_tasks(harbor_id, request_options=request_options)
+        return _response.data
+
+    async def create_scheduled_task(
+        self,
+        harbor_id: str,
+        *,
+        channel_id: str,
+        name: str,
+        prompt: str,
+        schedule: ScheduledtaskScheduledTaskScheduleDefinition,
+        approve_route: typing.Optional[bool] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HarborScheduledTaskEnvelope:
+        """
+        Creates a named scheduled task for callers with Harbor Edit.
+
+        Parameters
+        ----------
+        harbor_id : str
+            Unique identifier of the Harbor
+
+        channel_id : str
+            Expected ID of the Harbor's linked Slack channel
+
+        name : str
+            Name of the scheduled task within the Harbor
+
+        prompt : str
+            Markdown instructions for the Harbor agent
+
+        schedule : ScheduledtaskScheduledTaskScheduleDefinition
+            Recurring schedule in the specified time zone, at most once per hour
+
+        approve_route : typing.Optional[bool]
+            Approve a changed Slack channel binding or installation
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HarborScheduledTaskEnvelope
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from polytomic import (
+            AsyncPolytomic,
+            ScheduledtaskScheduledTaskScheduleDefinition,
+        )
+
+        client = AsyncPolytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.harbors.create_scheduled_task(
+                harbor_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+                channel_id="channel_id",
+                name="name",
+                prompt="prompt",
+                schedule=ScheduledtaskScheduledTaskScheduleDefinition(
+                    frequency="hourly",
+                    timezone="America/New_York",
+                ),
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create_scheduled_task(
+            harbor_id,
+            channel_id=channel_id,
+            name=name,
+            prompt=prompt,
+            schedule=schedule,
+            approve_route=approve_route,
+            idempotency_key=idempotency_key,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def get_scheduled_task(
+        self, harbor_id: str, task_name: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HarborScheduledTaskEnvelope:
+        """
+        Returns a scheduled task and its latest run status for callers with Harbor Edit.
+
+        Parameters
+        ----------
+        harbor_id : str
+            Unique identifier of the Harbor
+
+        task_name : str
+            Name of the scheduled task within the Harbor
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HarborScheduledTaskEnvelope
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from polytomic import AsyncPolytomic
+
+        client = AsyncPolytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.harbors.get_scheduled_task(
+                harbor_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+                task_name="task_name",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_scheduled_task(harbor_id, task_name, request_options=request_options)
+        return _response.data
+
+    async def update_scheduled_task(
+        self,
+        harbor_id: str,
+        task_name: str,
+        *,
+        channel_id: str,
+        prompt: str,
+        schedule: ScheduledtaskScheduledTaskScheduleDefinition,
+        approve_route: typing.Optional[bool] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HarborScheduledTaskEnvelope:
+        """
+        Updates an existing scheduled task for callers with Harbor Edit.
+
+        Parameters
+        ----------
+        harbor_id : str
+            Unique identifier of the Harbor
+
+        task_name : str
+            Name of the scheduled task within the Harbor
+
+        channel_id : str
+            Expected ID of the Harbor's linked Slack channel
+
+        prompt : str
+            Markdown instructions for the Harbor agent
+
+        schedule : ScheduledtaskScheduledTaskScheduleDefinition
+            Recurring schedule in the specified time zone, at most once per hour
+
+        approve_route : typing.Optional[bool]
+            Approve a changed Slack channel binding or installation
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HarborScheduledTaskEnvelope
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from polytomic import (
+            AsyncPolytomic,
+            ScheduledtaskScheduledTaskScheduleDefinition,
+        )
+
+        client = AsyncPolytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.harbors.update_scheduled_task(
+                harbor_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+                task_name="task_name",
+                channel_id="channel_id",
+                prompt="prompt",
+                schedule=ScheduledtaskScheduledTaskScheduleDefinition(
+                    frequency="hourly",
+                    timezone="America/New_York",
+                ),
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update_scheduled_task(
+            harbor_id,
+            task_name,
+            channel_id=channel_id,
+            prompt=prompt,
+            schedule=schedule,
+            approve_route=approve_route,
+            idempotency_key=idempotency_key,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def activate_scheduled_task(
+        self,
+        harbor_id: str,
+        task_name: str,
+        *,
+        active: bool,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HarborScheduledTaskActivationEnvelope:
+        """
+        Sets whether a scheduled task is active for callers with Harbor Edit.
+
+        Parameters
+        ----------
+        harbor_id : str
+            Unique identifier of the Harbor
+
+        task_name : str
+            Name of the scheduled task within the Harbor
+
+        active : bool
+            Whether the scheduled task should be active
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HarborScheduledTaskActivationEnvelope
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from polytomic import AsyncPolytomic
+
+        client = AsyncPolytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.harbors.activate_scheduled_task(
+                harbor_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+                task_name="task_name",
+                active=True,
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.activate_scheduled_task(
+            harbor_id, task_name, active=active, idempotency_key=idempotency_key, request_options=request_options
+        )
+        return _response.data
+
+    async def run_scheduled_task(
+        self,
+        harbor_id: str,
+        task_name: str,
+        *,
+        publish: bool,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> QueuedHarborScheduledTaskEnvelope:
+        """
+        Queues a run of an enabled scheduled task for callers with Harbor Edit.
+
+        Parameters
+        ----------
+        harbor_id : str
+            Unique identifier of the Harbor
+
+        task_name : str
+            Name of the scheduled task within the Harbor
+
+        publish : bool
+            Must be true to confirm publication to Slack
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        QueuedHarborScheduledTaskEnvelope
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from polytomic import AsyncPolytomic
+
+        client = AsyncPolytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.harbors.run_scheduled_task(
+                harbor_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+                task_name="task_name",
+                publish=True,
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.run_scheduled_task(
+            harbor_id, task_name, publish=publish, idempotency_key=idempotency_key, request_options=request_options
         )
         return _response.data
 

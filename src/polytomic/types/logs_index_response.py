@@ -10,32 +10,32 @@ from .logs_index_entry import LogsIndexEntry
 class LogsIndexResponse(UniversalBaseModel):
     deletes: typing.Optional[LogsIndexEntry] = pydantic.Field(default=None)
     """
-    Count and retrieval URL for the log of records deleted at the destination; omitted when no records were deleted
+    Count and retrieval URL for the log of records deleted at the destination; omitted when the execution logged none
     """
 
     errors: typing.Optional[LogsIndexEntry] = pydantic.Field(default=None)
     """
-    Count and retrieval URL for the log of records that failed to write; omitted when no errors were produced
+    Count and retrieval URL for the log of records that failed to write; omitted when the execution logged none
     """
 
     inserts: typing.Optional[LogsIndexEntry] = pydantic.Field(default=None)
     """
-    Count and retrieval URL for the log of records inserted at the destination; omitted when no records were inserted
+    Count and retrieval URL for the log of records inserted at the destination; omitted when the execution logged none
     """
 
     records: typing.Optional[LogsIndexEntry] = pydantic.Field(default=None)
     """
-    Count and retrieval URL for the log of every record processed by the execution; omitted when no records were processed
+    Count and retrieval URL for the log of every record processed by the execution; omitted when the execution logged none
     """
 
     updates: typing.Optional[LogsIndexEntry] = pydantic.Field(default=None)
     """
-    Count and retrieval URL for the log of records updated at the destination; omitted when no records were updated
+    Count and retrieval URL for the log of records updated at the destination; omitted when the execution logged none
     """
 
     warnings: typing.Optional[LogsIndexEntry] = pydantic.Field(default=None)
     """
-    Count and retrieval URL for the log of records that produced warnings during the write; omitted when no warnings were produced
+    Count and retrieval URL for the log of records that produced warnings during the write; omitted when the execution logged none
     """
 
     if IS_PYDANTIC_V2:

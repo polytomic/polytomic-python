@@ -297,6 +297,100 @@ class ExecutionsClient:
         > it from this endpoint. To fetch a single file's URL directly, use
         > [`GET /api/syncs/{sync_id}/executions/{id}/{type}/{filename}`](../../../../../../api-reference/model-sync/executions/get-logs).
 
+        ## Log file format
+
+        Each file is a JSON array of log entries. Most entries describe one record;
+        some, such as a warning that counts the rows a filter dropped, describe the
+        execution as a whole and carry no identity value. An execution may produce
+        several files per log category; read every URL in the response to see all of
+        its entries.
+
+        > ⚠️ Files are gzip-compressed. HTTP clients that honor `Content-Encoding`
+        > decompress them automatically; with `curl`, pass `--compressed`. If the body
+        > you receive is still gzip, decompress it before parsing.
+
+        Entries in any category may include `_polytomic_id`, an ID Polytomic assigns
+        to a record that has no identity value. The same record has the same ID in
+        every log category for the execution.
+
+        Entries in every category except `records` may also include these keys:
+
+        - `identity_mapping_index` and `identities`: present only when the sync matches
+          records on more than one identity mapping. `identities` lists each mapping's
+          source `field`, the record's `value` for it, and the destination
+          `target_field`. `identity_mapping_index` is the position in `identities` of
+          the mapping that matched the record, or `-1` when no single mapping did.
+
+        ### Errors
+
+        Each entry in the `errors` category describes a record Polytomic could not
+        write, whether the destination rejected it or it failed earlier, such as
+        during a lookup or validation:
+
+        | Key | Type | Description |
+        | --- | --- | --- |
+        | `identity_field` | string | Field the sync uses to identify the record |
+        | `identity_value` | string | The record's value for `identity_field` |
+        | `mode` | string | `insert` or `update`, the operation that failed |
+        | `error` | string | The error message Polytomic shows in the app |
+        | `error_details` | object | Structured detail from the destination, when it provides any |
+        | `record` | object | Values the sync tried to write, keyed by destination field, when available; always omitted when record logging is turned off |
+
+        Read `error_details` instead of parsing `error`, whose wording may change. For
+        Salesforce Model Syncs that write through the REST API, `error_details`
+        contains an `errors` array with one object for each error Salesforce returned:
+
+        | Key | Type | Description |
+        | --- | --- | --- |
+        | `code` | string | The Salesforce error code, such as `INVALID_CROSS_REFERENCE_KEY` |
+        | `message` | string | The message Salesforce returned |
+        | `fields` | array of strings | Fields Salesforce named in the error |
+        | `duplicate_rule` | string | For `DUPLICATES_DETECTED`, the duplicate rule that matched |
+        | `matched_ids` | array of strings | For `DUPLICATES_DETECTED`, IDs of the existing records the rule matched |
+
+        Keys with no value are omitted. For example:
+
+        ```json
+        {
+          "identity_field": "email",
+          "identity_value": "jane@example.com",
+          "mode": "insert",
+          "error": "Salesforce rejected the record because it detected duplicates. Duplicate rule 'Standard Contact Duplicate Rule' matched records: 0035e00000AbCdEAAV.",
+          "error_details": {
+            "errors": [
+              {
+                "code": "DUPLICATES_DETECTED",
+                "message": "Use one of these records?",
+                "duplicate_rule": "Standard Contact Duplicate Rule",
+                "matched_ids": ["0035e00000AbCdEAAV"]
+              }
+            ]
+          }
+        }
+        ```
+
+        ### Warnings
+
+        Each entry in the `warnings` category describes a record the sync skipped or
+        wrote differently than configured. It has `identity_field`, `identity_value`,
+        `warning` (the message), and `warning_id` (a stable identifier for the kind of
+        warning, or an empty string when the warning has none). When the warning concerns existing destination records, it also has
+        `target_id_field` and `target_ids`.
+
+        ### Inserts, updates, and deletes
+
+        Each entry in the `inserts`, `updates`, and `deletes` categories names a
+        record the sync wrote. The record's identity value is keyed by the identity
+        field's name, and the destination record ID, when known, is keyed by the
+        destination ID field's name. `record` holds the values the sync wrote, keyed
+        by destination field, when available. It is always omitted when record logging
+        is turned off.
+
+        ### Records
+
+        Each entry in the `records` category holds a source record's mapped values,
+        keyed by field name, with every value as a string.
+
         Parameters
         ----------
         sync_id : str
@@ -712,6 +806,100 @@ class AsyncExecutionsClient:
         > 🚧 Signed URLs expire after a short period. If a URL has expired, re-request
         > it from this endpoint. To fetch a single file's URL directly, use
         > [`GET /api/syncs/{sync_id}/executions/{id}/{type}/{filename}`](../../../../../../api-reference/model-sync/executions/get-logs).
+
+        ## Log file format
+
+        Each file is a JSON array of log entries. Most entries describe one record;
+        some, such as a warning that counts the rows a filter dropped, describe the
+        execution as a whole and carry no identity value. An execution may produce
+        several files per log category; read every URL in the response to see all of
+        its entries.
+
+        > ⚠️ Files are gzip-compressed. HTTP clients that honor `Content-Encoding`
+        > decompress them automatically; with `curl`, pass `--compressed`. If the body
+        > you receive is still gzip, decompress it before parsing.
+
+        Entries in any category may include `_polytomic_id`, an ID Polytomic assigns
+        to a record that has no identity value. The same record has the same ID in
+        every log category for the execution.
+
+        Entries in every category except `records` may also include these keys:
+
+        - `identity_mapping_index` and `identities`: present only when the sync matches
+          records on more than one identity mapping. `identities` lists each mapping's
+          source `field`, the record's `value` for it, and the destination
+          `target_field`. `identity_mapping_index` is the position in `identities` of
+          the mapping that matched the record, or `-1` when no single mapping did.
+
+        ### Errors
+
+        Each entry in the `errors` category describes a record Polytomic could not
+        write, whether the destination rejected it or it failed earlier, such as
+        during a lookup or validation:
+
+        | Key | Type | Description |
+        | --- | --- | --- |
+        | `identity_field` | string | Field the sync uses to identify the record |
+        | `identity_value` | string | The record's value for `identity_field` |
+        | `mode` | string | `insert` or `update`, the operation that failed |
+        | `error` | string | The error message Polytomic shows in the app |
+        | `error_details` | object | Structured detail from the destination, when it provides any |
+        | `record` | object | Values the sync tried to write, keyed by destination field, when available; always omitted when record logging is turned off |
+
+        Read `error_details` instead of parsing `error`, whose wording may change. For
+        Salesforce Model Syncs that write through the REST API, `error_details`
+        contains an `errors` array with one object for each error Salesforce returned:
+
+        | Key | Type | Description |
+        | --- | --- | --- |
+        | `code` | string | The Salesforce error code, such as `INVALID_CROSS_REFERENCE_KEY` |
+        | `message` | string | The message Salesforce returned |
+        | `fields` | array of strings | Fields Salesforce named in the error |
+        | `duplicate_rule` | string | For `DUPLICATES_DETECTED`, the duplicate rule that matched |
+        | `matched_ids` | array of strings | For `DUPLICATES_DETECTED`, IDs of the existing records the rule matched |
+
+        Keys with no value are omitted. For example:
+
+        ```json
+        {
+          "identity_field": "email",
+          "identity_value": "jane@example.com",
+          "mode": "insert",
+          "error": "Salesforce rejected the record because it detected duplicates. Duplicate rule 'Standard Contact Duplicate Rule' matched records: 0035e00000AbCdEAAV.",
+          "error_details": {
+            "errors": [
+              {
+                "code": "DUPLICATES_DETECTED",
+                "message": "Use one of these records?",
+                "duplicate_rule": "Standard Contact Duplicate Rule",
+                "matched_ids": ["0035e00000AbCdEAAV"]
+              }
+            ]
+          }
+        }
+        ```
+
+        ### Warnings
+
+        Each entry in the `warnings` category describes a record the sync skipped or
+        wrote differently than configured. It has `identity_field`, `identity_value`,
+        `warning` (the message), and `warning_id` (a stable identifier for the kind of
+        warning, or an empty string when the warning has none). When the warning concerns existing destination records, it also has
+        `target_id_field` and `target_ids`.
+
+        ### Inserts, updates, and deletes
+
+        Each entry in the `inserts`, `updates`, and `deletes` categories names a
+        record the sync wrote. The record's identity value is keyed by the identity
+        field's name, and the destination record ID, when known, is keyed by the
+        destination ID field's name. `record` holds the values the sync wrote, keyed
+        by destination field, when available. It is always omitted when record logging
+        is turned off.
+
+        ### Records
+
+        Each entry in the `records` category holds a source record's mapped values,
+        keyed by field name, with every value as a string.
 
         Parameters
         ----------

@@ -4,6 +4,7 @@ import typing
 
 from ...core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ...core.request_options import RequestOptions
+from ...types.slack_notification_envelope import SlackNotificationEnvelope
 from ...types.sync_error_handling_envelope import SyncErrorHandlingEnvelope
 from .raw_client import AsyncRawErrorHandlingClient, RawErrorHandlingClient
 
@@ -120,6 +121,209 @@ class ErrorHandlingClient:
             idempotency_key=idempotency_key,
             request_options=request_options,
         )
+        return _response.data
+
+    def get_slack(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> SlackNotificationEnvelope:
+        """
+        Returns the Slack error notification channel and its inheritance settings.
+
+        With no explicit channel, the Model Sync inherits the Organization default.
+        `source` is `sync`, `organization`, or `none` according to the effective selection.
+
+        The response includes the explicit channel, the Organization default available to
+        a sync, and the effective channel after inheritance. A sync's explicit channel
+        takes precedence even if its workspace disconnects. `effective_binding` describes
+        configuration, not delivery health. Names reflect the last channel selection.
+
+        Reading saved settings and removing a channel work even when Slack is disabled.
+        Setting a channel requires Slack to be enabled for your Organization and
+        configured for your deployment. These settings leave email subscribers unchanged.
+
+        Organization members can read saved settings without additional permissions.
+        Changing a sync's channel requires Edit permission on that sync. Changing the
+        global channel requires Edit permission on Organization settings.
+        Organization-scoped credentials are also supported.
+        Read-only API keys can read settings and discover workspace channels but cannot
+        change notification settings.
+
+        Slack authorization and reconnection remain available in Organization settings
+        in the web application.
+
+        Parameters
+        ----------
+        id : str
+            Sync ID
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SlackNotificationEnvelope
+            OK
+
+        Examples
+        --------
+        from polytomic import Polytomic
+
+        client = Polytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+        client.model_sync.error_handling.get_slack(
+            id="248df4b7-aa70-47b8-a036-33ac447e668d",
+        )
+        """
+        _response = self._raw_client.get_slack(id, request_options=request_options)
+        return _response.data
+
+    def set_slack(
+        self,
+        id: str,
+        *,
+        channel_id: str,
+        installation_id: str,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SlackNotificationEnvelope:
+        """
+        Replaces the Slack error notification channel at this scope.
+
+        Send both `installation_id` and `channel_id` to select an explicit channel for
+        this Model Sync. Polytomic validates the channel before replacing the selection.
+        Failed validation leaves the current channel unchanged. The Organization default
+        and other syncs are unchanged.
+
+        A missing installation returns `404`; a disconnected installation returns `409`.
+        An ineligible channel returns `400`. Slack rate limits return `429` with a
+        `Retry-After` header, and an unavailable Slack connection returns `503`.
+
+        The response includes the explicit channel, the Organization default available to
+        a sync, and the effective channel after inheritance. A sync's explicit channel
+        takes precedence even if its workspace disconnects. `effective_binding` describes
+        configuration, not delivery health. Names reflect the last channel selection.
+
+        Reading saved settings and removing a channel work even when Slack is disabled.
+        Setting a channel requires Slack to be enabled for your Organization and
+        configured for your deployment. These settings leave email subscribers unchanged.
+
+        Organization members can read saved settings without additional permissions.
+        Changing a sync's channel requires Edit permission on that sync. Changing the
+        global channel requires Edit permission on Organization settings.
+        Organization-scoped credentials are also supported.
+        Read-only API keys can read settings and discover workspace channels but cannot
+        change notification settings.
+
+        Slack authorization and reconnection remain available in Organization settings
+        in the web application.
+
+        Parameters
+        ----------
+        id : str
+            Sync ID
+
+        channel_id : str
+            ID of an eligible Slack channel where Polytomic is invited
+
+        installation_id : str
+            Organization-specific installation ID from the Slack workspace list
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SlackNotificationEnvelope
+            OK
+
+        Examples
+        --------
+        from polytomic import Polytomic
+
+        client = Polytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+        client.model_sync.error_handling.set_slack(
+            id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            channel_id="channel_id",
+            installation_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+        )
+        """
+        _response = self._raw_client.set_slack(
+            id,
+            channel_id=channel_id,
+            installation_id=installation_id,
+            idempotency_key=idempotency_key,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def delete_slack(
+        self,
+        id: str,
+        *,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SlackNotificationEnvelope:
+        """
+        Removes the explicit Slack error notification channel at this scope.
+
+        The Model Sync returns to inheriting the Organization default. `binding` becomes
+        null. If no default exists, `effective_binding` is null and `source` is `none`.
+        Repeated removal has the same effect.
+
+        The response includes the explicit channel, the Organization default available to
+        a sync, and the effective channel after inheritance. A sync's explicit channel
+        takes precedence even if its workspace disconnects. `effective_binding` describes
+        configuration, not delivery health. Names reflect the last channel selection.
+
+        Reading saved settings and removing a channel work even when Slack is disabled.
+        Setting a channel requires Slack to be enabled for your Organization and
+        configured for your deployment. These settings leave email subscribers unchanged.
+
+        Organization members can read saved settings without additional permissions.
+        Changing a sync's channel requires Edit permission on that sync. Changing the
+        global channel requires Edit permission on Organization settings.
+        Organization-scoped credentials are also supported.
+        Read-only API keys can read settings and discover workspace channels but cannot
+        change notification settings.
+
+        Slack authorization and reconnection remain available in Organization settings
+        in the web application.
+
+        Parameters
+        ----------
+        id : str
+            Sync ID
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SlackNotificationEnvelope
+            OK
+
+        Examples
+        --------
+        from polytomic import Polytomic
+
+        client = Polytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+        client.model_sync.error_handling.delete_slack(
+            id="248df4b7-aa70-47b8-a036-33ac447e668d",
+        )
+        """
+        _response = self._raw_client.delete_slack(id, idempotency_key=idempotency_key, request_options=request_options)
         return _response.data
 
 
@@ -249,5 +453,234 @@ class AsyncErrorHandlingClient:
             warning_notifications=warning_notifications,
             idempotency_key=idempotency_key,
             request_options=request_options,
+        )
+        return _response.data
+
+    async def get_slack(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> SlackNotificationEnvelope:
+        """
+        Returns the Slack error notification channel and its inheritance settings.
+
+        With no explicit channel, the Model Sync inherits the Organization default.
+        `source` is `sync`, `organization`, or `none` according to the effective selection.
+
+        The response includes the explicit channel, the Organization default available to
+        a sync, and the effective channel after inheritance. A sync's explicit channel
+        takes precedence even if its workspace disconnects. `effective_binding` describes
+        configuration, not delivery health. Names reflect the last channel selection.
+
+        Reading saved settings and removing a channel work even when Slack is disabled.
+        Setting a channel requires Slack to be enabled for your Organization and
+        configured for your deployment. These settings leave email subscribers unchanged.
+
+        Organization members can read saved settings without additional permissions.
+        Changing a sync's channel requires Edit permission on that sync. Changing the
+        global channel requires Edit permission on Organization settings.
+        Organization-scoped credentials are also supported.
+        Read-only API keys can read settings and discover workspace channels but cannot
+        change notification settings.
+
+        Slack authorization and reconnection remain available in Organization settings
+        in the web application.
+
+        Parameters
+        ----------
+        id : str
+            Sync ID
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SlackNotificationEnvelope
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from polytomic import AsyncPolytomic
+
+        client = AsyncPolytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.model_sync.error_handling.get_slack(
+                id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_slack(id, request_options=request_options)
+        return _response.data
+
+    async def set_slack(
+        self,
+        id: str,
+        *,
+        channel_id: str,
+        installation_id: str,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SlackNotificationEnvelope:
+        """
+        Replaces the Slack error notification channel at this scope.
+
+        Send both `installation_id` and `channel_id` to select an explicit channel for
+        this Model Sync. Polytomic validates the channel before replacing the selection.
+        Failed validation leaves the current channel unchanged. The Organization default
+        and other syncs are unchanged.
+
+        A missing installation returns `404`; a disconnected installation returns `409`.
+        An ineligible channel returns `400`. Slack rate limits return `429` with a
+        `Retry-After` header, and an unavailable Slack connection returns `503`.
+
+        The response includes the explicit channel, the Organization default available to
+        a sync, and the effective channel after inheritance. A sync's explicit channel
+        takes precedence even if its workspace disconnects. `effective_binding` describes
+        configuration, not delivery health. Names reflect the last channel selection.
+
+        Reading saved settings and removing a channel work even when Slack is disabled.
+        Setting a channel requires Slack to be enabled for your Organization and
+        configured for your deployment. These settings leave email subscribers unchanged.
+
+        Organization members can read saved settings without additional permissions.
+        Changing a sync's channel requires Edit permission on that sync. Changing the
+        global channel requires Edit permission on Organization settings.
+        Organization-scoped credentials are also supported.
+        Read-only API keys can read settings and discover workspace channels but cannot
+        change notification settings.
+
+        Slack authorization and reconnection remain available in Organization settings
+        in the web application.
+
+        Parameters
+        ----------
+        id : str
+            Sync ID
+
+        channel_id : str
+            ID of an eligible Slack channel where Polytomic is invited
+
+        installation_id : str
+            Organization-specific installation ID from the Slack workspace list
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SlackNotificationEnvelope
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from polytomic import AsyncPolytomic
+
+        client = AsyncPolytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.model_sync.error_handling.set_slack(
+                id="248df4b7-aa70-47b8-a036-33ac447e668d",
+                channel_id="channel_id",
+                installation_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.set_slack(
+            id,
+            channel_id=channel_id,
+            installation_id=installation_id,
+            idempotency_key=idempotency_key,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def delete_slack(
+        self,
+        id: str,
+        *,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SlackNotificationEnvelope:
+        """
+        Removes the explicit Slack error notification channel at this scope.
+
+        The Model Sync returns to inheriting the Organization default. `binding` becomes
+        null. If no default exists, `effective_binding` is null and `source` is `none`.
+        Repeated removal has the same effect.
+
+        The response includes the explicit channel, the Organization default available to
+        a sync, and the effective channel after inheritance. A sync's explicit channel
+        takes precedence even if its workspace disconnects. `effective_binding` describes
+        configuration, not delivery health. Names reflect the last channel selection.
+
+        Reading saved settings and removing a channel work even when Slack is disabled.
+        Setting a channel requires Slack to be enabled for your Organization and
+        configured for your deployment. These settings leave email subscribers unchanged.
+
+        Organization members can read saved settings without additional permissions.
+        Changing a sync's channel requires Edit permission on that sync. Changing the
+        global channel requires Edit permission on Organization settings.
+        Organization-scoped credentials are also supported.
+        Read-only API keys can read settings and discover workspace channels but cannot
+        change notification settings.
+
+        Slack authorization and reconnection remain available in Organization settings
+        in the web application.
+
+        Parameters
+        ----------
+        id : str
+            Sync ID
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SlackNotificationEnvelope
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from polytomic import AsyncPolytomic
+
+        client = AsyncPolytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.model_sync.error_handling.delete_slack(
+                id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.delete_slack(
+            id, idempotency_key=idempotency_key, request_options=request_options
         )
         return _response.data

@@ -550,6 +550,7 @@ class RawConnectionsClient:
         *,
         name: str,
         access: typing.Optional[typing.Sequence[ConnectAccessLevel]] = OMIT,
+        configuration: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         connection: typing.Optional[str] = OMIT,
         dark: typing.Optional[bool] = OMIT,
         organization_id: typing.Optional[str] = OMIT,
@@ -570,6 +571,12 @@ class RawConnectionsClient:
 
         Each session can create or reconnect one Connection.
 
+        To set fields before Connect opens, send `configuration` with a single-entry
+        `whitelist` for a new Connection. Connect hides the fields you supply and asks
+        for any remaining fields. For example, to select the Data Manager API for
+        Google Ads, send `whitelist: ["googleads"]` and
+        `configuration: {"use_data_manager_apis": true}`.
+
         See also:
 
         - [Embedding authentication](../../../guides/embedding-authentication), a guide to using Polytomic Connect.
@@ -581,6 +588,9 @@ class RawConnectionsClient:
 
         access : typing.Optional[typing.Sequence[ConnectAccessLevel]]
             Access levels the new connection requests: ["read"] for read-only access, or ["read", "write"] for full access, the default. Only some connection types support read-only access.
+
+        configuration : typing.Optional[typing.Dict[str, typing.Any]]
+            Partial, non-credential configuration for a new connection of exactly one type. The supplied fields are locked and hidden in Connect.
 
         connection : typing.Optional[str]
             The id of an existing connection to update
@@ -621,6 +631,7 @@ class RawConnectionsClient:
             method="POST",
             json={
                 "access": access,
+                "configuration": configuration,
                 "connection": connection,
                 "dark": dark,
                 "name": name,
@@ -648,6 +659,17 @@ class RawConnectionsClient:
                     ),
                 )
                 return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 401:
                 raise UnauthorizedError(
                     headers=dict(_response.headers),
@@ -2011,6 +2033,7 @@ class AsyncRawConnectionsClient:
         *,
         name: str,
         access: typing.Optional[typing.Sequence[ConnectAccessLevel]] = OMIT,
+        configuration: typing.Optional[typing.Dict[str, typing.Any]] = OMIT,
         connection: typing.Optional[str] = OMIT,
         dark: typing.Optional[bool] = OMIT,
         organization_id: typing.Optional[str] = OMIT,
@@ -2031,6 +2054,12 @@ class AsyncRawConnectionsClient:
 
         Each session can create or reconnect one Connection.
 
+        To set fields before Connect opens, send `configuration` with a single-entry
+        `whitelist` for a new Connection. Connect hides the fields you supply and asks
+        for any remaining fields. For example, to select the Data Manager API for
+        Google Ads, send `whitelist: ["googleads"]` and
+        `configuration: {"use_data_manager_apis": true}`.
+
         See also:
 
         - [Embedding authentication](../../../guides/embedding-authentication), a guide to using Polytomic Connect.
@@ -2042,6 +2071,9 @@ class AsyncRawConnectionsClient:
 
         access : typing.Optional[typing.Sequence[ConnectAccessLevel]]
             Access levels the new connection requests: ["read"] for read-only access, or ["read", "write"] for full access, the default. Only some connection types support read-only access.
+
+        configuration : typing.Optional[typing.Dict[str, typing.Any]]
+            Partial, non-credential configuration for a new connection of exactly one type. The supplied fields are locked and hidden in Connect.
 
         connection : typing.Optional[str]
             The id of an existing connection to update
@@ -2082,6 +2114,7 @@ class AsyncRawConnectionsClient:
             method="POST",
             json={
                 "access": access,
+                "configuration": configuration,
                 "connection": connection,
                 "dark": dark,
                 "name": name,
@@ -2109,6 +2142,17 @@ class AsyncRawConnectionsClient:
                     ),
                 )
                 return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 401:
                 raise UnauthorizedError(
                     headers=dict(_response.headers),

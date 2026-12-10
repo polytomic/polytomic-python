@@ -9,12 +9,12 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class IdentityCredentialSupportAccessSchema(UniversalBaseModel):
     request_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Approved support access request ID
+    Support access request ID
     """
 
     support_user_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Active support user backing this grant
+    Active support user backing a staff-approved grant
     """
 
     if IS_PYDANTIC_V2:

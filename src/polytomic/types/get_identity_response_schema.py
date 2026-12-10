@@ -58,6 +58,11 @@ class GetIdentityResponseSchema(UniversalBaseModel):
     The name of the organization the caller belongs to
     """
 
+    partner_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The ID of the authenticated partner
+    """
+
     role: typing.Optional[str] = pydantic.Field(default=None)
     """
     Deprecated legacy role name. Populated only for user callers.

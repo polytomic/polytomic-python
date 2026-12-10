@@ -21,6 +21,11 @@ class EventingSyncFailedEvent(UniversalBaseModel):
     Execution ID
     """
 
+    logs_url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Endpoint returning the index of record logs produced by this execution, including any record errors. Record logs are written as the execution finishes, so the index can be empty for a few seconds after this event.
+    """
+
     organization_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Organization ID

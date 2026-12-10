@@ -5,10 +5,10 @@
   "generatorConfig": {
     "client_class_name": "Polytomic"
   },
-  "originGitCommit": "29c7c145ac6df9d5391783204bf7bf934f92e3d5",
+  "originGitCommit": "0c41c9d11be7a4cc80b5284a426fede274736715",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "25.9.14",
+  "requestedVersion": "25.10.1",
   "ciProvider": "github",
-  "sdkVersion": "25.9.14"
+  "sdkVersion": "25.10.1"
 }

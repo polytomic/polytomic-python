@@ -181,7 +181,8 @@ class RawBulkSyncClient:
           source objects automatically.
         - `automatically_add_new_fields` defaults to enabling newly discovered fields
           on already selected objects.
-        - `normalize_names` defaults to enabled.
+        - `normalize_names` defaults to enabled, or to the only value the destination
+          supports. `legacy` cannot be selected for a new sync.
 
         ## Scheduling
 
@@ -475,9 +476,10 @@ class RawBulkSyncClient:
         Updates an existing bulk sync's top-level configuration.
 
         Updating a bulk sync is a **full replacement** of the sync's top-level
-        configuration. Every field in the request body is written to the sync; any
-        field you omit is cleared or reset to its default value. An empty or omitted
-        `policies` list leaves the sync's current policies unchanged.
+        configuration. Every field in the request body is written to the sync, and
+        any field you omit is cleared or reset to its default value. There are two
+        exceptions: an omitted `normalize_names` keeps its current value, and an empty
+        or omitted `policies` list leaves the sync's current policies unchanged.
 
         To make a partial change — for example, toggling `active` or swapping a
         schedule — fetch the current sync with
@@ -489,14 +491,17 @@ class RawBulkSyncClient:
         Changes to source or destination configuration take effect on the sync's
         next execution.
 
-        Because omitted fields are reset to their defaults, the discovery and
-        naming options behave the same as on create when left out:
+        Because omitted fields are reset to their defaults, the discovery
+        options behave the same as on create when left out:
 
         - `automatically_add_new_objects` resets to not enabling newly discovered
           source objects automatically.
         - `automatically_add_new_fields` resets to enabling newly discovered
           fields on already selected objects.
-        - `normalize_names` resets to enabled.
+
+        A sync already set to `legacy` can keep it, but no other sync can be changed to
+        `legacy`. If the destination supports only one `normalize_names` value, any
+        update applies it, which can recompute destination table and field names.
 
         Send the existing values explicitly if you want to preserve a non-default or
         non-empty setting.
@@ -1559,7 +1564,8 @@ class AsyncRawBulkSyncClient:
           source objects automatically.
         - `automatically_add_new_fields` defaults to enabling newly discovered fields
           on already selected objects.
-        - `normalize_names` defaults to enabled.
+        - `normalize_names` defaults to enabled, or to the only value the destination
+          supports. `legacy` cannot be selected for a new sync.
 
         ## Scheduling
 
@@ -1853,9 +1859,10 @@ class AsyncRawBulkSyncClient:
         Updates an existing bulk sync's top-level configuration.
 
         Updating a bulk sync is a **full replacement** of the sync's top-level
-        configuration. Every field in the request body is written to the sync; any
-        field you omit is cleared or reset to its default value. An empty or omitted
-        `policies` list leaves the sync's current policies unchanged.
+        configuration. Every field in the request body is written to the sync, and
+        any field you omit is cleared or reset to its default value. There are two
+        exceptions: an omitted `normalize_names` keeps its current value, and an empty
+        or omitted `policies` list leaves the sync's current policies unchanged.
 
         To make a partial change — for example, toggling `active` or swapping a
         schedule — fetch the current sync with
@@ -1867,14 +1874,17 @@ class AsyncRawBulkSyncClient:
         Changes to source or destination configuration take effect on the sync's
         next execution.
 
-        Because omitted fields are reset to their defaults, the discovery and
-        naming options behave the same as on create when left out:
+        Because omitted fields are reset to their defaults, the discovery
+        options behave the same as on create when left out:
 
         - `automatically_add_new_objects` resets to not enabling newly discovered
           source objects automatically.
         - `automatically_add_new_fields` resets to enabling newly discovered
           fields on already selected objects.
-        - `normalize_names` resets to enabled.
+
+        A sync already set to `legacy` can keep it, but no other sync can be changed to
+        `legacy`. If the destination supports only one `normalize_names` value, any
+        update applies it, which can recompute destination table and field names.
 
         Send the existing values explicitly if you want to preserve a non-default or
         non-empty setting.

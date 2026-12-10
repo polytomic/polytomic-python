@@ -12,12 +12,18 @@ from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
 from ..core.serialization import convert_and_respect_annotation_metadata
 from ..errors.bad_request_error import BadRequestError
+from ..errors.conflict_error import ConflictError
 from ..errors.forbidden_error import ForbiddenError
 from ..errors.internal_server_error import InternalServerError
 from ..errors.not_found_error import NotFoundError
 from ..types.api_error import ApiError as types_api_error_ApiError
 from ..types.bulk_sync_source_schema_envelope import BulkSyncSourceSchemaEnvelope
 from ..types.bulk_sync_source_status_envelope import BulkSyncSourceStatusEnvelope
+from ..types.custom_report_dataset_list_envelope import CustomReportDatasetListEnvelope
+from ..types.custom_report_envelope import CustomReportEnvelope
+from ..types.custom_report_field_list_envelope import CustomReportFieldListEnvelope
+from ..types.custom_report_list_envelope import CustomReportListEnvelope
+from ..types.custom_report_validation_envelope import CustomReportValidationEnvelope
 from ..types.schema_field_response_envelope import SchemaFieldResponseEnvelope
 from ..types.schema_primary_key_override_input import SchemaPrimaryKeyOverrideInput
 from ..types.schema_records_response_envelope import SchemaRecordsResponseEnvelope
@@ -32,6 +38,946 @@ OMIT = typing.cast(typing.Any, ...)
 class RawSchemasClient:
     def __init__(self, *, client_wrapper: SyncClientWrapper):
         self._client_wrapper = client_wrapper
+
+    def list_custom_reports(
+        self, connection_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[CustomReportListEnvelope]:
+        """
+        Lists the custom reports defined on a connection.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[CustomReportListEnvelope]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"api/connections/{encode_path_param(connection_id)}/custom-reports",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CustomReportListEnvelope,
+                    parse_obj_as(
+                        type_=CustomReportListEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    def create_custom_report(
+        self,
+        connection_id: str,
+        *,
+        name: str,
+        dataset: typing.Optional[str] = OMIT,
+        fields: typing.Optional[typing.Sequence[str]] = OMIT,
+        time_field: typing.Optional[str] = OMIT,
+        time_granularity: typing.Optional[str] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[CustomReportEnvelope]:
+        """
+        Creates a custom report and lists it as a schema on the connection.
+
+        A saved report is listed as a schema on the connection, so a bulk sync selects
+        it like any other schema. Its `schema_id` is derived from the report's name,
+        such as `custom_report_daily_clicks` for "Daily clicks", and destinations name
+        its table after it. The name must contain at least one ASCII letter or digit to
+        derive the ID from. When another report on the connection already has that ID,
+        the new report gets the first free numbered ID, such as
+        `custom_report_daily_clicks_2`. The ID never changes afterwards, even when the
+        report is renamed. The dataset cannot change either; create a new report to
+        change it.
+
+        To build a definition:
+
+        1. Call [List datasets](../../../../api-reference/schemas/list-custom-report-datasets)
+           to choose a dataset and a time breakdown.
+        2. Call [List fields](../../../../api-reference/schemas/list-custom-report-fields) for
+           that dataset to choose its fields and a time field.
+        3. Optionally call [Validate](../../../../api-reference/schemas/validate-custom-report)
+           to check the definition before saving it.
+
+        Until the connection's schemas have been listed for the first time the request
+        returns `409`; retry shortly.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        name : str
+            Display name of the report
+
+        dataset : typing.Optional[str]
+            Dataset the report is built on. Cannot change after creation. Omit to use the connection's default dataset on create, or to keep the report's dataset on update.
+
+        fields : typing.Optional[typing.Sequence[str]]
+            IDs of the fields the report includes as columns, in order. The server works out from each field's kind which of them the report groups rows by; see breakdowns in the response.
+
+        time_field : typing.Optional[str]
+            Field the report is windowed and keyed on. Omit for running totals.
+
+        time_granularity : typing.Optional[str]
+            Grain of the time field, such as day or hour, where the platform distinguishes one
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[CustomReportEnvelope]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"api/connections/{encode_path_param(connection_id)}/custom-reports",
+            method="POST",
+            json={
+                "dataset": dataset,
+                "fields": fields,
+                "name": name,
+                "time_field": time_field,
+                "time_granularity": time_granularity,
+            },
+            headers={
+                "content-type": "application/json",
+                "Idempotency-Key": str(idempotency_key) if idempotency_key is not None else None,
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CustomReportEnvelope,
+                    parse_obj_as(
+                        type_=CustomReportEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    def list_custom_report_datasets(
+        self, connection_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[CustomReportDatasetListEnvelope]:
+        """
+        Lists the datasets a custom report on the connection may be built on.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[CustomReportDatasetListEnvelope]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"api/connections/{encode_path_param(connection_id)}/custom-reports/datasets",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CustomReportDatasetListEnvelope,
+                    parse_obj_as(
+                        type_=CustomReportDatasetListEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    def list_custom_report_fields(
+        self, connection_id: str, *, dataset: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[CustomReportFieldListEnvelope]:
+        """
+        Lists a dataset's fields for building custom reports.
+
+        A report lists every field it includes in `fields`. Each field's `kind` says
+        how it shapes the report:
+
+        - The report groups its rows by `SEGMENT` fields: it has one row per
+          combination of their values and the time bucket. A saved report lists them
+          as `breakdowns`.
+        - `ATTRIBUTE` fields describe the dataset's entity, such as a campaign's name,
+          and `METRIC` fields are values the report aggregates. Both add columns.
+        - A `TIME` field may be the report's `time_field`.
+
+        `incompatible_with` is symmetric. A field cannot be chosen when any field
+        already chosen lists it, so a client can work out which fields remain
+        available without calling the API again.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        dataset : str
+            Dataset ID, as returned by the list datasets endpoint
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[CustomReportFieldListEnvelope]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"api/connections/{encode_path_param(connection_id)}/custom-reports/fields",
+            method="GET",
+            params={
+                "dataset": dataset,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CustomReportFieldListEnvelope,
+                    parse_obj_as(
+                        type_=CustomReportFieldListEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    def validate_custom_report(
+        self,
+        connection_id: str,
+        *,
+        name: str,
+        dataset: typing.Optional[str] = OMIT,
+        fields: typing.Optional[typing.Sequence[str]] = OMIT,
+        time_field: typing.Optional[str] = OMIT,
+        time_granularity: typing.Optional[str] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[CustomReportValidationEnvelope]:
+        """
+        Checks a custom report definition against the connection's platform without saving it.
+
+        A definition the platform would reject returns `200` with `valid` set to
+        `false` and the reasons in `errors`. Errors that are not about the definition,
+        such as an unsupported connection, return the same status codes as
+        [Create](../../../../../api-reference/schemas/create-custom-report).
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        name : str
+            Display name of the report
+
+        dataset : typing.Optional[str]
+            Dataset the report is built on. Cannot change after creation. Omit to use the connection's default dataset on create, or to keep the report's dataset on update.
+
+        fields : typing.Optional[typing.Sequence[str]]
+            IDs of the fields the report includes as columns, in order. The server works out from each field's kind which of them the report groups rows by; see breakdowns in the response.
+
+        time_field : typing.Optional[str]
+            Field the report is windowed and keyed on. Omit for running totals.
+
+        time_granularity : typing.Optional[str]
+            Grain of the time field, such as day or hour, where the platform distinguishes one
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[CustomReportValidationEnvelope]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"api/connections/{encode_path_param(connection_id)}/custom-reports/validate",
+            method="POST",
+            json={
+                "dataset": dataset,
+                "fields": fields,
+                "name": name,
+                "time_field": time_field,
+                "time_granularity": time_granularity,
+            },
+            headers={
+                "content-type": "application/json",
+                "Idempotency-Key": str(idempotency_key) if idempotency_key is not None else None,
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CustomReportValidationEnvelope,
+                    parse_obj_as(
+                        type_=CustomReportValidationEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    def get_custom_report(
+        self, connection_id: str, report_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[CustomReportEnvelope]:
+        """
+        Returns one custom report on a connection.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        report_id : str
+            Unique identifier of the custom report
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[CustomReportEnvelope]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"api/connections/{encode_path_param(connection_id)}/custom-reports/{encode_path_param(report_id)}",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CustomReportEnvelope,
+                    parse_obj_as(
+                        type_=CustomReportEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    def update_custom_report(
+        self,
+        connection_id: str,
+        report_id: str,
+        *,
+        name: str,
+        dataset: typing.Optional[str] = OMIT,
+        fields: typing.Optional[typing.Sequence[str]] = OMIT,
+        time_field: typing.Optional[str] = OMIT,
+        time_granularity: typing.Optional[str] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[CustomReportEnvelope]:
+        """
+        Replaces a custom report's name, fields, and time field.
+
+        Send the whole definition; it replaces the saved one. Renaming a report keeps
+        its `schema_id`. `dataset` must match the report's dataset or be omitted. The
+        report's schema is refreshed after it is saved, so the next sync usually
+        receives the new fields. If that refresh fails, the report is still saved and
+        its schema is updated by the connection's next scheduled schema refresh.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        report_id : str
+            Unique identifier of the custom report
+
+        name : str
+            Display name of the report
+
+        dataset : typing.Optional[str]
+            Dataset the report is built on. Cannot change after creation. Omit to use the connection's default dataset on create, or to keep the report's dataset on update.
+
+        fields : typing.Optional[typing.Sequence[str]]
+            IDs of the fields the report includes as columns, in order. The server works out from each field's kind which of them the report groups rows by; see breakdowns in the response.
+
+        time_field : typing.Optional[str]
+            Field the report is windowed and keyed on. Omit for running totals.
+
+        time_granularity : typing.Optional[str]
+            Grain of the time field, such as day or hour, where the platform distinguishes one
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[CustomReportEnvelope]
+            OK
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"api/connections/{encode_path_param(connection_id)}/custom-reports/{encode_path_param(report_id)}",
+            method="PUT",
+            json={
+                "dataset": dataset,
+                "fields": fields,
+                "name": name,
+                "time_field": time_field,
+                "time_granularity": time_granularity,
+            },
+            headers={
+                "content-type": "application/json",
+                "Idempotency-Key": str(idempotency_key) if idempotency_key is not None else None,
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CustomReportEnvelope,
+                    parse_obj_as(
+                        type_=CustomReportEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    def remove_custom_report(
+        self,
+        connection_id: str,
+        report_id: str,
+        *,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[None]:
+        """
+        Deletes a custom report and removes its schema from the connection.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        report_id : str
+            Unique identifier of the custom report
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[None]
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"api/connections/{encode_path_param(connection_id)}/custom-reports/{encode_path_param(report_id)}",
+            method="DELETE",
+            headers={
+                "Idempotency-Key": str(idempotency_key) if idempotency_key is not None else None,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return HttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
 
     def upsert_field(
         self,
@@ -950,6 +1896,946 @@ class RawSchemasClient:
 class AsyncRawSchemasClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
         self._client_wrapper = client_wrapper
+
+    async def list_custom_reports(
+        self, connection_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[CustomReportListEnvelope]:
+        """
+        Lists the custom reports defined on a connection.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[CustomReportListEnvelope]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"api/connections/{encode_path_param(connection_id)}/custom-reports",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CustomReportListEnvelope,
+                    parse_obj_as(
+                        type_=CustomReportListEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    async def create_custom_report(
+        self,
+        connection_id: str,
+        *,
+        name: str,
+        dataset: typing.Optional[str] = OMIT,
+        fields: typing.Optional[typing.Sequence[str]] = OMIT,
+        time_field: typing.Optional[str] = OMIT,
+        time_granularity: typing.Optional[str] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[CustomReportEnvelope]:
+        """
+        Creates a custom report and lists it as a schema on the connection.
+
+        A saved report is listed as a schema on the connection, so a bulk sync selects
+        it like any other schema. Its `schema_id` is derived from the report's name,
+        such as `custom_report_daily_clicks` for "Daily clicks", and destinations name
+        its table after it. The name must contain at least one ASCII letter or digit to
+        derive the ID from. When another report on the connection already has that ID,
+        the new report gets the first free numbered ID, such as
+        `custom_report_daily_clicks_2`. The ID never changes afterwards, even when the
+        report is renamed. The dataset cannot change either; create a new report to
+        change it.
+
+        To build a definition:
+
+        1. Call [List datasets](../../../../api-reference/schemas/list-custom-report-datasets)
+           to choose a dataset and a time breakdown.
+        2. Call [List fields](../../../../api-reference/schemas/list-custom-report-fields) for
+           that dataset to choose its fields and a time field.
+        3. Optionally call [Validate](../../../../api-reference/schemas/validate-custom-report)
+           to check the definition before saving it.
+
+        Until the connection's schemas have been listed for the first time the request
+        returns `409`; retry shortly.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        name : str
+            Display name of the report
+
+        dataset : typing.Optional[str]
+            Dataset the report is built on. Cannot change after creation. Omit to use the connection's default dataset on create, or to keep the report's dataset on update.
+
+        fields : typing.Optional[typing.Sequence[str]]
+            IDs of the fields the report includes as columns, in order. The server works out from each field's kind which of them the report groups rows by; see breakdowns in the response.
+
+        time_field : typing.Optional[str]
+            Field the report is windowed and keyed on. Omit for running totals.
+
+        time_granularity : typing.Optional[str]
+            Grain of the time field, such as day or hour, where the platform distinguishes one
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[CustomReportEnvelope]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"api/connections/{encode_path_param(connection_id)}/custom-reports",
+            method="POST",
+            json={
+                "dataset": dataset,
+                "fields": fields,
+                "name": name,
+                "time_field": time_field,
+                "time_granularity": time_granularity,
+            },
+            headers={
+                "content-type": "application/json",
+                "Idempotency-Key": str(idempotency_key) if idempotency_key is not None else None,
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CustomReportEnvelope,
+                    parse_obj_as(
+                        type_=CustomReportEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    async def list_custom_report_datasets(
+        self, connection_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[CustomReportDatasetListEnvelope]:
+        """
+        Lists the datasets a custom report on the connection may be built on.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[CustomReportDatasetListEnvelope]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"api/connections/{encode_path_param(connection_id)}/custom-reports/datasets",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CustomReportDatasetListEnvelope,
+                    parse_obj_as(
+                        type_=CustomReportDatasetListEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    async def list_custom_report_fields(
+        self, connection_id: str, *, dataset: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[CustomReportFieldListEnvelope]:
+        """
+        Lists a dataset's fields for building custom reports.
+
+        A report lists every field it includes in `fields`. Each field's `kind` says
+        how it shapes the report:
+
+        - The report groups its rows by `SEGMENT` fields: it has one row per
+          combination of their values and the time bucket. A saved report lists them
+          as `breakdowns`.
+        - `ATTRIBUTE` fields describe the dataset's entity, such as a campaign's name,
+          and `METRIC` fields are values the report aggregates. Both add columns.
+        - A `TIME` field may be the report's `time_field`.
+
+        `incompatible_with` is symmetric. A field cannot be chosen when any field
+        already chosen lists it, so a client can work out which fields remain
+        available without calling the API again.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        dataset : str
+            Dataset ID, as returned by the list datasets endpoint
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[CustomReportFieldListEnvelope]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"api/connections/{encode_path_param(connection_id)}/custom-reports/fields",
+            method="GET",
+            params={
+                "dataset": dataset,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CustomReportFieldListEnvelope,
+                    parse_obj_as(
+                        type_=CustomReportFieldListEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    async def validate_custom_report(
+        self,
+        connection_id: str,
+        *,
+        name: str,
+        dataset: typing.Optional[str] = OMIT,
+        fields: typing.Optional[typing.Sequence[str]] = OMIT,
+        time_field: typing.Optional[str] = OMIT,
+        time_granularity: typing.Optional[str] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[CustomReportValidationEnvelope]:
+        """
+        Checks a custom report definition against the connection's platform without saving it.
+
+        A definition the platform would reject returns `200` with `valid` set to
+        `false` and the reasons in `errors`. Errors that are not about the definition,
+        such as an unsupported connection, return the same status codes as
+        [Create](../../../../../api-reference/schemas/create-custom-report).
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        name : str
+            Display name of the report
+
+        dataset : typing.Optional[str]
+            Dataset the report is built on. Cannot change after creation. Omit to use the connection's default dataset on create, or to keep the report's dataset on update.
+
+        fields : typing.Optional[typing.Sequence[str]]
+            IDs of the fields the report includes as columns, in order. The server works out from each field's kind which of them the report groups rows by; see breakdowns in the response.
+
+        time_field : typing.Optional[str]
+            Field the report is windowed and keyed on. Omit for running totals.
+
+        time_granularity : typing.Optional[str]
+            Grain of the time field, such as day or hour, where the platform distinguishes one
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[CustomReportValidationEnvelope]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"api/connections/{encode_path_param(connection_id)}/custom-reports/validate",
+            method="POST",
+            json={
+                "dataset": dataset,
+                "fields": fields,
+                "name": name,
+                "time_field": time_field,
+                "time_granularity": time_granularity,
+            },
+            headers={
+                "content-type": "application/json",
+                "Idempotency-Key": str(idempotency_key) if idempotency_key is not None else None,
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CustomReportValidationEnvelope,
+                    parse_obj_as(
+                        type_=CustomReportValidationEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    async def get_custom_report(
+        self, connection_id: str, report_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[CustomReportEnvelope]:
+        """
+        Returns one custom report on a connection.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        report_id : str
+            Unique identifier of the custom report
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[CustomReportEnvelope]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"api/connections/{encode_path_param(connection_id)}/custom-reports/{encode_path_param(report_id)}",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CustomReportEnvelope,
+                    parse_obj_as(
+                        type_=CustomReportEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    async def update_custom_report(
+        self,
+        connection_id: str,
+        report_id: str,
+        *,
+        name: str,
+        dataset: typing.Optional[str] = OMIT,
+        fields: typing.Optional[typing.Sequence[str]] = OMIT,
+        time_field: typing.Optional[str] = OMIT,
+        time_granularity: typing.Optional[str] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[CustomReportEnvelope]:
+        """
+        Replaces a custom report's name, fields, and time field.
+
+        Send the whole definition; it replaces the saved one. Renaming a report keeps
+        its `schema_id`. `dataset` must match the report's dataset or be omitted. The
+        report's schema is refreshed after it is saved, so the next sync usually
+        receives the new fields. If that refresh fails, the report is still saved and
+        its schema is updated by the connection's next scheduled schema refresh.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        report_id : str
+            Unique identifier of the custom report
+
+        name : str
+            Display name of the report
+
+        dataset : typing.Optional[str]
+            Dataset the report is built on. Cannot change after creation. Omit to use the connection's default dataset on create, or to keep the report's dataset on update.
+
+        fields : typing.Optional[typing.Sequence[str]]
+            IDs of the fields the report includes as columns, in order. The server works out from each field's kind which of them the report groups rows by; see breakdowns in the response.
+
+        time_field : typing.Optional[str]
+            Field the report is windowed and keyed on. Omit for running totals.
+
+        time_granularity : typing.Optional[str]
+            Grain of the time field, such as day or hour, where the platform distinguishes one
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[CustomReportEnvelope]
+            OK
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"api/connections/{encode_path_param(connection_id)}/custom-reports/{encode_path_param(report_id)}",
+            method="PUT",
+            json={
+                "dataset": dataset,
+                "fields": fields,
+                "name": name,
+                "time_field": time_field,
+                "time_granularity": time_granularity,
+            },
+            headers={
+                "content-type": "application/json",
+                "Idempotency-Key": str(idempotency_key) if idempotency_key is not None else None,
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CustomReportEnvelope,
+                    parse_obj_as(
+                        type_=CustomReportEnvelope,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
+
+    async def remove_custom_report(
+        self,
+        connection_id: str,
+        report_id: str,
+        *,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[None]:
+        """
+        Deletes a custom report and removes its schema from the connection.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        report_id : str
+            Unique identifier of the custom report
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[None]
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"api/connections/{encode_path_param(connection_id)}/custom-reports/{encode_path_param(report_id)}",
+            method="DELETE",
+            headers={
+                "Idempotency-Key": str(idempotency_key) if idempotency_key is not None else None,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return AsyncHttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        types_api_error_ApiError,
+                        parse_obj_as(
+                            type_=types_api_error_ApiError,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise core_api_error_ApiError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.text
+            )
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise core_api_error_ApiError(
+            status_code=_response.status_code, headers=dict(_response.headers), body=_response_json
+        )
 
     async def upsert_field(
         self,

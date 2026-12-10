@@ -6,7 +6,7 @@ license-files = ["LICENSE"]
 
 [tool.poetry]
 name = "polytomic"
-version = "25.9.14"
+version = "25.10.1"
 description = ""
 readme = "README.md"
 authors = []

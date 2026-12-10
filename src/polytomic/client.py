@@ -16,6 +16,7 @@ if typing.TYPE_CHECKING:
     from .events.client import AsyncEventsClient, EventsClient
     from .harbors.client import AsyncHarborsClient, HarborsClient
     from .identity.client import AsyncIdentityClient, IdentityClient
+    from .integrations.client import AsyncIntegrationsClient, IntegrationsClient
     from .jobs.client import AsyncJobsClient, JobsClient
     from .model_sync.client import AsyncModelSyncClient, ModelSyncClient
     from .models.client import AsyncModelsClient, ModelsClient
@@ -121,8 +122,8 @@ class Polytomic:
         )
         self._bulk_sync: typing.Optional[BulkSyncClient] = None
         self._connections: typing.Optional[ConnectionsClient] = None
-        self._query_runner: typing.Optional[QueryRunnerClient] = None
         self._schemas: typing.Optional[SchemasClient] = None
+        self._query_runner: typing.Optional[QueryRunnerClient] = None
         self._models: typing.Optional[ModelsClient] = None
         self._model_sync: typing.Optional[ModelSyncClient] = None
         self._entities: typing.Optional[EntitiesClient] = None
@@ -137,6 +138,7 @@ class Polytomic:
         self._record_view_links: typing.Optional[RecordViewLinksClient] = None
         self._temporary_credentials: typing.Optional[TemporaryCredentialsClient] = None
         self._webhooks: typing.Optional[WebhooksClient] = None
+        self._integrations: typing.Optional[IntegrationsClient] = None
         self._permissions: typing.Optional[PermissionsClient] = None
 
     @property
@@ -156,20 +158,20 @@ class Polytomic:
         return self._connections
 
     @property
-    def query_runner(self):
-        if self._query_runner is None:
-            from .query_runner.client import QueryRunnerClient  # noqa: E402
-
-            self._query_runner = QueryRunnerClient(client_wrapper=self._client_wrapper)
-        return self._query_runner
-
-    @property
     def schemas(self):
         if self._schemas is None:
             from .schemas.client import SchemasClient  # noqa: E402
 
             self._schemas = SchemasClient(client_wrapper=self._client_wrapper)
         return self._schemas
+
+    @property
+    def query_runner(self):
+        if self._query_runner is None:
+            from .query_runner.client import QueryRunnerClient  # noqa: E402
+
+            self._query_runner = QueryRunnerClient(client_wrapper=self._client_wrapper)
+        return self._query_runner
 
     @property
     def models(self):
@@ -282,6 +284,14 @@ class Polytomic:
 
             self._webhooks = WebhooksClient(client_wrapper=self._client_wrapper)
         return self._webhooks
+
+    @property
+    def integrations(self):
+        if self._integrations is None:
+            from .integrations.client import IntegrationsClient  # noqa: E402
+
+            self._integrations = IntegrationsClient(client_wrapper=self._client_wrapper)
+        return self._integrations
 
     @property
     def permissions(self):
@@ -403,8 +413,8 @@ class AsyncPolytomic:
         )
         self._bulk_sync: typing.Optional[AsyncBulkSyncClient] = None
         self._connections: typing.Optional[AsyncConnectionsClient] = None
-        self._query_runner: typing.Optional[AsyncQueryRunnerClient] = None
         self._schemas: typing.Optional[AsyncSchemasClient] = None
+        self._query_runner: typing.Optional[AsyncQueryRunnerClient] = None
         self._models: typing.Optional[AsyncModelsClient] = None
         self._model_sync: typing.Optional[AsyncModelSyncClient] = None
         self._entities: typing.Optional[AsyncEntitiesClient] = None
@@ -419,6 +429,7 @@ class AsyncPolytomic:
         self._record_view_links: typing.Optional[AsyncRecordViewLinksClient] = None
         self._temporary_credentials: typing.Optional[AsyncTemporaryCredentialsClient] = None
         self._webhooks: typing.Optional[AsyncWebhooksClient] = None
+        self._integrations: typing.Optional[AsyncIntegrationsClient] = None
         self._permissions: typing.Optional[AsyncPermissionsClient] = None
 
     @property
@@ -438,20 +449,20 @@ class AsyncPolytomic:
         return self._connections
 
     @property
-    def query_runner(self):
-        if self._query_runner is None:
-            from .query_runner.client import AsyncQueryRunnerClient  # noqa: E402
-
-            self._query_runner = AsyncQueryRunnerClient(client_wrapper=self._client_wrapper)
-        return self._query_runner
-
-    @property
     def schemas(self):
         if self._schemas is None:
             from .schemas.client import AsyncSchemasClient  # noqa: E402
 
             self._schemas = AsyncSchemasClient(client_wrapper=self._client_wrapper)
         return self._schemas
+
+    @property
+    def query_runner(self):
+        if self._query_runner is None:
+            from .query_runner.client import AsyncQueryRunnerClient  # noqa: E402
+
+            self._query_runner = AsyncQueryRunnerClient(client_wrapper=self._client_wrapper)
+        return self._query_runner
 
     @property
     def models(self):
@@ -564,6 +575,14 @@ class AsyncPolytomic:
 
             self._webhooks = AsyncWebhooksClient(client_wrapper=self._client_wrapper)
         return self._webhooks
+
+    @property
+    def integrations(self):
+        if self._integrations is None:
+            from .integrations.client import AsyncIntegrationsClient  # noqa: E402
+
+            self._integrations = AsyncIntegrationsClient(client_wrapper=self._client_wrapper)
+        return self._integrations
 
     @property
     def permissions(self):

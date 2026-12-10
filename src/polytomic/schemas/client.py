@@ -6,6 +6,11 @@ from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from ..types.bulk_sync_source_schema_envelope import BulkSyncSourceSchemaEnvelope
 from ..types.bulk_sync_source_status_envelope import BulkSyncSourceStatusEnvelope
+from ..types.custom_report_dataset_list_envelope import CustomReportDatasetListEnvelope
+from ..types.custom_report_envelope import CustomReportEnvelope
+from ..types.custom_report_field_list_envelope import CustomReportFieldListEnvelope
+from ..types.custom_report_list_envelope import CustomReportListEnvelope
+from ..types.custom_report_validation_envelope import CustomReportValidationEnvelope
 from ..types.schema_field_response_envelope import SchemaFieldResponseEnvelope
 from ..types.schema_primary_key_override_input import SchemaPrimaryKeyOverrideInput
 from ..types.schema_records_response_envelope import SchemaRecordsResponseEnvelope
@@ -31,6 +36,464 @@ class SchemasClient:
         RawSchemasClient
         """
         return self._raw_client
+
+    def list_custom_reports(
+        self, connection_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> CustomReportListEnvelope:
+        """
+        Lists the custom reports defined on a connection.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CustomReportListEnvelope
+            OK
+
+        Examples
+        --------
+        from polytomic import Polytomic
+
+        client = Polytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+        client.schemas.list_custom_reports(
+            connection_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+        )
+        """
+        _response = self._raw_client.list_custom_reports(connection_id, request_options=request_options)
+        return _response.data
+
+    def create_custom_report(
+        self,
+        connection_id: str,
+        *,
+        name: str,
+        dataset: typing.Optional[str] = OMIT,
+        fields: typing.Optional[typing.Sequence[str]] = OMIT,
+        time_field: typing.Optional[str] = OMIT,
+        time_granularity: typing.Optional[str] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CustomReportEnvelope:
+        """
+        Creates a custom report and lists it as a schema on the connection.
+
+        A saved report is listed as a schema on the connection, so a bulk sync selects
+        it like any other schema. Its `schema_id` is derived from the report's name,
+        such as `custom_report_daily_clicks` for "Daily clicks", and destinations name
+        its table after it. The name must contain at least one ASCII letter or digit to
+        derive the ID from. When another report on the connection already has that ID,
+        the new report gets the first free numbered ID, such as
+        `custom_report_daily_clicks_2`. The ID never changes afterwards, even when the
+        report is renamed. The dataset cannot change either; create a new report to
+        change it.
+
+        To build a definition:
+
+        1. Call [List datasets](../../../../api-reference/schemas/list-custom-report-datasets)
+           to choose a dataset and a time breakdown.
+        2. Call [List fields](../../../../api-reference/schemas/list-custom-report-fields) for
+           that dataset to choose its fields and a time field.
+        3. Optionally call [Validate](../../../../api-reference/schemas/validate-custom-report)
+           to check the definition before saving it.
+
+        Until the connection's schemas have been listed for the first time the request
+        returns `409`; retry shortly.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        name : str
+            Display name of the report
+
+        dataset : typing.Optional[str]
+            Dataset the report is built on. Cannot change after creation. Omit to use the connection's default dataset on create, or to keep the report's dataset on update.
+
+        fields : typing.Optional[typing.Sequence[str]]
+            IDs of the fields the report includes as columns, in order. The server works out from each field's kind which of them the report groups rows by; see breakdowns in the response.
+
+        time_field : typing.Optional[str]
+            Field the report is windowed and keyed on. Omit for running totals.
+
+        time_granularity : typing.Optional[str]
+            Grain of the time field, such as day or hour, where the platform distinguishes one
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CustomReportEnvelope
+            OK
+
+        Examples
+        --------
+        from polytomic import Polytomic
+
+        client = Polytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+        client.schemas.create_custom_report(
+            connection_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            fields=["segments.device", "campaign.name", "metrics.clicks"],
+            name="Daily campaign clicks",
+        )
+        """
+        _response = self._raw_client.create_custom_report(
+            connection_id,
+            name=name,
+            dataset=dataset,
+            fields=fields,
+            time_field=time_field,
+            time_granularity=time_granularity,
+            idempotency_key=idempotency_key,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def list_custom_report_datasets(
+        self, connection_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> CustomReportDatasetListEnvelope:
+        """
+        Lists the datasets a custom report on the connection may be built on.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CustomReportDatasetListEnvelope
+            OK
+
+        Examples
+        --------
+        from polytomic import Polytomic
+
+        client = Polytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+        client.schemas.list_custom_report_datasets(
+            connection_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+        )
+        """
+        _response = self._raw_client.list_custom_report_datasets(connection_id, request_options=request_options)
+        return _response.data
+
+    def list_custom_report_fields(
+        self, connection_id: str, *, dataset: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> CustomReportFieldListEnvelope:
+        """
+        Lists a dataset's fields for building custom reports.
+
+        A report lists every field it includes in `fields`. Each field's `kind` says
+        how it shapes the report:
+
+        - The report groups its rows by `SEGMENT` fields: it has one row per
+          combination of their values and the time bucket. A saved report lists them
+          as `breakdowns`.
+        - `ATTRIBUTE` fields describe the dataset's entity, such as a campaign's name,
+          and `METRIC` fields are values the report aggregates. Both add columns.
+        - A `TIME` field may be the report's `time_field`.
+
+        `incompatible_with` is symmetric. A field cannot be chosen when any field
+        already chosen lists it, so a client can work out which fields remain
+        available without calling the API again.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        dataset : str
+            Dataset ID, as returned by the list datasets endpoint
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CustomReportFieldListEnvelope
+            OK
+
+        Examples
+        --------
+        from polytomic import Polytomic
+
+        client = Polytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+        client.schemas.list_custom_report_fields(
+            connection_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            dataset="campaign",
+        )
+        """
+        _response = self._raw_client.list_custom_report_fields(
+            connection_id, dataset=dataset, request_options=request_options
+        )
+        return _response.data
+
+    def validate_custom_report(
+        self,
+        connection_id: str,
+        *,
+        name: str,
+        dataset: typing.Optional[str] = OMIT,
+        fields: typing.Optional[typing.Sequence[str]] = OMIT,
+        time_field: typing.Optional[str] = OMIT,
+        time_granularity: typing.Optional[str] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CustomReportValidationEnvelope:
+        """
+        Checks a custom report definition against the connection's platform without saving it.
+
+        A definition the platform would reject returns `200` with `valid` set to
+        `false` and the reasons in `errors`. Errors that are not about the definition,
+        such as an unsupported connection, return the same status codes as
+        [Create](../../../../../api-reference/schemas/create-custom-report).
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        name : str
+            Display name of the report
+
+        dataset : typing.Optional[str]
+            Dataset the report is built on. Cannot change after creation. Omit to use the connection's default dataset on create, or to keep the report's dataset on update.
+
+        fields : typing.Optional[typing.Sequence[str]]
+            IDs of the fields the report includes as columns, in order. The server works out from each field's kind which of them the report groups rows by; see breakdowns in the response.
+
+        time_field : typing.Optional[str]
+            Field the report is windowed and keyed on. Omit for running totals.
+
+        time_granularity : typing.Optional[str]
+            Grain of the time field, such as day or hour, where the platform distinguishes one
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CustomReportValidationEnvelope
+            OK
+
+        Examples
+        --------
+        from polytomic import Polytomic
+
+        client = Polytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+        client.schemas.validate_custom_report(
+            connection_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            fields=["segments.device", "campaign.name", "metrics.clicks"],
+            name="Daily campaign clicks",
+        )
+        """
+        _response = self._raw_client.validate_custom_report(
+            connection_id,
+            name=name,
+            dataset=dataset,
+            fields=fields,
+            time_field=time_field,
+            time_granularity=time_granularity,
+            idempotency_key=idempotency_key,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def get_custom_report(
+        self, connection_id: str, report_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> CustomReportEnvelope:
+        """
+        Returns one custom report on a connection.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        report_id : str
+            Unique identifier of the custom report
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CustomReportEnvelope
+            OK
+
+        Examples
+        --------
+        from polytomic import Polytomic
+
+        client = Polytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+        client.schemas.get_custom_report(
+            connection_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            report_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+        )
+        """
+        _response = self._raw_client.get_custom_report(connection_id, report_id, request_options=request_options)
+        return _response.data
+
+    def update_custom_report(
+        self,
+        connection_id: str,
+        report_id: str,
+        *,
+        name: str,
+        dataset: typing.Optional[str] = OMIT,
+        fields: typing.Optional[typing.Sequence[str]] = OMIT,
+        time_field: typing.Optional[str] = OMIT,
+        time_granularity: typing.Optional[str] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CustomReportEnvelope:
+        """
+        Replaces a custom report's name, fields, and time field.
+
+        Send the whole definition; it replaces the saved one. Renaming a report keeps
+        its `schema_id`. `dataset` must match the report's dataset or be omitted. The
+        report's schema is refreshed after it is saved, so the next sync usually
+        receives the new fields. If that refresh fails, the report is still saved and
+        its schema is updated by the connection's next scheduled schema refresh.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        report_id : str
+            Unique identifier of the custom report
+
+        name : str
+            Display name of the report
+
+        dataset : typing.Optional[str]
+            Dataset the report is built on. Cannot change after creation. Omit to use the connection's default dataset on create, or to keep the report's dataset on update.
+
+        fields : typing.Optional[typing.Sequence[str]]
+            IDs of the fields the report includes as columns, in order. The server works out from each field's kind which of them the report groups rows by; see breakdowns in the response.
+
+        time_field : typing.Optional[str]
+            Field the report is windowed and keyed on. Omit for running totals.
+
+        time_granularity : typing.Optional[str]
+            Grain of the time field, such as day or hour, where the platform distinguishes one
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CustomReportEnvelope
+            OK
+
+        Examples
+        --------
+        from polytomic import Polytomic
+
+        client = Polytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+        client.schemas.update_custom_report(
+            connection_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            report_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            fields=["segments.device", "campaign.name", "metrics.clicks"],
+            name="Daily campaign clicks",
+        )
+        """
+        _response = self._raw_client.update_custom_report(
+            connection_id,
+            report_id,
+            name=name,
+            dataset=dataset,
+            fields=fields,
+            time_field=time_field,
+            time_granularity=time_granularity,
+            idempotency_key=idempotency_key,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def remove_custom_report(
+        self,
+        connection_id: str,
+        report_id: str,
+        *,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Deletes a custom report and removes its schema from the connection.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        report_id : str
+            Unique identifier of the custom report
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from polytomic import Polytomic
+
+        client = Polytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+        client.schemas.remove_custom_report(
+            connection_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            report_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+        )
+        """
+        _response = self._raw_client.remove_custom_report(
+            connection_id, report_id, idempotency_key=idempotency_key, request_options=request_options
+        )
+        return _response.data
 
     def upsert_field(
         self,
@@ -555,6 +1018,528 @@ class AsyncSchemasClient:
         AsyncRawSchemasClient
         """
         return self._raw_client
+
+    async def list_custom_reports(
+        self, connection_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> CustomReportListEnvelope:
+        """
+        Lists the custom reports defined on a connection.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CustomReportListEnvelope
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from polytomic import AsyncPolytomic
+
+        client = AsyncPolytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.schemas.list_custom_reports(
+                connection_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.list_custom_reports(connection_id, request_options=request_options)
+        return _response.data
+
+    async def create_custom_report(
+        self,
+        connection_id: str,
+        *,
+        name: str,
+        dataset: typing.Optional[str] = OMIT,
+        fields: typing.Optional[typing.Sequence[str]] = OMIT,
+        time_field: typing.Optional[str] = OMIT,
+        time_granularity: typing.Optional[str] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CustomReportEnvelope:
+        """
+        Creates a custom report and lists it as a schema on the connection.
+
+        A saved report is listed as a schema on the connection, so a bulk sync selects
+        it like any other schema. Its `schema_id` is derived from the report's name,
+        such as `custom_report_daily_clicks` for "Daily clicks", and destinations name
+        its table after it. The name must contain at least one ASCII letter or digit to
+        derive the ID from. When another report on the connection already has that ID,
+        the new report gets the first free numbered ID, such as
+        `custom_report_daily_clicks_2`. The ID never changes afterwards, even when the
+        report is renamed. The dataset cannot change either; create a new report to
+        change it.
+
+        To build a definition:
+
+        1. Call [List datasets](../../../../api-reference/schemas/list-custom-report-datasets)
+           to choose a dataset and a time breakdown.
+        2. Call [List fields](../../../../api-reference/schemas/list-custom-report-fields) for
+           that dataset to choose its fields and a time field.
+        3. Optionally call [Validate](../../../../api-reference/schemas/validate-custom-report)
+           to check the definition before saving it.
+
+        Until the connection's schemas have been listed for the first time the request
+        returns `409`; retry shortly.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        name : str
+            Display name of the report
+
+        dataset : typing.Optional[str]
+            Dataset the report is built on. Cannot change after creation. Omit to use the connection's default dataset on create, or to keep the report's dataset on update.
+
+        fields : typing.Optional[typing.Sequence[str]]
+            IDs of the fields the report includes as columns, in order. The server works out from each field's kind which of them the report groups rows by; see breakdowns in the response.
+
+        time_field : typing.Optional[str]
+            Field the report is windowed and keyed on. Omit for running totals.
+
+        time_granularity : typing.Optional[str]
+            Grain of the time field, such as day or hour, where the platform distinguishes one
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CustomReportEnvelope
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from polytomic import AsyncPolytomic
+
+        client = AsyncPolytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.schemas.create_custom_report(
+                connection_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+                fields=["segments.device", "campaign.name", "metrics.clicks"],
+                name="Daily campaign clicks",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create_custom_report(
+            connection_id,
+            name=name,
+            dataset=dataset,
+            fields=fields,
+            time_field=time_field,
+            time_granularity=time_granularity,
+            idempotency_key=idempotency_key,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def list_custom_report_datasets(
+        self, connection_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> CustomReportDatasetListEnvelope:
+        """
+        Lists the datasets a custom report on the connection may be built on.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CustomReportDatasetListEnvelope
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from polytomic import AsyncPolytomic
+
+        client = AsyncPolytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.schemas.list_custom_report_datasets(
+                connection_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.list_custom_report_datasets(connection_id, request_options=request_options)
+        return _response.data
+
+    async def list_custom_report_fields(
+        self, connection_id: str, *, dataset: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> CustomReportFieldListEnvelope:
+        """
+        Lists a dataset's fields for building custom reports.
+
+        A report lists every field it includes in `fields`. Each field's `kind` says
+        how it shapes the report:
+
+        - The report groups its rows by `SEGMENT` fields: it has one row per
+          combination of their values and the time bucket. A saved report lists them
+          as `breakdowns`.
+        - `ATTRIBUTE` fields describe the dataset's entity, such as a campaign's name,
+          and `METRIC` fields are values the report aggregates. Both add columns.
+        - A `TIME` field may be the report's `time_field`.
+
+        `incompatible_with` is symmetric. A field cannot be chosen when any field
+        already chosen lists it, so a client can work out which fields remain
+        available without calling the API again.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        dataset : str
+            Dataset ID, as returned by the list datasets endpoint
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CustomReportFieldListEnvelope
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from polytomic import AsyncPolytomic
+
+        client = AsyncPolytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.schemas.list_custom_report_fields(
+                connection_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+                dataset="campaign",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.list_custom_report_fields(
+            connection_id, dataset=dataset, request_options=request_options
+        )
+        return _response.data
+
+    async def validate_custom_report(
+        self,
+        connection_id: str,
+        *,
+        name: str,
+        dataset: typing.Optional[str] = OMIT,
+        fields: typing.Optional[typing.Sequence[str]] = OMIT,
+        time_field: typing.Optional[str] = OMIT,
+        time_granularity: typing.Optional[str] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CustomReportValidationEnvelope:
+        """
+        Checks a custom report definition against the connection's platform without saving it.
+
+        A definition the platform would reject returns `200` with `valid` set to
+        `false` and the reasons in `errors`. Errors that are not about the definition,
+        such as an unsupported connection, return the same status codes as
+        [Create](../../../../../api-reference/schemas/create-custom-report).
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        name : str
+            Display name of the report
+
+        dataset : typing.Optional[str]
+            Dataset the report is built on. Cannot change after creation. Omit to use the connection's default dataset on create, or to keep the report's dataset on update.
+
+        fields : typing.Optional[typing.Sequence[str]]
+            IDs of the fields the report includes as columns, in order. The server works out from each field's kind which of them the report groups rows by; see breakdowns in the response.
+
+        time_field : typing.Optional[str]
+            Field the report is windowed and keyed on. Omit for running totals.
+
+        time_granularity : typing.Optional[str]
+            Grain of the time field, such as day or hour, where the platform distinguishes one
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CustomReportValidationEnvelope
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from polytomic import AsyncPolytomic
+
+        client = AsyncPolytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.schemas.validate_custom_report(
+                connection_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+                fields=["segments.device", "campaign.name", "metrics.clicks"],
+                name="Daily campaign clicks",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.validate_custom_report(
+            connection_id,
+            name=name,
+            dataset=dataset,
+            fields=fields,
+            time_field=time_field,
+            time_granularity=time_granularity,
+            idempotency_key=idempotency_key,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def get_custom_report(
+        self, connection_id: str, report_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> CustomReportEnvelope:
+        """
+        Returns one custom report on a connection.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        report_id : str
+            Unique identifier of the custom report
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CustomReportEnvelope
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from polytomic import AsyncPolytomic
+
+        client = AsyncPolytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.schemas.get_custom_report(
+                connection_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+                report_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_custom_report(connection_id, report_id, request_options=request_options)
+        return _response.data
+
+    async def update_custom_report(
+        self,
+        connection_id: str,
+        report_id: str,
+        *,
+        name: str,
+        dataset: typing.Optional[str] = OMIT,
+        fields: typing.Optional[typing.Sequence[str]] = OMIT,
+        time_field: typing.Optional[str] = OMIT,
+        time_granularity: typing.Optional[str] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CustomReportEnvelope:
+        """
+        Replaces a custom report's name, fields, and time field.
+
+        Send the whole definition; it replaces the saved one. Renaming a report keeps
+        its `schema_id`. `dataset` must match the report's dataset or be omitted. The
+        report's schema is refreshed after it is saved, so the next sync usually
+        receives the new fields. If that refresh fails, the report is still saved and
+        its schema is updated by the connection's next scheduled schema refresh.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        report_id : str
+            Unique identifier of the custom report
+
+        name : str
+            Display name of the report
+
+        dataset : typing.Optional[str]
+            Dataset the report is built on. Cannot change after creation. Omit to use the connection's default dataset on create, or to keep the report's dataset on update.
+
+        fields : typing.Optional[typing.Sequence[str]]
+            IDs of the fields the report includes as columns, in order. The server works out from each field's kind which of them the report groups rows by; see breakdowns in the response.
+
+        time_field : typing.Optional[str]
+            Field the report is windowed and keyed on. Omit for running totals.
+
+        time_granularity : typing.Optional[str]
+            Grain of the time field, such as day or hour, where the platform distinguishes one
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CustomReportEnvelope
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from polytomic import AsyncPolytomic
+
+        client = AsyncPolytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.schemas.update_custom_report(
+                connection_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+                report_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+                fields=["segments.device", "campaign.name", "metrics.clicks"],
+                name="Daily campaign clicks",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update_custom_report(
+            connection_id,
+            report_id,
+            name=name,
+            dataset=dataset,
+            fields=fields,
+            time_field=time_field,
+            time_granularity=time_granularity,
+            idempotency_key=idempotency_key,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def remove_custom_report(
+        self,
+        connection_id: str,
+        report_id: str,
+        *,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Deletes a custom report and removes its schema from the connection.
+
+        Parameters
+        ----------
+        connection_id : str
+            Connection that holds the custom reports
+
+        report_id : str
+            Unique identifier of the custom report
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from polytomic import AsyncPolytomic
+
+        client = AsyncPolytomic(
+            version="2025-09-18",
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.schemas.remove_custom_report(
+                connection_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+                report_id="248df4b7-aa70-47b8-a036-33ac447e668d",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.remove_custom_report(
+            connection_id, report_id, idempotency_key=idempotency_key, request_options=request_options
+        )
+        return _response.data
 
     async def upsert_field(
         self,

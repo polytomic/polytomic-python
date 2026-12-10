@@ -8,6 +8,11 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class ConnectSessionResponse(UniversalBaseModel):
+    configuration_seed: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
+    """
+    Locked configuration settings supplied by the caller. Each key identifies a field the Connect user cannot change.
+    """
+
     connection_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     Existing or newly-created connection bound to this session

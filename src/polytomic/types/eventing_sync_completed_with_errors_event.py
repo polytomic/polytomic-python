@@ -21,6 +21,11 @@ class EventingSyncCompletedWithErrorsEvent(UniversalBaseModel):
     Execution ID
     """
 
+    logs_url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Endpoint returning the index of record logs produced by this execution, including record errors and warnings. Record logs are written as the execution finishes, so the index can be empty for a few seconds after this event.
+    """
+
     number_of_errors: typing.Optional[int] = pydantic.Field(default=None)
     """
     Number of record errors

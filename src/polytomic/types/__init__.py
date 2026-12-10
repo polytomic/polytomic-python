@@ -116,6 +116,17 @@ if typing.TYPE_CHECKING:
     from .current_org_list_users_envelope import CurrentOrgListUsersEnvelope
     from .current_org_user_envelope import CurrentOrgUserEnvelope
     from .current_org_user_response import CurrentOrgUserResponse
+    from .custom_report_dataset import CustomReportDataset
+    from .custom_report_dataset_list_envelope import CustomReportDatasetListEnvelope
+    from .custom_report_envelope import CustomReportEnvelope
+    from .custom_report_field import CustomReportField
+    from .custom_report_field_kind import CustomReportFieldKind
+    from .custom_report_field_list_envelope import CustomReportFieldListEnvelope
+    from .custom_report_list_envelope import CustomReportListEnvelope
+    from .custom_report_response import CustomReportResponse
+    from .custom_report_time_option import CustomReportTimeOption
+    from .custom_report_validation import CustomReportValidation
+    from .custom_report_validation_envelope import CustomReportValidationEnvelope
     from .deleted_harbor_context_draft_envelope import DeletedHarborContextDraftEnvelope
     from .deleted_harbor_context_draft_envelope_data import DeletedHarborContextDraftEnvelopeData
     from .deleted_harbor_context_envelope import DeletedHarborContextEnvelope
@@ -240,6 +251,10 @@ if typing.TYPE_CHECKING:
     from .harbor_saved_query_preview_response import HarborSavedQueryPreviewResponse
     from .harbor_saved_query_response import HarborSavedQueryResponse
     from .harbor_saved_query_validation_envelope import HarborSavedQueryValidationEnvelope
+    from .harbor_scheduled_task_activation import HarborScheduledTaskActivation
+    from .harbor_scheduled_task_activation_envelope import HarborScheduledTaskActivationEnvelope
+    from .harbor_scheduled_task_envelope import HarborScheduledTaskEnvelope
+    from .harbor_scheduled_task_list_envelope import HarborScheduledTaskListEnvelope
     from .harbor_schema_list_envelope import HarborSchemaListEnvelope
     from .harbor_schema_response import HarborSchemaResponse
     from .harbor_source_mapping_response import HarborSourceMappingResponse
@@ -340,6 +355,8 @@ if typing.TYPE_CHECKING:
     from .policy_response_envelope import PolicyResponseEnvelope
     from .query_results_envelope import QueryResultsEnvelope
     from .query_status import QueryStatus
+    from .queued_harbor_scheduled_task import QueuedHarborScheduledTask
+    from .queued_harbor_scheduled_task_envelope import QueuedHarborScheduledTaskEnvelope
     from .record_logging_settings_envelope import RecordLoggingSettingsEnvelope
     from .record_logging_settings_response import RecordLoggingSettingsResponse
     from .recordview_capabilities import RecordviewCapabilities
@@ -365,6 +382,12 @@ if typing.TYPE_CHECKING:
     from .schedule_option_response import ScheduleOptionResponse
     from .schedule_option_response_envelope import ScheduleOptionResponseEnvelope
     from .schedule_schedule_option import ScheduleScheduleOption
+    from .scheduledtask_scheduled_task_configuration import ScheduledtaskScheduledTaskConfiguration
+    from .scheduledtask_scheduled_task_run_status import ScheduledtaskScheduledTaskRunStatus
+    from .scheduledtask_scheduled_task_schedule_definition import ScheduledtaskScheduledTaskScheduleDefinition
+    from .scheduledtask_scheduled_task_schedule_definition_frequency import (
+        ScheduledtaskScheduledTaskScheduleDefinitionFrequency,
+    )
     from .schedules_envelope import SchedulesEnvelope
     from .schema import Schema
     from .schema_association import SchemaAssociation
@@ -397,6 +420,17 @@ if typing.TYPE_CHECKING:
     )
     from .search_result_links import SearchResultLinks
     from .search_result_metadata import SearchResultMetadata
+    from .set_slack_sync_notification_request import SetSlackSyncNotificationRequest
+    from .slack_channel import SlackChannel
+    from .slack_channel_visibility import SlackChannelVisibility
+    from .slack_channels_envelope import SlackChannelsEnvelope
+    from .slack_notification_binding import SlackNotificationBinding
+    from .slack_notification_binding_visibility import SlackNotificationBindingVisibility
+    from .slack_notification_envelope import SlackNotificationEnvelope
+    from .slack_notification_settings import SlackNotificationSettings
+    from .slack_notification_settings_source import SlackNotificationSettingsSource
+    from .slack_workspace import SlackWorkspace
+    from .slack_workspaces_envelope import SlackWorkspacesEnvelope
     from .source import Source
     from .source_meta import SourceMeta
     from .start_sync_response_envelope import StartSyncResponseEnvelope
@@ -552,6 +586,17 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CurrentOrgListUsersEnvelope": ".current_org_list_users_envelope",
     "CurrentOrgUserEnvelope": ".current_org_user_envelope",
     "CurrentOrgUserResponse": ".current_org_user_response",
+    "CustomReportDataset": ".custom_report_dataset",
+    "CustomReportDatasetListEnvelope": ".custom_report_dataset_list_envelope",
+    "CustomReportEnvelope": ".custom_report_envelope",
+    "CustomReportField": ".custom_report_field",
+    "CustomReportFieldKind": ".custom_report_field_kind",
+    "CustomReportFieldListEnvelope": ".custom_report_field_list_envelope",
+    "CustomReportListEnvelope": ".custom_report_list_envelope",
+    "CustomReportResponse": ".custom_report_response",
+    "CustomReportTimeOption": ".custom_report_time_option",
+    "CustomReportValidation": ".custom_report_validation",
+    "CustomReportValidationEnvelope": ".custom_report_validation_envelope",
     "DeletedHarborContextDraftEnvelope": ".deleted_harbor_context_draft_envelope",
     "DeletedHarborContextDraftEnvelopeData": ".deleted_harbor_context_draft_envelope_data",
     "DeletedHarborContextEnvelope": ".deleted_harbor_context_envelope",
@@ -676,6 +721,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "HarborSavedQueryPreviewResponse": ".harbor_saved_query_preview_response",
     "HarborSavedQueryResponse": ".harbor_saved_query_response",
     "HarborSavedQueryValidationEnvelope": ".harbor_saved_query_validation_envelope",
+    "HarborScheduledTaskActivation": ".harbor_scheduled_task_activation",
+    "HarborScheduledTaskActivationEnvelope": ".harbor_scheduled_task_activation_envelope",
+    "HarborScheduledTaskEnvelope": ".harbor_scheduled_task_envelope",
+    "HarborScheduledTaskListEnvelope": ".harbor_scheduled_task_list_envelope",
     "HarborSchemaListEnvelope": ".harbor_schema_list_envelope",
     "HarborSchemaResponse": ".harbor_schema_response",
     "HarborSourceMappingResponse": ".harbor_source_mapping_response",
@@ -774,6 +823,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PolicyResponseEnvelope": ".policy_response_envelope",
     "QueryResultsEnvelope": ".query_results_envelope",
     "QueryStatus": ".query_status",
+    "QueuedHarborScheduledTask": ".queued_harbor_scheduled_task",
+    "QueuedHarborScheduledTaskEnvelope": ".queued_harbor_scheduled_task_envelope",
     "RecordLoggingSettingsEnvelope": ".record_logging_settings_envelope",
     "RecordLoggingSettingsResponse": ".record_logging_settings_response",
     "RecordviewCapabilities": ".recordview_capabilities",
@@ -799,6 +850,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ScheduleOptionResponse": ".schedule_option_response",
     "ScheduleOptionResponseEnvelope": ".schedule_option_response_envelope",
     "ScheduleScheduleOption": ".schedule_schedule_option",
+    "ScheduledtaskScheduledTaskConfiguration": ".scheduledtask_scheduled_task_configuration",
+    "ScheduledtaskScheduledTaskRunStatus": ".scheduledtask_scheduled_task_run_status",
+    "ScheduledtaskScheduledTaskScheduleDefinition": ".scheduledtask_scheduled_task_schedule_definition",
+    "ScheduledtaskScheduledTaskScheduleDefinitionFrequency": ".scheduledtask_scheduled_task_schedule_definition_frequency",
     "SchedulesEnvelope": ".schedules_envelope",
     "Schema": ".schema",
     "SchemaAssociation": ".schema_association",
@@ -829,6 +884,17 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SearchResultItem_ModelSync": ".search_result_item",
     "SearchResultLinks": ".search_result_links",
     "SearchResultMetadata": ".search_result_metadata",
+    "SetSlackSyncNotificationRequest": ".set_slack_sync_notification_request",
+    "SlackChannel": ".slack_channel",
+    "SlackChannelVisibility": ".slack_channel_visibility",
+    "SlackChannelsEnvelope": ".slack_channels_envelope",
+    "SlackNotificationBinding": ".slack_notification_binding",
+    "SlackNotificationBindingVisibility": ".slack_notification_binding_visibility",
+    "SlackNotificationEnvelope": ".slack_notification_envelope",
+    "SlackNotificationSettings": ".slack_notification_settings",
+    "SlackNotificationSettingsSource": ".slack_notification_settings_source",
+    "SlackWorkspace": ".slack_workspace",
+    "SlackWorkspacesEnvelope": ".slack_workspaces_envelope",
     "Source": ".source",
     "SourceMeta": ".source_meta",
     "StartSyncResponseEnvelope": ".start_sync_response_envelope",
@@ -1010,6 +1076,17 @@ __all__ = [
     "CurrentOrgListUsersEnvelope",
     "CurrentOrgUserEnvelope",
     "CurrentOrgUserResponse",
+    "CustomReportDataset",
+    "CustomReportDatasetListEnvelope",
+    "CustomReportEnvelope",
+    "CustomReportField",
+    "CustomReportFieldKind",
+    "CustomReportFieldListEnvelope",
+    "CustomReportListEnvelope",
+    "CustomReportResponse",
+    "CustomReportTimeOption",
+    "CustomReportValidation",
+    "CustomReportValidationEnvelope",
     "DeletedHarborContextDraftEnvelope",
     "DeletedHarborContextDraftEnvelopeData",
     "DeletedHarborContextEnvelope",
@@ -1134,6 +1211,10 @@ __all__ = [
     "HarborSavedQueryPreviewResponse",
     "HarborSavedQueryResponse",
     "HarborSavedQueryValidationEnvelope",
+    "HarborScheduledTaskActivation",
+    "HarborScheduledTaskActivationEnvelope",
+    "HarborScheduledTaskEnvelope",
+    "HarborScheduledTaskListEnvelope",
     "HarborSchemaListEnvelope",
     "HarborSchemaResponse",
     "HarborSourceMappingResponse",
@@ -1232,6 +1313,8 @@ __all__ = [
     "PolicyResponseEnvelope",
     "QueryResultsEnvelope",
     "QueryStatus",
+    "QueuedHarborScheduledTask",
+    "QueuedHarborScheduledTaskEnvelope",
     "RecordLoggingSettingsEnvelope",
     "RecordLoggingSettingsResponse",
     "RecordviewCapabilities",
@@ -1257,6 +1340,10 @@ __all__ = [
     "ScheduleOptionResponse",
     "ScheduleOptionResponseEnvelope",
     "ScheduleScheduleOption",
+    "ScheduledtaskScheduledTaskConfiguration",
+    "ScheduledtaskScheduledTaskRunStatus",
+    "ScheduledtaskScheduledTaskScheduleDefinition",
+    "ScheduledtaskScheduledTaskScheduleDefinitionFrequency",
     "SchedulesEnvelope",
     "Schema",
     "SchemaAssociation",
@@ -1287,6 +1374,17 @@ __all__ = [
     "SearchResultItem_ModelSync",
     "SearchResultLinks",
     "SearchResultMetadata",
+    "SetSlackSyncNotificationRequest",
+    "SlackChannel",
+    "SlackChannelVisibility",
+    "SlackChannelsEnvelope",
+    "SlackNotificationBinding",
+    "SlackNotificationBindingVisibility",
+    "SlackNotificationEnvelope",
+    "SlackNotificationSettings",
+    "SlackNotificationSettingsSource",
+    "SlackWorkspace",
+    "SlackWorkspacesEnvelope",
     "Source",
     "SourceMeta",
     "StartSyncResponseEnvelope",
